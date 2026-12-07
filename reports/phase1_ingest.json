@@ -1,0 +1,373 @@
+[
+  {
+    "message": {
+      "id": "msg-001",
+      "received_at": "2026-12-10T10:02:00+05:30",
+      "recipient": "user042@corp.test",
+      "sender": "support@bank-alerts.test",
+      "subject": "Verify your account",
+      "body_text": "Dear user, your account will be suspended in 24 hours. Scan the QR code attached to verify your identity.",
+      "attachments": [
+        "qr_verify.png"
+      ],
+      "label": "phish_qr"
+    },
+    "links": [
+      {
+        "msg_id": "msg-001",
+        "source": "qr_image",
+        "raw_value": "http://paytm-verify-login.example/a?id=1",
+        "defanged": "hxxp://paytm-verify-login[.]example/a?id=1",
+        "is_shortener": false,
+        "resolved_via": "none",
+        "payload_type": "url",
+        "resolved_url": null
+      }
+    ],
+    "ms": 477.2
+  },
+  {
+    "message": {
+      "id": "msg-002",
+      "received_at": "2026-12-10T11:15:00+05:30",
+      "recipient": "user011@corp.test",
+      "sender": "kyc@sbi-alerts.test",
+      "subject": "KYC update required",
+      "body_text": "Your KYC is expiring. Scan the attached code now.",
+      "attachments": [
+        "qr_rotated.png"
+      ],
+      "label": "phish_qr"
+    },
+    "links": [
+      {
+        "msg_id": "msg-002",
+        "source": "qr_image",
+        "raw_value": "http://sbi-kyc-update.example/verify?u=042",
+        "defanged": "hxxp://sbi-kyc-update[.]example/verify?u=042",
+        "is_shortener": false,
+        "resolved_via": "none",
+        "payload_type": "url",
+        "resolved_url": null
+      }
+    ],
+    "ms": 726.1
+  },
+  {
+    "message": {
+      "id": "msg-003",
+      "received_at": "2026-12-10T12:40:00+05:30",
+      "recipient": "user023@corp.test",
+      "sender": "alerts@netbank-secure.test",
+      "subject": "Unusual sign-in blocked",
+      "body_text": "Scan to unlock your net banking.",
+      "attachments": [
+        "qr_blurred.png"
+      ],
+      "label": "phish_qr"
+    },
+    "links": [
+      {
+        "msg_id": "msg-003",
+        "source": "qr_image",
+        "raw_value": "http://hdfc-netbank-secure.example/login",
+        "defanged": "hxxp://hdfc-netbank-secure[.]example/login",
+        "is_shortener": false,
+        "resolved_via": "none",
+        "payload_type": "url",
+        "resolved_url": null
+      }
+    ],
+    "ms": 533.7
+  },
+  {
+    "message": {
+      "id": "msg-004",
+      "received_at": "2026-12-10T13:05:00+05:30",
+      "recipient": "user031@corp.test",
+      "sender": "refunds@upi-help.test",
+      "subject": "Your refund is ready",
+      "body_text": "Scan the small code to claim your refund.",
+      "attachments": [
+        "qr_tiny.png"
+      ],
+      "label": "phish_qr"
+    },
+    "links": [
+      {
+        "msg_id": "msg-004",
+        "source": "qr_image",
+        "raw_value": "http://upi-refund-claim.example/r/9",
+        "defanged": "hxxp://upi-refund-claim[.]example/r/9",
+        "is_shortener": false,
+        "resolved_via": "none",
+        "payload_type": "url",
+        "resolved_url": null
+      }
+    ],
+    "ms": 660.0
+  },
+  {
+    "message": {
+      "id": "msg-005",
+      "received_at": "2026-12-10T14:20:00+05:30",
+      "recipient": "user058@corp.test",
+      "sender": "hr@corp-payroll.test",
+      "subject": "Payroll and benefits update",
+      "body_text": "Scan the left code for payroll and the right code for benefits.",
+      "attachments": [
+        "qr_pair.png"
+      ],
+      "label": "phish_qr"
+    },
+    "links": [
+      {
+        "msg_id": "msg-005",
+        "source": "qr_image",
+        "raw_value": "http://hr-payroll-update.example/p1",
+        "defanged": "hxxp://hr-payroll-update[.]example/p1",
+        "is_shortener": false,
+        "resolved_via": "none",
+        "payload_type": "url",
+        "resolved_url": null
+      },
+      {
+        "msg_id": "msg-005",
+        "source": "qr_image",
+        "raw_value": "http://hr-benefits-portal.example/p2",
+        "defanged": "hxxp://hr-benefits-portal[.]example/p2",
+        "is_shortener": false,
+        "resolved_via": "none",
+        "payload_type": "url",
+        "resolved_url": null
+      }
+    ],
+    "ms": 255.8
+  },
+  {
+    "message": {
+      "id": "msg-006",
+      "received_at": "2026-12-10T15:00:00+05:30",
+      "recipient": "user064@corp.test",
+      "sender": "billing@invoice-center.test",
+      "subject": "Invoice 7731 overdue",
+      "body_text": "See the attached invoice.",
+      "attachments": [
+        "invoice.pdf"
+      ],
+      "label": "phish_qr"
+    },
+    "links": [
+      {
+        "msg_id": "msg-006",
+        "source": "qr_pdf",
+        "raw_value": "http://invoice-pay-now.example/inv/7731",
+        "defanged": "hxxp://invoice-pay-now[.]example/inv/7731",
+        "is_shortener": false,
+        "resolved_via": "none",
+        "payload_type": "url",
+        "resolved_url": null
+      }
+    ],
+    "ms": 1736.1
+  },
+  {
+    "message": {
+      "id": "msg-007",
+      "received_at": "2026-12-10T15:30:00+05:30",
+      "recipient": "user070@corp.test",
+      "sender": "desk@corp-it.test",
+      "subject": "Office codes",
+      "body_text": "Codes for the payment desk, helpdesk phone and guest Wi-Fi.",
+      "attachments": [
+        "qr_upi.png",
+        "qr_tel.png",
+        "qr_wifi.png"
+      ],
+      "label": "qr_nonurl"
+    },
+    "links": [
+      {
+        "msg_id": "msg-007",
+        "source": "qr_image",
+        "raw_value": "upi://pay?pa=merchant@examplebank&pn=Test%20Shop&am=1&cu=INR",
+        "defanged": "upi://pay?pa=merchant@examplebank&pn=Test%20Shop&am=1&cu=INR",
+        "is_shortener": false,
+        "resolved_via": "none",
+        "payload_type": "upi",
+        "resolved_url": null
+      },
+      {
+        "msg_id": "msg-007",
+        "source": "qr_image",
+        "raw_value": "tel:+910000000000",
+        "defanged": "tel:+910000000000",
+        "is_shortener": false,
+        "resolved_via": "none",
+        "payload_type": "phone",
+        "resolved_url": null
+      },
+      {
+        "msg_id": "msg-007",
+        "source": "qr_image",
+        "raw_value": "WIFI:T:WPA;S:CorpGuest;P:notarealpass;;",
+        "defanged": "WIFI:T:WPA;S:CorpGuest;P:notarealpass;;",
+        "is_shortener": false,
+        "resolved_via": "none",
+        "payload_type": "wifi",
+        "resolved_url": null
+      }
+    ],
+    "ms": 1704.9
+  },
+  {
+    "message": {
+      "id": "msg-008",
+      "received_at": "2026-12-10T16:00:00+05:30",
+      "recipient": "user042@corp.test",
+      "sender": "security@bank-alerts.test",
+      "subject": "Action needed",
+      "body_text": "Scan the QR code. If it fails use http://s.shrt.test/zzzz instead.",
+      "attachments": [
+        "qr_short.png"
+      ],
+      "label": "phish_qr"
+    },
+    "links": [
+      {
+        "msg_id": "msg-008",
+        "source": "plain_text",
+        "raw_value": "http://s.shrt.test/zzzz",
+        "defanged": "hxxp://s[.]shrt[.]test/zzzz",
+        "is_shortener": true,
+        "resolved_via": "unresolved",
+        "payload_type": "url",
+        "resolved_url": null
+      },
+      {
+        "msg_id": "msg-008",
+        "source": "qr_image",
+        "raw_value": "http://s.shrt.test/x7Kq",
+        "defanged": "hxxp://s[.]shrt[.]test/x7Kq",
+        "is_shortener": true,
+        "resolved_via": "mock_table",
+        "payload_type": "url",
+        "resolved_url": "http://bank-alerts-secure.example/login?ref=qr"
+      }
+    ],
+    "ms": 661.5
+  },
+  {
+    "message": {
+      "id": "msg-009",
+      "received_at": "2026-12-10T10:30:00+05:30",
+      "recipient": "user042@corp.test",
+      "sender": "no-reply@acct-verify.test",
+      "subject": "Confirm your login",
+      "body_text": "Please confirm your login: http://acct-verify-now.example/login?id=77 . Thank you.\n",
+      "attachments": [],
+      "label": "phish_link"
+    },
+    "links": [
+      {
+        "msg_id": "msg-009",
+        "source": "plain_text",
+        "raw_value": "http://acct-verify-now.example/login?id=77",
+        "defanged": "hxxp://acct-verify-now[.]example/login?id=77",
+        "is_shortener": false,
+        "resolved_via": "none",
+        "payload_type": "url",
+        "resolved_url": null
+      },
+      {
+        "msg_id": "msg-009",
+        "source": "html_href",
+        "raw_value": "http://acct-verify-now.example/login?id=77",
+        "defanged": "hxxp://acct-verify-now[.]example/login?id=77",
+        "is_shortener": false,
+        "resolved_via": "none",
+        "payload_type": "url",
+        "resolved_url": null
+      },
+      {
+        "msg_id": "msg-009",
+        "source": "html_href",
+        "raw_value": "http://tracking.example/u?x=1",
+        "defanged": "hxxp://tracking[.]example/u?x=1",
+        "is_shortener": false,
+        "resolved_via": "none",
+        "payload_type": "url",
+        "resolved_url": null
+      }
+    ],
+    "ms": 3.4
+  },
+  {
+    "message": {
+      "id": "msg-010",
+      "received_at": "2026-12-10T09:00:00+05:30",
+      "recipient": "user042@corp.test",
+      "sender": "hr@corp.test",
+      "subject": "Team lunch on Friday",
+      "body_text": "Hi all, team lunch is on Friday at 1 PM. Please reply with your food choice.",
+      "attachments": [],
+      "label": "benign"
+    },
+    "links": [],
+    "ms": 0.3
+  },
+  {
+    "message": {
+      "id": "msg-011",
+      "received_at": "2026-12-10T09:30:00+05:30",
+      "recipient": "user019@corp.test",
+      "sender": "it@corp.test",
+      "subject": "Updated handbook",
+      "body_text": "The new handbook is at https://docs.example/handbook.pdf. Logo attached.",
+      "attachments": [
+        "logo_no_qr.png"
+      ],
+      "label": "benign"
+    },
+    "links": [
+      {
+        "msg_id": "msg-011",
+        "source": "plain_text",
+        "raw_value": "https://docs.example/handbook.pdf",
+        "defanged": "hxxps://docs[.]example/handbook[.]pdf",
+        "is_shortener": false,
+        "resolved_via": "none",
+        "payload_type": "url",
+        "resolved_url": null
+      }
+    ],
+    "ms": 339.1
+  },
+  {
+    "message": {
+      "id": "msg-012",
+      "received_at": "2026-12-10T17:10:00+05:30",
+      "recipient": "user017@corp.test",
+      "sender": "it-support@mail-office.test",
+      "subject": "Mailbox storage full",
+      "body_text": "Your mailbox is full. Scan the attached code to expand storage.\n",
+      "attachments": [
+        "scan_me.png"
+      ],
+      "label": "phish_qr"
+    },
+    "links": [
+      {
+        "msg_id": "msg-012",
+        "source": "qr_image",
+        "raw_value": "http://office365-login-secure.example/m?id=012",
+        "defanged": "hxxp://office365-login-secure[.]example/m?id=012",
+        "is_shortener": false,
+        "resolved_via": "none",
+        "payload_type": "url",
+        "resolved_url": null
+      }
+    ],
+    "ms": 583.5
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "id": "msg-006",
+  "received_at": "2026-12-10T15:00:00+05:30",
+  "recipient": "user064@corp.test",
+  "sender": "billing@invoice-center.test",
+  "subject": "Invoice 7731 overdue",
+  "body_text": "See the attached invoice.",
+  "attachments": [
+    "invoice.pdf"
+  ],
+  "label": "phish_qr"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "msg-003",
+  "received_at": "2026-12-10T12:40:00+05:30",
+  "recipient": "user023@corp.test",
+  "sender": "alerts@netbank-secure.test",
+  "subject": "Unusual sign-in blocked",
+  "body_text": "Scan to unlock your net banking.",
+  "attachments": [
+    "qr_blurred.png"
+  ],
+  "label": "phish_qr"
+}

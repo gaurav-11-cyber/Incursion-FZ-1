@@ -1,0 +1,12 @@
+{
+  "id": "msg-004",
+  "received_at": "2026-12-10T13:05:00+05:30",
+  "recipient": "user031@corp.test",
+  "sender": "refunds@upi-help.test",
+  "subject": "Your refund is ready",
+  "body_text": "Scan the small code to claim your refund.",
+  "attachments": [
+    "qr_tiny.png"
+  ],
+  "label": "phish_qr"
+}

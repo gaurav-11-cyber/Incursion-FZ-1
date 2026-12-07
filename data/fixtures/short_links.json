@@ -1,0 +1,4 @@
+{
+  "_comment": "Mock URL-shortener table. Shorteners are NEVER resolved over the network; they are looked up here only.",
+  "http://s.shrt.test/x7Kq": "http://bank-alerts-secure.example/login?ref=qr"
+}

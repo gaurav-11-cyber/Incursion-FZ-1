@@ -1,0 +1,12 @@
+{
+  "id": "msg-008",
+  "received_at": "2026-12-10T16:00:00+05:30",
+  "recipient": "user042@corp.test",
+  "sender": "security@bank-alerts.test",
+  "subject": "Action needed",
+  "body_text": "Scan the QR code. If it fails use http://s.shrt.test/zzzz instead.",
+  "attachments": [
+    "qr_short.png"
+  ],
+  "label": "phish_qr"
+}

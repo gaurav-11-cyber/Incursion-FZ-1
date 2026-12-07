@@ -1,0 +1,12 @@
+{
+  "id": "msg-002",
+  "received_at": "2026-12-10T11:15:00+05:30",
+  "recipient": "user011@corp.test",
+  "sender": "kyc@sbi-alerts.test",
+  "subject": "KYC update required",
+  "body_text": "Your KYC is expiring. Scan the attached code now.",
+  "attachments": [
+    "qr_rotated.png"
+  ],
+  "label": "phish_qr"
+}

@@ -1,0 +1,12 @@
+# Phase 1 (email + QR reader)
+numpy>=1.26
+opencv-python-headless>=4.8        # QR decoding (QRCodeDetector). Apache-2.0
+Pillow>=10.0                        # image handling. HPND
+PyMuPDF>=1.23                       # render PDF pages to images (AGPL-3.0, disclosed in docs)
+pypdf>=4.0                          # fallback: pull embedded images out of PDFs. BSD-3
+reportlab>=4.0                      # only used by scripts/make_fixtures.py to build the demo PDF. BSD
+pytest>=7.4
+
+# Optional extra QR decoders (the code uses them automatically if installed).
+# pyzbar needs the native zbar library, so it is NOT required.
+# zxing-cpp>=2.2

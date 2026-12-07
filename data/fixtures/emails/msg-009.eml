@@ -1,0 +1,27 @@
+From: no-reply@acct-verify.test
+To: user042@corp.test
+Subject: Confirm your login
+Date: Thu, 10 Dec 2026 10:30:00 +0530
+X-Fixture-Id: msg-009
+X-Fixture-Label: phish_link
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============6722178267809397124=="
+
+--===============6722178267809397124==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Please confirm your login: http://acct-verify-now.example/login?id=3D77 . Tha=
+nk you.
+
+--===============6722178267809397124==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body><p>Please confirm:</p><a href=3D"http://acct-verify-now.example/l=
+ogin?id=3D77">Verify now</a> <a href=3D"http://tracking.example/u?x=3D1">unsu=
+bscribe</a></body></html>
+
+--===============6722178267809397124==--

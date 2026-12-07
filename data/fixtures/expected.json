@@ -1,0 +1,178 @@
+{
+  "msg-001": [
+    {
+      "source": "qr_image",
+      "raw_value": "http://paytm-verify-login.example/a?id=1",
+      "payload_type": "url",
+      "is_shortener": false,
+      "resolved_via": "none",
+      "resolved_url": null,
+      "defanged": "hxxp://paytm-verify-login[.]example/a?id=1"
+    }
+  ],
+  "msg-002": [
+    {
+      "source": "qr_image",
+      "raw_value": "http://sbi-kyc-update.example/verify?u=042",
+      "payload_type": "url",
+      "is_shortener": false,
+      "resolved_via": "none",
+      "resolved_url": null,
+      "defanged": "hxxp://sbi-kyc-update[.]example/verify?u=042"
+    }
+  ],
+  "msg-003": [
+    {
+      "source": "qr_image",
+      "raw_value": "http://hdfc-netbank-secure.example/login",
+      "payload_type": "url",
+      "is_shortener": false,
+      "resolved_via": "none",
+      "resolved_url": null,
+      "defanged": "hxxp://hdfc-netbank-secure[.]example/login"
+    }
+  ],
+  "msg-004": [
+    {
+      "source": "qr_image",
+      "raw_value": "http://upi-refund-claim.example/r/9",
+      "payload_type": "url",
+      "is_shortener": false,
+      "resolved_via": "none",
+      "resolved_url": null,
+      "defanged": "hxxp://upi-refund-claim[.]example/r/9"
+    }
+  ],
+  "msg-005": [
+    {
+      "source": "qr_image",
+      "raw_value": "http://hr-payroll-update.example/p1",
+      "payload_type": "url",
+      "is_shortener": false,
+      "resolved_via": "none",
+      "resolved_url": null,
+      "defanged": "hxxp://hr-payroll-update[.]example/p1"
+    },
+    {
+      "source": "qr_image",
+      "raw_value": "http://hr-benefits-portal.example/p2",
+      "payload_type": "url",
+      "is_shortener": false,
+      "resolved_via": "none",
+      "resolved_url": null,
+      "defanged": "hxxp://hr-benefits-portal[.]example/p2"
+    }
+  ],
+  "msg-006": [
+    {
+      "source": "qr_pdf",
+      "raw_value": "http://invoice-pay-now.example/inv/7731",
+      "payload_type": "url",
+      "is_shortener": false,
+      "resolved_via": "none",
+      "resolved_url": null,
+      "defanged": "hxxp://invoice-pay-now[.]example/inv/7731"
+    }
+  ],
+  "msg-007": [
+    {
+      "source": "qr_image",
+      "raw_value": "upi://pay?pa=merchant@examplebank&pn=Test%20Shop&am=1&cu=INR",
+      "payload_type": "upi",
+      "is_shortener": false,
+      "resolved_via": "none",
+      "resolved_url": null,
+      "defanged": "upi://pay?pa=merchant@examplebank&pn=Test%20Shop&am=1&cu=INR"
+    },
+    {
+      "source": "qr_image",
+      "raw_value": "tel:+910000000000",
+      "payload_type": "phone",
+      "is_shortener": false,
+      "resolved_via": "none",
+      "resolved_url": null,
+      "defanged": "tel:+910000000000"
+    },
+    {
+      "source": "qr_image",
+      "raw_value": "WIFI:T:WPA;S:CorpGuest;P:notarealpass;;",
+      "payload_type": "wifi",
+      "is_shortener": false,
+      "resolved_via": "none",
+      "resolved_url": null,
+      "defanged": "WIFI:T:WPA;S:CorpGuest;P:notarealpass;;"
+    }
+  ],
+  "msg-008": [
+    {
+      "source": "plain_text",
+      "raw_value": "http://s.shrt.test/zzzz",
+      "payload_type": "url",
+      "is_shortener": true,
+      "resolved_via": "unresolved",
+      "resolved_url": null,
+      "defanged": "hxxp://s[.]shrt[.]test/zzzz"
+    },
+    {
+      "source": "qr_image",
+      "raw_value": "http://s.shrt.test/x7Kq",
+      "payload_type": "url",
+      "is_shortener": true,
+      "resolved_via": "mock_table",
+      "resolved_url": "http://bank-alerts-secure.example/login?ref=qr",
+      "defanged": "hxxp://s[.]shrt[.]test/x7Kq"
+    }
+  ],
+  "msg-009": [
+    {
+      "source": "plain_text",
+      "raw_value": "http://acct-verify-now.example/login?id=77",
+      "payload_type": "url",
+      "is_shortener": false,
+      "resolved_via": "none",
+      "resolved_url": null,
+      "defanged": "hxxp://acct-verify-now[.]example/login?id=77"
+    },
+    {
+      "source": "html_href",
+      "raw_value": "http://acct-verify-now.example/login?id=77",
+      "payload_type": "url",
+      "is_shortener": false,
+      "resolved_via": "none",
+      "resolved_url": null,
+      "defanged": "hxxp://acct-verify-now[.]example/login?id=77"
+    },
+    {
+      "source": "html_href",
+      "raw_value": "http://tracking.example/u?x=1",
+      "payload_type": "url",
+      "is_shortener": false,
+      "resolved_via": "none",
+      "resolved_url": null,
+      "defanged": "hxxp://tracking[.]example/u?x=1"
+    }
+  ],
+  "msg-010": [],
+  "msg-011": [
+    {
+      "source": "plain_text",
+      "raw_value": "https://docs.example/handbook.pdf",
+      "payload_type": "url",
+      "is_shortener": false,
+      "resolved_via": "none",
+      "resolved_url": null,
+      "defanged": "hxxps://docs[.]example/handbook[.]pdf"
+    }
+  ],
+  "msg-012": [
+    {
+      "source": "qr_image",
+      "raw_value": "http://office365-login-secure.example/m?id=012",
+      "payload_type": "url",
+      "is_shortener": false,
+      "resolved_via": "none",
+      "resolved_url": null,
+      "defanged": "hxxp://office365-login-secure[.]example/m?id=012"
+    }
+  ]
+}

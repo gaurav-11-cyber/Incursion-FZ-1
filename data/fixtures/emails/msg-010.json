@@ -1,0 +1,10 @@
+{
+  "id": "msg-010",
+  "received_at": "2026-12-10T09:00:00+05:30",
+  "recipient": "user042@corp.test",
+  "sender": "hr@corp.test",
+  "subject": "Team lunch on Friday",
+  "body_text": "Hi all, team lunch is on Friday at 1 PM. Please reply with your food choice.",
+  "attachments": [],
+  "label": "benign"
+}

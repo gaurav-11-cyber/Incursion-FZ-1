@@ -1,0 +1,14 @@
+{
+  "id": "msg-007",
+  "received_at": "2026-12-10T15:30:00+05:30",
+  "recipient": "user070@corp.test",
+  "sender": "desk@corp-it.test",
+  "subject": "Office codes",
+  "body_text": "Codes for the payment desk, helpdesk phone and guest Wi-Fi.",
+  "attachments": [
+    "qr_upi.png",
+    "qr_tel.png",
+    "qr_wifi.png"
+  ],
+  "label": "qr_nonurl"
+}

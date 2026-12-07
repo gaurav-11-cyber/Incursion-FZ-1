@@ -1,0 +1,12 @@
+{
+  "id": "msg-005",
+  "received_at": "2026-12-10T14:20:00+05:30",
+  "recipient": "user058@corp.test",
+  "sender": "hr@corp-payroll.test",
+  "subject": "Payroll and benefits update",
+  "body_text": "Scan the left code for payroll and the right code for benefits.",
+  "attachments": [
+    "qr_pair.png"
+  ],
+  "label": "phish_qr"
+}

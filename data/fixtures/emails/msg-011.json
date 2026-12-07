@@ -1,0 +1,12 @@
+{
+  "id": "msg-011",
+  "received_at": "2026-12-10T09:30:00+05:30",
+  "recipient": "user019@corp.test",
+  "sender": "it@corp.test",
+  "subject": "Updated handbook",
+  "body_text": "The new handbook is at https://docs.example/handbook.pdf. Logo attached.",
+  "attachments": [
+    "logo_no_qr.png"
+  ],
+  "label": "benign"
+}
