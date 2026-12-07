@@ -39,3 +39,18 @@ class ExtractedLink:
 
     def to_dict(self) -> dict:
         return asdict(self)
+
+
+# ---- Phase 2 (classify output) ----
+from dataclasses import dataclass as _dc, field as _field
+from typing import List as _List, Optional as _Optional
+
+
+@_dc
+class LinkScore:
+    msg_id: str
+    url: str  # defanged form, for display
+    url_score: float
+    text_score: _Optional[float]  # None when no message wording was given
+    final_score: float
+    top_reasons: _List[str] = _field(default_factory=list)

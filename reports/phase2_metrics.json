@@ -1,0 +1,459 @@
+{
+  "meta": {
+    "created_utc": "2026-12-07T20:17:40+00:00",
+    "seed": 42,
+    "data_source": "REAL (PhishTank snapshot + Tranco domains)",
+    "text_source": "SYNTHETIC wording corpus (optimistic: far easier than real mail)",
+    "url_model_family": "hist_gradient_boosting",
+    "train_rows": {
+      "train": 19310,
+      "val": 4138,
+      "test": 4138
+    }
+  },
+  "families": {
+    "random_forest": {
+      "status": "trained",
+      "val_pr_auc": 0.9917672916268883
+    },
+    "hist_gradient_boosting": {
+      "status": "trained",
+      "val_pr_auc": 0.9947952190503202
+    },
+    "xgboost": {
+      "status": "skipped",
+      "reason": "XGBoostError: \nXGBoost Library (libxgboost.dylib) could not be loaded.\nLikely causes:\n  * OpenMP runtime is not installed\n    - vcomp140.dll or libgomp-1.dll for Windows\n    "
+    },
+    "lightgbm": {
+      "status": "skipped",
+      "reason": "OSError: dlopen(/Users/gauravraj/Downloads/quishing-to-incident/.venv/lib/python3.11/site-packages/lightgbm/lib/lib_lightgbm.dylib, 0x0006): Library not loaded: @rpath/l"
+    }
+  },
+  "url_models": {
+    "random_forest": {
+      "threshold": 0.7068169124470293,
+      "val": {
+        "threshold": 0.7068169124470293,
+        "n": 4138,
+        "class_balance": {
+          "phish": 2061,
+          "benign": 2077,
+          "phish_share": 0.49806669888835187
+        },
+        "confusion_matrix": {
+          "tp": 1897,
+          "fp": 41,
+          "tn": 2036,
+          "fn": 164
+        },
+        "precision": 0.9788441692466461,
+        "recall": 0.9204269771955361,
+        "false_positive_rate": 0.01974000962927299,
+        "f1": 0.9487371842960741,
+        "accuracy": 0.9504591590140165,
+        "roc_auc": 0.9914831626718734,
+        "pr_auc": 0.9917672916268883,
+        "precision_if_1pct_phish": 0.320183268393069,
+        "precision_if_10pct_phish": 0.8382094712607683
+      },
+      "test": {
+        "threshold": 0.7068169124470293,
+        "n": 4138,
+        "class_balance": {
+          "phish": 2036,
+          "benign": 2102,
+          "phish_share": 0.49202513291445144
+        },
+        "confusion_matrix": {
+          "tp": 1870,
+          "fp": 35,
+          "tn": 2067,
+          "fn": 166
+        },
+        "precision": 0.9816272965879265,
+        "recall": 0.918467583497053,
+        "false_positive_rate": 0.01665080875356803,
+        "f1": 0.9489977163156559,
+        "accuracy": 0.9514258095698405,
+        "roc_auc": 0.9917428251510862,
+        "pr_auc": 0.9920059134756547,
+        "precision_if_1pct_phish": 0.35781231225217286,
+        "precision_if_10pct_phish": 0.8597268639218911
+      }
+    },
+    "hist_gradient_boosting": {
+      "threshold": 0.7325581395348837,
+      "val": {
+        "threshold": 0.7325581395348837,
+        "n": 4138,
+        "class_balance": {
+          "phish": 2061,
+          "benign": 2077,
+          "phish_share": 0.49806669888835187
+        },
+        "confusion_matrix": {
+          "tp": 1958,
+          "fp": 39,
+          "tn": 2038,
+          "fn": 103
+        },
+        "precision": 0.9804707060590886,
+        "recall": 0.9500242600679282,
+        "false_positive_rate": 0.018777082330284064,
+        "f1": 0.9650073928043371,
+        "accuracy": 0.9656839052682455,
+        "roc_auc": 0.9945235553929652,
+        "pr_auc": 0.9947952190503202,
+        "precision_if_1pct_phish": 0.33821265244251064,
+        "precision_if_10pct_phish": 0.848980319516377
+      },
+      "test": {
+        "threshold": 0.7325581395348837,
+        "n": 4138,
+        "class_balance": {
+          "phish": 2036,
+          "benign": 2102,
+          "phish_share": 0.49202513291445144
+        },
+        "confusion_matrix": {
+          "tp": 1927,
+          "fp": 20,
+          "tn": 2082,
+          "fn": 109
+        },
+        "precision": 0.9897277863379559,
+        "recall": 0.9464636542239686,
+        "false_positive_rate": 0.009514747859181731,
+        "f1": 0.9676123524981171,
+        "accuracy": 0.9688255195746738,
+        "roc_auc": 0.9951120085838353,
+        "pr_auc": 0.9948113071774829,
+        "precision_if_1pct_phish": 0.5011924273624031,
+        "precision_if_10pct_phish": 0.9170302968009755
+      }
+    }
+  },
+  "rule_baseline": {
+    "threshold": 0.5,
+    "val": {
+      "threshold": 0.5,
+      "n": 4138,
+      "class_balance": {
+        "phish": 2061,
+        "benign": 2077,
+        "phish_share": 0.49806669888835187
+      },
+      "confusion_matrix": {
+        "tp": 360,
+        "fp": 12,
+        "tn": 2065,
+        "fn": 1701
+      },
+      "precision": 0.967741935483871,
+      "recall": 0.17467248908296942,
+      "false_positive_rate": 0.005777563793933558,
+      "f1": 0.2959309494451295,
+      "accuracy": 0.5860318994683422,
+      "roc_auc": 0.8677728183050563,
+      "pr_auc": 0.8491016599651253,
+      "precision_if_1pct_phish": 0.23394118243357398,
+      "precision_if_10pct_phish": 0.7706006752495084
+    },
+    "test": {
+      "threshold": 0.5,
+      "n": 4138,
+      "class_balance": {
+        "phish": 2036,
+        "benign": 2102,
+        "phish_share": 0.49202513291445144
+      },
+      "confusion_matrix": {
+        "tp": 374,
+        "fp": 18,
+        "tn": 2084,
+        "fn": 1662
+      },
+      "precision": 0.9540816326530612,
+      "recall": 0.18369351669941061,
+      "false_positive_rate": 0.008563273073263558,
+      "f1": 0.30807248764415157,
+      "accuracy": 0.5940067665538907,
+      "roc_auc": 0.86342306139349,
+      "pr_auc": 0.8378589923112966,
+      "precision_if_1pct_phish": 0.17809120358833794,
+      "precision_if_10pct_phish": 0.7044463162422266
+    }
+  },
+  "host_only_ablation": {
+    "threshold": 0.6950883588663155,
+    "val": {
+      "threshold": 0.6950883588663155,
+      "n": 4138,
+      "class_balance": {
+        "phish": 2061,
+        "benign": 2077,
+        "phish_share": 0.49806669888835187
+      },
+      "confusion_matrix": {
+        "tp": 1597,
+        "fp": 34,
+        "tn": 2043,
+        "fn": 464
+      },
+      "precision": 0.9791538933169834,
+      "recall": 0.774866569626395,
+      "false_positive_rate": 0.01636976408281175,
+      "f1": 0.8651137594799566,
+      "accuracy": 0.8796520057999033,
+      "roc_auc": 0.9232835213517798,
+      "pr_auc": 0.9419712866309953,
+      "precision_if_1pct_phish": 0.3234711893894217,
+      "precision_if_10pct_phish": 0.8402420689856079
+    },
+    "test": {
+      "threshold": 0.6950883588663155,
+      "n": 4138,
+      "class_balance": {
+        "phish": 2036,
+        "benign": 2102,
+        "phish_share": 0.49202513291445144
+      },
+      "confusion_matrix": {
+        "tp": 1559,
+        "fp": 14,
+        "tn": 2088,
+        "fn": 477
+      },
+      "precision": 0.9910998092816274,
+      "recall": 0.7657170923379175,
+      "false_positive_rate": 0.006660323501427212,
+      "f1": 0.8639512330285397,
+      "accuracy": 0.8813436442725955,
+      "roc_auc": 0.9283362136163704,
+      "pr_auc": 0.9440332607651168,
+      "precision_if_1pct_phish": 0.537311724677541,
+      "precision_if_10pct_phish": 0.9274000057732242
+    }
+  },
+  "text_model": {
+    "source": "SYNTHETIC wording corpus (optimistic: far easier than real mail)",
+    "threshold": 0.8313660943756398,
+    "val": {
+      "threshold": 0.8313660943756398,
+      "n": 450,
+      "class_balance": {
+        "phish": 223,
+        "benign": 227,
+        "phish_share": 0.4955555555555556
+      },
+      "confusion_matrix": {
+        "tp": 223,
+        "fp": 0,
+        "tn": 227,
+        "fn": 0
+      },
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positive_rate": 0.0,
+      "f1": 1.0,
+      "accuracy": 1.0,
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "precision_if_1pct_phish": 1.0,
+      "precision_if_10pct_phish": 1.0
+    },
+    "test": {
+      "threshold": 0.8313660943756398,
+      "n": 450,
+      "class_balance": {
+        "phish": 233,
+        "benign": 217,
+        "phish_share": 0.5177777777777778
+      },
+      "confusion_matrix": {
+        "tp": 233,
+        "fp": 0,
+        "tn": 217,
+        "fn": 0
+      },
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positive_rate": 0.0,
+      "f1": 1.0,
+      "accuracy": 1.0,
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "precision_if_1pct_phish": 1.0,
+      "precision_if_10pct_phish": 1.0
+    }
+  },
+  "final_score": {
+    "url_weight": 0.8,
+    "text_weight": 0.19999999999999996,
+    "val_pr_auc_by_weight": {
+      "0.6": 0.9968128241433537,
+      "0.65": 0.9970756988743276,
+      "0.7": 0.9971008492996376,
+      "0.75": 0.9970949553218086,
+      "0.8": 0.9972663360188935,
+      "0.85": 0.9969862174216583,
+      "0.9": 0.9966099723179299,
+      "0.95": 0.9961323433381339
+    },
+    "threshold": 0.7681660235632508,
+    "val": {
+      "threshold": 0.7681660235632508,
+      "n": 4138,
+      "class_balance": {
+        "phish": 2061,
+        "benign": 2077,
+        "phish_share": 0.49806669888835187
+      },
+      "confusion_matrix": {
+        "tp": 1946,
+        "fp": 7,
+        "tn": 2070,
+        "fn": 115
+      },
+      "precision": 0.996415770609319,
+      "recall": 0.9442018437651626,
+      "false_positive_rate": 0.003370245546461242,
+      "f1": 0.9696063776781266,
+      "accuracy": 0.9705171580473658,
+      "roc_auc": 0.9969243326495663,
+      "pr_auc": 0.9972663360188935,
+      "precision_if_1pct_phish": 0.7388952517451645,
+      "precision_if_10pct_phish": 0.9688751667491673
+    },
+    "test": {
+      "threshold": 0.7681660235632508,
+      "n": 4138,
+      "class_balance": {
+        "phish": 2036,
+        "benign": 2102,
+        "phish_share": 0.49202513291445144
+      },
+      "confusion_matrix": {
+        "tp": 1910,
+        "fp": 4,
+        "tn": 2098,
+        "fn": 126
+      },
+      "precision": 0.9979101358411703,
+      "recall": 0.9381139489194499,
+      "false_positive_rate": 0.0019029495718363464,
+      "f1": 0.9670886075949366,
+      "accuracy": 0.9685838569357177,
+      "roc_auc": 0.9977286810764937,
+      "pr_auc": 0.9977873594645857,
+      "precision_if_1pct_phish": 0.8327643040682204,
+      "precision_if_10pct_phish": 0.9820709588475474
+    },
+    "pairing_note": "Link label is the truth; wording drawn from the other class 15% of the time."
+  },
+  "uci_benchmark": {
+    "dataset": "UCI Phishing Websites (deduplicated rows)",
+    "rows": 5785,
+    "features": 30,
+    "split": {
+      "train": 4049,
+      "val": 868,
+      "test": 868
+    },
+    "test": {
+      "threshold": 0.5356912861920343,
+      "n": 868,
+      "class_balance": {
+        "phish": 447,
+        "benign": 421,
+        "phish_share": 0.5149769585253456
+      },
+      "confusion_matrix": {
+        "tp": 421,
+        "fp": 10,
+        "tn": 411,
+        "fn": 26
+      },
+      "precision": 0.9767981438515081,
+      "recall": 0.941834451901566,
+      "false_positive_rate": 0.023752969121140142,
+      "f1": 0.958997722095672,
+      "accuracy": 0.9585253456221198,
+      "roc_auc": 0.9925074526933315,
+      "pr_auc": 0.9934188902812274,
+      "precision_if_1pct_phish": 0.2859782080800812,
+      "precision_if_10pct_phish": 0.8150098174009408
+    },
+    "top_features": [
+      [
+        "SSLfinal_State",
+        0.3477
+      ],
+      [
+        "URL_of_Anchor",
+        0.2494
+      ],
+      [
+        "having_Sub_Domain",
+        0.061
+      ],
+      [
+        "Prefix_Suffix",
+        0.0579
+      ],
+      [
+        "web_traffic",
+        0.0578
+      ]
+    ],
+    "note": "Page-feature benchmark only. Not usable on QR links without visiting the site."
+  },
+  "latency": {
+    "url_score_median_ms": 3.578874999220716,
+    "url_score_p95_ms": 5.994575305157922,
+    "n": 200
+  },
+  "top_feature_importances": [
+    [
+      "subdomain_depth",
+      0.18634905314119596
+    ],
+    [
+      "path_length",
+      0.1131051393452445
+    ],
+    [
+      "entropy_path",
+      0.08744028351592317
+    ],
+    [
+      "host_length",
+      0.08613906649750426
+    ],
+    [
+      "entropy_host",
+      0.08164401271992491
+    ],
+    [
+      "is_free_hosting",
+      0.08162940477621204
+    ],
+    [
+      "url_length",
+      0.0722283513716714
+    ],
+    [
+      "path_segments",
+      0.06987105421822037
+    ],
+    [
+      "num_digits_url",
+      0.04410173119188132
+    ],
+    [
+      "longest_label_len",
+      0.03300766447263392
+    ]
+  ],
+  "runtime_seconds": 10.1
+}
