@@ -1,0 +1,156 @@
+{
+  "metrics": {
+    "incident_alert_reduction": "11 alerts -> 4 incidents (2.8x)",
+    "fixtures_evaluated": 12,
+    "correlation_accuracy": 1.0,
+    "join_precision": 1.0,
+    "join_recall": 1.0,
+    "join_false_positive_rate": 0.0,
+    "confusion": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "tn": 7
+    },
+    "grouping_accuracy": 1.0,
+    "alert_purity": 1.0,
+    "alerts_mapped_to_attacks": 50,
+    "raw_alerts": 119,
+    "incidents": 4,
+    "standalone": 109,
+    "alert_reduction": 1.053,
+    "latency": {
+      "correlate_all_ms_median": 0.432,
+      "correlate_all_ms_p95": 0.493,
+      "per_message_ms_median": 0.138,
+      "per_message_ms_p95": 0.227,
+      "note": "correlation stage only; Phase 5 adds ingest + scoring for end-to-end latency"
+    },
+    "phase2_threshold": 0.7681660235632508
+  },
+  "per_message": [
+    {
+      "msg_id": "msg-001",
+      "expected": "join",
+      "predicted": "join",
+      "ok": true,
+      "incident": "inc-1"
+    },
+    {
+      "msg_id": "msg-002",
+      "expected": "join",
+      "predicted": "join",
+      "ok": true,
+      "incident": "inc-3"
+    },
+    {
+      "msg_id": "msg-003",
+      "expected": "join",
+      "predicted": "join",
+      "ok": true,
+      "incident": "inc-4"
+    },
+    {
+      "msg_id": "msg-004",
+      "expected": "no_join",
+      "predicted": "no_join",
+      "ok": true,
+      "incident": null
+    },
+    {
+      "msg_id": "msg-005",
+      "expected": "join",
+      "predicted": "join",
+      "ok": true,
+      "incident": "inc-2"
+    },
+    {
+      "msg_id": "msg-006",
+      "expected": "no_join",
+      "predicted": "no_join",
+      "ok": true,
+      "incident": null
+    },
+    {
+      "msg_id": "msg-007",
+      "expected": "no_join",
+      "predicted": "no_join",
+      "ok": true,
+      "incident": null
+    },
+    {
+      "msg_id": "msg-008",
+      "expected": "no_join",
+      "predicted": "no_join",
+      "ok": true,
+      "incident": null
+    },
+    {
+      "msg_id": "msg-009",
+      "expected": "join",
+      "predicted": "join",
+      "ok": true,
+      "incident": "inc-1"
+    },
+    {
+      "msg_id": "msg-010",
+      "expected": "no_join",
+      "predicted": "no_join",
+      "ok": true,
+      "incident": null
+    },
+    {
+      "msg_id": "msg-011",
+      "expected": "no_join",
+      "predicted": "no_join",
+      "ok": true,
+      "incident": null
+    },
+    {
+      "msg_id": "msg-012",
+      "expected": "no_join",
+      "predicted": "no_join",
+      "ok": true,
+      "incident": null
+    }
+  ],
+  "per_incident": [
+    {
+      "incident_id": "inc-1",
+      "user": "user042@corp.test",
+      "attack": "atk-demo-042",
+      "alert_purity": "2/2",
+      "msgs": {
+        "msg-001": true,
+        "msg-009": true
+      }
+    },
+    {
+      "incident_id": "inc-2",
+      "user": "user058@corp.test",
+      "attack": "atk-fx-058",
+      "alert_purity": "2/2",
+      "msgs": {
+        "msg-005": true
+      }
+    },
+    {
+      "incident_id": "inc-3",
+      "user": "user011@corp.test",
+      "attack": "atk-fx-011",
+      "alert_purity": "1/1",
+      "msgs": {
+        "msg-002": true
+      }
+    },
+    {
+      "incident_id": "inc-4",
+      "user": "user023@corp.test",
+      "attack": "atk-fx-023",
+      "alert_purity": "1/1",
+      "msgs": {
+        "msg-003": true
+      }
+    }
+  ]
+}

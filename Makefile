@@ -9,3 +9,11 @@ test:       ## run the unit tests
 	python -m pytest -q
 
 .PHONY: fixtures ingest test
+
+# phase4:begin
+correlate:
+	python -m src.correlate
+
+correlate-eval:
+	python -m src.correlate.evaluate
+# phase4:end

@@ -108,3 +108,19 @@ What Phase 4 gets:
 
 Commands: `python -m src.logsim --seed 2027`, then `python -m src.anomaly`.
 <!-- phase3:architecture:end -->
+
+<!-- phase4:begin -->
+## Correlation engine (Phase 4)
+
+```
+LinkScore (per msg) ─┐
+Message fixtures ────┼─> pair candidates (same user, chain starts 0-72 h after email)
+alerts.jsonl ──> chains (shared IP/device) ─┘        │
+auth_events.jsonl ──> per-user baseline before email ─> trail score
+                                                     │
+                      pair score + gates ──> Incident (timeline, explanation, actions, ATT&CK)
+                                         └─> standalone alerts (fairness rule)
+```
+
+Run: `python -m src.correlate` (writes incidents) and `python -m src.correlate.evaluate` (metrics).
+<!-- phase4:end -->
