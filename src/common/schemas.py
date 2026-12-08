@@ -54,3 +54,62 @@ class LinkScore:
     text_score: _Optional[float]  # None when no message wording was given
     final_score: float
     top_reasons: _List[str] = _field(default_factory=list)
+
+
+# >>> phase3:schemas (managed by tools/apply_phase3.py, do not edit by hand)
+from dataclasses import asdict as _asdict_p3
+from dataclasses import dataclass as _dataclass_p3
+from dataclasses import field as _field_p3
+
+
+@_dataclass_p3
+class LogEvent:
+    """One simulated authentication-log line (shape from the project PDF).
+
+    `action` and `detail` are optional Phase 3 additions:
+      action = "login" (default) | "mail_forward_rule" | "file_download"
+      detail = free text, e.g. "to=someone@relay.example" or "files=640"
+    Old code that never sets them keeps working.
+    """
+
+    event_id: str
+    ts: str
+    user: str
+    result: str
+    ip: str
+    country: str
+    city: str
+    lat: float
+    lon: float
+    device_id: str
+    user_agent: str
+    action: str = "login"
+    detail: str = ""
+
+    def to_dict(self) -> dict:
+        return _asdict_p3(self)
+
+    @classmethod
+    def from_dict(cls, d: dict) -> "LogEvent":
+        return cls(**{k: d[k] for k in cls.__dataclass_fields__ if k in d})
+
+
+@_dataclass_p3
+class Alert:
+    """Output of any detector. kind is "qr_phish" or "login_anomaly"."""
+
+    alert_id: str
+    kind: str
+    user: str
+    ts: str
+    score: float
+    reasons: list = _field_p3(default_factory=list)
+    evidence_ref: str = ""
+
+    def to_dict(self) -> dict:
+        return _asdict_p3(self)
+
+    @classmethod
+    def from_dict(cls, d: dict) -> "Alert":
+        return cls(**{k: d[k] for k in cls.__dataclass_fields__ if k in d})
+# <<< phase3:schemas

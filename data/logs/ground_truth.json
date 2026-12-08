@@ -1,0 +1,1930 @@
+{
+  "seed": 2027,
+  "config_fingerprint": "06eba7b59a9c225f",
+  "start": "2026-11-16T00:00:00+05:30",
+  "end": "2026-12-16T00:00:00+05:30",
+  "timezone": "+05:30",
+  "n_users": 100,
+  "n_events": 8618,
+  "warmup_days": 7,
+  "attacks": [
+    {
+      "attack_id": "atk-017",
+      "user": "user081@corp.test",
+      "type": "odd_hours",
+      "signals": [
+        "odd_hours"
+      ],
+      "start": "2026-11-23T01:15:20+05:30",
+      "end": "2026-11-23T01:15:20+05:30",
+      "params": {
+        "hour": "01:15",
+        "usual_window": "8.25-17.86"
+      },
+      "linked_msg_ids": [],
+      "scripted": false,
+      "note": "background attack on a user with no fixture email",
+      "event_ids": [
+        "ev-001939"
+      ]
+    },
+    {
+      "attack_id": "atk-004",
+      "user": "user069@corp.test",
+      "type": "impossible_travel",
+      "signals": [
+        "impossible_travel",
+        "new_country",
+        "new_device"
+      ],
+      "start": "2026-11-23T12:45:22+05:30",
+      "end": "2026-11-23T12:45:22+05:30",
+      "params": {
+        "from_city": "Bengaluru",
+        "to_city": "Amsterdam",
+        "gap_min": 71,
+        "distance_km": 7697,
+        "speed_kmh": 6504,
+        "ip": "203.0.113.211",
+        "device_id": "dev-4dfd6c"
+      },
+      "linked_msg_ids": [],
+      "scripted": false,
+      "note": "background attack on a user with no fixture email",
+      "event_ids": [
+        "ev-002106"
+      ]
+    },
+    {
+      "attack_id": "atk-022",
+      "user": "user075@corp.test",
+      "type": "new_device",
+      "signals": [
+        "new_device"
+      ],
+      "start": "2026-11-23T14:46:26+05:30",
+      "end": "2026-11-23T14:46:26+05:30",
+      "params": {
+        "device_id": "dev-1d0989",
+        "ip": "198.51.100.224",
+        "city": "Bengaluru"
+      },
+      "linked_msg_ids": [],
+      "scripted": false,
+      "note": "background attack on a user with no fixture email",
+      "event_ids": [
+        "ev-002181"
+      ]
+    },
+    {
+      "attack_id": "atk-020",
+      "user": "user088@corp.test",
+      "type": "new_device",
+      "signals": [
+        "new_device"
+      ],
+      "start": "2026-11-24T13:00:37+05:30",
+      "end": "2026-11-24T13:00:37+05:30",
+      "params": {
+        "device_id": "dev-21797e",
+        "ip": "198.51.100.225",
+        "city": "Kochi"
+      },
+      "linked_msg_ids": [],
+      "scripted": false,
+      "note": "background attack on a user with no fixture email",
+      "event_ids": [
+        "ev-002501"
+      ]
+    },
+    {
+      "attack_id": "atk-028",
+      "user": "user004@corp.test",
+      "type": "failure_burst",
+      "signals": [
+        "failure_burst",
+        "new_device"
+      ],
+      "start": "2026-11-26T10:21:00+05:30",
+      "end": "2026-11-26T10:28:03+05:30",
+      "params": {
+        "failures": 9,
+        "ip": "198.51.100.83",
+        "device_id": "dev-8ec76c"
+      },
+      "linked_msg_ids": [],
+      "scripted": false,
+      "note": "background attack on a user with no fixture email",
+      "event_ids": [
+        "ev-003148",
+        "ev-003150",
+        "ev-003154",
+        "ev-003156",
+        "ev-003158",
+        "ev-003160",
+        "ev-003161",
+        "ev-003162",
+        "ev-003163",
+        "ev-003164"
+      ]
+    },
+    {
+      "attack_id": "atk-031",
+      "user": "user038@corp.test",
+      "type": "post_compromise",
+      "signals": [
+        "new_device",
+        "post_compromise"
+      ],
+      "start": "2026-11-26T14:53:55+05:30",
+      "end": "2026-11-26T15:08:55+05:30",
+      "params": {
+        "post_action": "file_download",
+        "files": 794,
+        "ip": "198.51.100.1",
+        "device_id": "dev-44fa82"
+      },
+      "linked_msg_ids": [],
+      "scripted": false,
+      "note": "background attack on a user with no fixture email",
+      "event_ids": [
+        "ev-003339",
+        "ev-003342"
+      ]
+    },
+    {
+      "attack_id": "atk-001",
+      "user": "user047@corp.test",
+      "type": "impossible_travel",
+      "signals": [
+        "impossible_travel",
+        "new_country",
+        "new_device"
+      ],
+      "start": "2026-11-28T10:59:14+05:30",
+      "end": "2026-11-28T10:59:14+05:30",
+      "params": {
+        "from_city": "Bengaluru",
+        "to_city": "Ashburn",
+        "gap_min": 66,
+        "distance_km": 13680,
+        "speed_kmh": 12436,
+        "ip": "203.0.113.149",
+        "device_id": "dev-48a840"
+      },
+      "linked_msg_ids": [],
+      "scripted": false,
+      "note": "background attack on a user with no fixture email",
+      "event_ids": [
+        "ev-003833"
+      ]
+    },
+    {
+      "attack_id": "atk-010",
+      "user": "user048@corp.test",
+      "type": "new_country",
+      "signals": [
+        "new_country"
+      ],
+      "start": "2026-11-28T13:15:06+05:30",
+      "end": "2026-11-28T13:15:06+05:30",
+      "params": {
+        "city": "Amsterdam",
+        "country": "NL",
+        "ip": "203.0.113.219",
+        "device_id": "dev-1cf317",
+        "quiet_before_h": 10.0
+      },
+      "linked_msg_ids": [],
+      "scripted": false,
+      "note": "background attack on a user with no fixture email",
+      "event_ids": [
+        "ev-003835"
+      ]
+    },
+    {
+      "attack_id": "atk-026",
+      "user": "user035@corp.test",
+      "type": "failure_burst",
+      "signals": [
+        "failure_burst",
+        "new_device"
+      ],
+      "start": "2026-11-28T14:17:03+05:30",
+      "end": "2026-11-28T14:27:24+05:30",
+      "params": {
+        "failures": 9,
+        "ip": "198.51.100.59",
+        "device_id": "dev-8b42ab"
+      },
+      "linked_msg_ids": [],
+      "scripted": false,
+      "note": "background attack on a user with no fixture email",
+      "event_ids": [
+        "ev-003838",
+        "ev-003839",
+        "ev-003840",
+        "ev-003841",
+        "ev-003842",
+        "ev-003843",
+        "ev-003844",
+        "ev-003845",
+        "ev-003846",
+        "ev-003847"
+      ]
+    },
+    {
+      "attack_id": "atk-008",
+      "user": "user086@corp.test",
+      "type": "new_country",
+      "signals": [
+        "new_country"
+      ],
+      "start": "2026-11-28T14:47:37+05:30",
+      "end": "2026-11-28T14:47:37+05:30",
+      "params": {
+        "city": "Ashburn",
+        "country": "US",
+        "ip": "203.0.113.141",
+        "device_id": "dev-aaf9a4",
+        "quiet_before_h": 10.0
+      },
+      "linked_msg_ids": [],
+      "scripted": false,
+      "note": "background attack on a user with no fixture email",
+      "event_ids": [
+        "ev-003848"
+      ]
+    },
+    {
+      "attack_id": "atk-013",
+      "user": "user091@corp.test",
+      "type": "odd_hours",
+      "signals": [
+        "odd_hours"
+      ],
+      "start": "2026-11-30T03:05:38+05:30",
+      "end": "2026-11-30T03:05:38+05:30",
+      "params": {
+        "hour": "03:05",
+        "usual_window": "7.25-16.58"
+      },
+      "linked_msg_ids": [],
+      "scripted": false,
+      "note": "background attack on a user with no fixture email",
+      "event_ids": [
+        "ev-003868"
+      ]
+    },
+    {
+      "attack_id": "atk-035",
+      "user": "user029@corp.test",
+      "type": "post_compromise",
+      "signals": [
+        "new_device",
+        "post_compromise"
+      ],
+      "start": "2026-11-30T14:53:57+05:30",
+      "end": "2026-11-30T15:23:57+05:30",
+      "params": {
+        "post_action": "file_download",
+        "files": 470,
+        "ip": "198.51.100.71",
+        "device_id": "dev-1166ab"
+      },
+      "linked_msg_ids": [],
+      "scripted": false,
+      "note": "background attack on a user with no fixture email",
+      "event_ids": [
+        "ev-004117",
+        "ev-004143"
+      ]
+    },
+    {
+      "attack_id": "atk-024",
+      "user": "user028@corp.test",
+      "type": "new_device",
+      "signals": [
+        "new_device"
+      ],
+      "start": "2026-11-30T18:41:45+05:30",
+      "end": "2026-11-30T18:41:45+05:30",
+      "params": {
+        "device_id": "dev-91a48b",
+        "ip": "198.51.100.130",
+        "city": "Kochi"
+      },
+      "linked_msg_ids": [],
+      "scripted": false,
+      "note": "background attack on a user with no fixture email",
+      "event_ids": [
+        "ev-004254"
+      ]
+    },
+    {
+      "attack_id": "atk-027",
+      "user": "user096@corp.test",
+      "type": "failure_burst",
+      "signals": [
+        "failure_burst",
+        "new_device"
+      ],
+      "start": "2026-12-01T13:05:02+05:30",
+      "end": "2026-12-01T13:09:27+05:30",
+      "params": {
+        "failures": 5,
+        "ip": "198.51.100.81",
+        "device_id": "dev-6ad48d"
+      },
+      "linked_msg_ids": [],
+      "scripted": false,
+      "note": "background attack on a user with no fixture email",
+      "event_ids": [
+        "ev-004438",
+        "ev-004439",
+        "ev-004440",
+        "ev-004441",
+        "ev-004442",
+        "ev-004446"
+      ]
+    },
+    {
+      "attack_id": "atk-016",
+      "user": "user053@corp.test",
+      "type": "odd_hours",
+      "signals": [
+        "odd_hours"
+      ],
+      "start": "2026-12-02T04:20:39+05:30",
+      "end": "2026-12-02T04:20:39+05:30",
+      "params": {
+        "hour": "04:20",
+        "usual_window": "9.25-18.57"
+      },
+      "linked_msg_ids": [],
+      "scripted": false,
+      "note": "background attack on a user with no fixture email",
+      "event_ids": [
+        "ev-004656"
+      ]
+    },
+    {
+      "attack_id": "atk-015",
+      "user": "user007@corp.test",
+      "type": "odd_hours",
+      "signals": [
+        "odd_hours"
+      ],
+      "start": "2026-12-03T02:30:25+05:30",
+      "end": "2026-12-03T02:30:25+05:30",
+      "params": {
+        "hour": "02:30",
+        "usual_window": "8.75-17.85"
+      },
+      "linked_msg_ids": [],
+      "scripted": false,
+      "note": "background attack on a user with no fixture email",
+      "event_ids": [
+        "ev-005049"
+      ]
+    },
+    {
+      "attack_id": "atk-025",
+      "user": "user059@corp.test",
+      "type": "failure_burst",
+      "signals": [
+        "failure_burst",
+        "new_device"
+      ],
+      "start": "2026-12-03T12:02:43+05:30",
+      "end": "2026-12-03T12:07:07+05:30",
+      "params": {
+        "failures": 6,
+        "ip": "198.51.100.151",
+        "device_id": "dev-5bdfb4"
+      },
+      "linked_msg_ids": [],
+      "scripted": false,
+      "note": "background attack on a user with no fixture email",
+      "event_ids": [
+        "ev-005190",
+        "ev-005191",
+        "ev-005193",
+        "ev-005195",
+        "ev-005196",
+        "ev-005199",
+        "ev-005200"
+      ]
+    },
+    {
+      "attack_id": "atk-002",
+      "user": "user055@corp.test",
+      "type": "impossible_travel",
+      "signals": [
+        "impossible_travel",
+        "new_country",
+        "new_device"
+      ],
+      "start": "2026-12-05T09:46:08+05:30",
+      "end": "2026-12-05T09:46:08+05:30",
+      "params": {
+        "from_city": "Hyderabad",
+        "to_city": "Sao Paulo",
+        "gap_min": 67,
+        "distance_km": 14290,
+        "speed_kmh": 12797,
+        "ip": "203.0.113.210",
+        "device_id": "dev-445278"
+      },
+      "linked_msg_ids": [],
+      "scripted": false,
+      "note": "background attack on a user with no fixture email",
+      "event_ids": [
+        "ev-005820"
+      ]
+    },
+    {
+      "attack_id": "atk-005",
+      "user": "user099@corp.test",
+      "type": "impossible_travel",
+      "signals": [
+        "impossible_travel",
+        "new_country",
+        "new_device"
+      ],
+      "start": "2026-12-05T11:08:51+05:30",
+      "end": "2026-12-05T11:08:51+05:30",
+      "params": {
+        "from_city": "Bengaluru",
+        "to_city": "Warsaw",
+        "gap_min": 49,
+        "distance_km": 6626,
+        "speed_kmh": 8114,
+        "ip": "203.0.113.46",
+        "device_id": "dev-4e2f52"
+      },
+      "linked_msg_ids": [],
+      "scripted": false,
+      "note": "background attack on a user with no fixture email",
+      "event_ids": [
+        "ev-005823"
+      ]
+    },
+    {
+      "attack_id": "atk-007",
+      "user": "user084@corp.test",
+      "type": "new_country",
+      "signals": [
+        "new_country"
+      ],
+      "start": "2026-12-05T16:37:37+05:30",
+      "end": "2026-12-05T16:37:37+05:30",
+      "params": {
+        "city": "Warsaw",
+        "country": "PL",
+        "ip": "203.0.113.162",
+        "device_id": "dev-5a6fc0",
+        "quiet_before_h": 10.0
+      },
+      "linked_msg_ids": [],
+      "scripted": false,
+      "note": "background attack on a user with no fixture email",
+      "event_ids": [
+        "ev-005836"
+      ]
+    },
+    {
+      "attack_id": "atk-003",
+      "user": "user079@corp.test",
+      "type": "impossible_travel",
+      "signals": [
+        "impossible_travel",
+        "new_country",
+        "new_device"
+      ],
+      "start": "2026-12-06T15:26:05+05:30",
+      "end": "2026-12-06T15:26:05+05:30",
+      "params": {
+        "from_city": "Hyderabad",
+        "to_city": "Frankfurt",
+        "gap_min": 82,
+        "distance_km": 7101,
+        "speed_kmh": 5196,
+        "ip": "203.0.113.253",
+        "device_id": "dev-71be6d"
+      },
+      "linked_msg_ids": [],
+      "scripted": false,
+      "note": "background attack on a user with no fixture email",
+      "event_ids": [
+        "ev-005856"
+      ]
+    },
+    {
+      "attack_id": "atk-019",
+      "user": "user039@corp.test",
+      "type": "new_device",
+      "signals": [
+        "new_device"
+      ],
+      "start": "2026-12-07T14:13:39+05:30",
+      "end": "2026-12-07T14:13:39+05:30",
+      "params": {
+        "device_id": "dev-e688d4",
+        "ip": "198.51.100.244",
+        "city": "Mumbai"
+      },
+      "linked_msg_ids": [],
+      "scripted": false,
+      "note": "background attack on a user with no fixture email",
+      "event_ids": [
+        "ev-006098"
+      ]
+    },
+    {
+      "attack_id": "atk-029",
+      "user": "user044@corp.test",
+      "type": "failure_burst",
+      "signals": [
+        "failure_burst",
+        "new_device"
+      ],
+      "start": "2026-12-07T14:32:02+05:30",
+      "end": "2026-12-07T14:37:08+05:30",
+      "params": {
+        "failures": 6,
+        "ip": "198.51.100.30",
+        "device_id": "dev-5bab95"
+      },
+      "linked_msg_ids": [],
+      "scripted": false,
+      "note": "background attack on a user with no fixture email",
+      "event_ids": [
+        "ev-006114",
+        "ev-006115",
+        "ev-006116",
+        "ev-006117",
+        "ev-006118",
+        "ev-006119",
+        "ev-006120"
+      ]
+    },
+    {
+      "attack_id": "atk-021",
+      "user": "user052@corp.test",
+      "type": "new_device",
+      "signals": [
+        "new_device"
+      ],
+      "start": "2026-12-07T15:35:09+05:30",
+      "end": "2026-12-07T15:35:09+05:30",
+      "params": {
+        "device_id": "dev-ef5b80",
+        "ip": "198.51.100.66",
+        "city": "Pune"
+      },
+      "linked_msg_ids": [],
+      "scripted": false,
+      "note": "background attack on a user with no fixture email",
+      "event_ids": [
+        "ev-006155"
+      ]
+    },
+    {
+      "attack_id": "atk-036",
+      "user": "user030@corp.test",
+      "type": "post_compromise",
+      "signals": [
+        "new_device",
+        "post_compromise"
+      ],
+      "start": "2026-12-08T15:10:30+05:30",
+      "end": "2026-12-08T15:38:30+05:30",
+      "params": {
+        "post_action": "mail_forward_rule",
+        "forward_to": "inbox886@relay-mail.example",
+        "ip": "198.51.100.138",
+        "device_id": "dev-91f57f"
+      },
+      "linked_msg_ids": [],
+      "scripted": false,
+      "note": "background attack on a user with no fixture email",
+      "event_ids": [
+        "ev-006516",
+        "ev-006535"
+      ]
+    },
+    {
+      "attack_id": "atk-fx-017a",
+      "user": "user017@corp.test",
+      "type": "odd_hours",
+      "signals": [
+        "odd_hours"
+      ],
+      "start": "2026-12-09T02:40:00+05:30",
+      "end": "2026-12-09T02:40:00+05:30",
+      "params": {
+        "hour": "02:40",
+        "usual_window": "8.50-17.15"
+      },
+      "linked_msg_ids": [],
+      "scripted": true,
+      "note": "Anomaly BEFORE msg-012 (17:10 on 10 Dec): must not join.",
+      "event_ids": [
+        "ev-006639"
+      ]
+    },
+    {
+      "attack_id": "atk-demo-042",
+      "user": "user042@corp.test",
+      "type": "impossible_travel",
+      "signals": [
+        "impossible_travel",
+        "new_country",
+        "new_device",
+        "post_compromise"
+      ],
+      "start": "2026-12-10T12:15:00+05:30",
+      "end": "2026-12-10T12:31:00+05:30",
+      "params": {
+        "from_city": "Bhubaneswar",
+        "to_city": "Frankfurt",
+        "gap_min": 25,
+        "distance_km": 7385,
+        "speed_kmh": 17725,
+        "ip": "203.0.113.9",
+        "device_id": "dev-777",
+        "post_action": "mail_forward_rule",
+        "forward_to": "archive-sync@mailbox-relay.example"
+      },
+      "linked_msg_ids": [
+        "msg-001",
+        "msg-009"
+      ],
+      "scripted": true,
+      "note": "Demo. Follows msg-001 (QR, 2h13m earlier) and msg-009 (plain link). msg-010 is benign and msg-008 arrives after the attack, so neither should join.",
+      "event_ids": [
+        "ev-007173",
+        "ev-007183"
+      ]
+    },
+    {
+      "attack_id": "atk-fx-019",
+      "user": "user019@corp.test",
+      "type": "new_device",
+      "signals": [
+        "new_device"
+      ],
+      "start": "2026-12-10T13:00:00+05:30",
+      "end": "2026-12-10T13:00:00+05:30",
+      "params": {
+        "device_id": "dev-04a0ec",
+        "ip": "198.51.100.217",
+        "city": "Pune"
+      },
+      "linked_msg_ids": [],
+      "scripted": true,
+      "note": "Unrelated anomaly 3.5 h after a BENIGN email (msg-011): must not join.",
+      "event_ids": [
+        "ev-007203"
+      ]
+    },
+    {
+      "attack_id": "atk-032",
+      "user": "user005@corp.test",
+      "type": "post_compromise",
+      "signals": [
+        "new_device",
+        "post_compromise"
+      ],
+      "start": "2026-12-10T13:50:21+05:30",
+      "end": "2026-12-10T13:57:21+05:30",
+      "params": {
+        "post_action": "mail_forward_rule",
+        "forward_to": "inbox417@relay-mail.example",
+        "ip": "198.51.100.197",
+        "device_id": "dev-2b62b5"
+      },
+      "linked_msg_ids": [],
+      "scripted": false,
+      "note": "background attack on a user with no fixture email",
+      "event_ids": [
+        "ev-007239",
+        "ev-007244"
+      ]
+    },
+    {
+      "attack_id": "atk-fx-058",
+      "user": "user058@corp.test",
+      "type": "post_compromise",
+      "signals": [
+        "new_device",
+        "post_compromise"
+      ],
+      "start": "2026-12-10T18:05:00+05:30",
+      "end": "2026-12-10T18:22:00+05:30",
+      "params": {
+        "post_action": "file_download",
+        "files": 640,
+        "ip": "198.51.100.148",
+        "device_id": "dev-7441a5"
+      },
+      "linked_msg_ids": [
+        "msg-005"
+      ],
+      "scripted": true,
+      "note": "New-device sign-in, then a 640-file download, 3h45m after the phish.",
+      "event_ids": [
+        "ev-007369",
+        "ev-007373"
+      ]
+    },
+    {
+      "attack_id": "atk-fx-011",
+      "user": "user011@corp.test",
+      "type": "new_country",
+      "signals": [
+        "new_country",
+        "new_device"
+      ],
+      "start": "2026-12-10T22:40:00+05:30",
+      "end": "2026-12-10T22:40:00+05:30",
+      "params": {
+        "city": "Seoul",
+        "country": "KR",
+        "ip": "203.0.113.209",
+        "device_id": "dev-3ecc13",
+        "quiet_before_h": 7.0
+      },
+      "linked_msg_ids": [
+        "msg-002"
+      ],
+      "scripted": true,
+      "note": "Real compromise after a phish that Phase 2 scores below threshold, so Phase 4 is expected to miss this join unless it uses unflagged emails.",
+      "event_ids": [
+        "ev-007387"
+      ]
+    },
+    {
+      "attack_id": "atk-014",
+      "user": "user027@corp.test",
+      "type": "odd_hours",
+      "signals": [
+        "odd_hours"
+      ],
+      "start": "2026-12-11T02:56:06+05:30",
+      "end": "2026-12-11T02:56:06+05:30",
+      "params": {
+        "hour": "02:56",
+        "usual_window": "9.75-19.68"
+      },
+      "linked_msg_ids": [],
+      "scripted": false,
+      "note": "background attack on a user with no fixture email",
+      "event_ids": [
+        "ev-007388"
+      ]
+    },
+    {
+      "attack_id": "atk-fx-023",
+      "user": "user023@corp.test",
+      "type": "failure_burst",
+      "signals": [
+        "failure_burst",
+        "new_device"
+      ],
+      "start": "2026-12-11T09:13:49+05:30",
+      "end": "2026-12-11T09:20:00+05:30",
+      "params": {
+        "failures": 7,
+        "ip": "198.51.100.205",
+        "device_id": "dev-b02c33"
+      },
+      "linked_msg_ids": [
+        "msg-003"
+      ],
+      "scripted": true,
+      "note": "Password spraying succeeds about 20.7 h after the QR phish.",
+      "event_ids": [
+        "ev-007418",
+        "ev-007419",
+        "ev-007420",
+        "ev-007421",
+        "ev-007422",
+        "ev-007423",
+        "ev-007426",
+        "ev-007427"
+      ]
+    },
+    {
+      "attack_id": "atk-006",
+      "user": "user033@corp.test",
+      "type": "impossible_travel",
+      "signals": [
+        "impossible_travel",
+        "new_country",
+        "new_device"
+      ],
+      "start": "2026-12-11T14:42:14+05:30",
+      "end": "2026-12-11T14:42:14+05:30",
+      "params": {
+        "from_city": "Bengaluru",
+        "to_city": "Seoul",
+        "gap_min": 39,
+        "distance_km": 5586,
+        "speed_kmh": 8594,
+        "ip": "203.0.113.67",
+        "device_id": "dev-b00690"
+      },
+      "linked_msg_ids": [],
+      "scripted": false,
+      "note": "background attack on a user with no fixture email",
+      "event_ids": [
+        "ev-007653"
+      ]
+    },
+    {
+      "attack_id": "atk-018",
+      "user": "user032@corp.test",
+      "type": "odd_hours",
+      "signals": [
+        "odd_hours"
+      ],
+      "start": "2026-12-12T02:04:27+05:30",
+      "end": "2026-12-12T02:04:27+05:30",
+      "params": {
+        "hour": "02:04",
+        "usual_window": "7.00-15.73"
+      },
+      "linked_msg_ids": [],
+      "scripted": false,
+      "note": "background attack on a user with no fixture email",
+      "event_ids": [
+        "ev-007792"
+      ]
+    },
+    {
+      "attack_id": "atk-012",
+      "user": "user051@corp.test",
+      "type": "new_country",
+      "signals": [
+        "new_country"
+      ],
+      "start": "2026-12-12T13:40:10+05:30",
+      "end": "2026-12-12T13:40:10+05:30",
+      "params": {
+        "city": "Amsterdam",
+        "country": "NL",
+        "ip": "203.0.113.166",
+        "device_id": "dev-a55090",
+        "quiet_before_h": 10.0
+      },
+      "linked_msg_ids": [],
+      "scripted": false,
+      "note": "background attack on a user with no fixture email",
+      "event_ids": [
+        "ev-007807"
+      ]
+    },
+    {
+      "attack_id": "atk-009",
+      "user": "user024@corp.test",
+      "type": "new_country",
+      "signals": [
+        "new_country"
+      ],
+      "start": "2026-12-12T14:34:16+05:30",
+      "end": "2026-12-12T14:34:16+05:30",
+      "params": {
+        "city": "Ashburn",
+        "country": "US",
+        "ip": "203.0.113.120",
+        "device_id": "dev-b933c4",
+        "quiet_before_h": 10.0
+      },
+      "linked_msg_ids": [],
+      "scripted": false,
+      "note": "background attack on a user with no fixture email",
+      "event_ids": [
+        "ev-007811"
+      ]
+    },
+    {
+      "attack_id": "atk-011",
+      "user": "user018@corp.test",
+      "type": "new_country",
+      "signals": [
+        "new_country"
+      ],
+      "start": "2026-12-12T16:20:48+05:30",
+      "end": "2026-12-12T16:20:48+05:30",
+      "params": {
+        "city": "Frankfurt",
+        "country": "DE",
+        "ip": "203.0.113.197",
+        "device_id": "dev-cf8d06",
+        "quiet_before_h": 10.0
+      },
+      "linked_msg_ids": [],
+      "scripted": false,
+      "note": "background attack on a user with no fixture email",
+      "event_ids": [
+        "ev-007817"
+      ]
+    },
+    {
+      "attack_id": "atk-034",
+      "user": "user093@corp.test",
+      "type": "post_compromise",
+      "signals": [
+        "new_device",
+        "post_compromise"
+      ],
+      "start": "2026-12-12T17:02:17+05:30",
+      "end": "2026-12-12T17:16:17+05:30",
+      "params": {
+        "post_action": "file_download",
+        "files": 615,
+        "ip": "198.51.100.226",
+        "device_id": "dev-357506"
+      },
+      "linked_msg_ids": [],
+      "scripted": false,
+      "note": "background attack on a user with no fixture email",
+      "event_ids": [
+        "ev-007818",
+        "ev-007819"
+      ]
+    },
+    {
+      "attack_id": "atk-030",
+      "user": "user077@corp.test",
+      "type": "failure_burst",
+      "signals": [
+        "failure_burst",
+        "new_device"
+      ],
+      "start": "2026-12-13T13:55:55+05:30",
+      "end": "2026-12-13T14:02:27+05:30",
+      "params": {
+        "failures": 7,
+        "ip": "198.51.100.164",
+        "device_id": "dev-adeb58"
+      },
+      "linked_msg_ids": [],
+      "scripted": false,
+      "note": "background attack on a user with no fixture email",
+      "event_ids": [
+        "ev-007837",
+        "ev-007838",
+        "ev-007839",
+        "ev-007840",
+        "ev-007841",
+        "ev-007842",
+        "ev-007843",
+        "ev-007844"
+      ]
+    },
+    {
+      "attack_id": "atk-023",
+      "user": "user074@corp.test",
+      "type": "new_device",
+      "signals": [
+        "new_device"
+      ],
+      "start": "2026-12-13T14:56:14+05:30",
+      "end": "2026-12-13T14:56:14+05:30",
+      "params": {
+        "device_id": "dev-6d7fc9",
+        "ip": "198.51.100.124",
+        "city": "Nagpur"
+      },
+      "linked_msg_ids": [],
+      "scripted": false,
+      "note": "background attack on a user with no fixture email",
+      "event_ids": [
+        "ev-007846"
+      ]
+    },
+    {
+      "attack_id": "atk-fx-017b",
+      "user": "user017@corp.test",
+      "type": "odd_hours",
+      "signals": [
+        "odd_hours"
+      ],
+      "start": "2026-12-14T02:20:00+05:30",
+      "end": "2026-12-14T02:20:00+05:30",
+      "params": {
+        "hour": "02:20",
+        "usual_window": "8.50-17.15"
+      },
+      "linked_msg_ids": [],
+      "scripted": true,
+      "note": "Anomaly 81 h after msg-012, outside the 72 h window: must not join.",
+      "event_ids": [
+        "ev-007857"
+      ]
+    },
+    {
+      "attack_id": "atk-033",
+      "user": "user100@corp.test",
+      "type": "post_compromise",
+      "signals": [
+        "new_device",
+        "post_compromise"
+      ],
+      "start": "2026-12-14T11:56:56+05:30",
+      "end": "2026-12-14T12:25:56+05:30",
+      "params": {
+        "post_action": "mail_forward_rule",
+        "forward_to": "inbox502@relay-mail.example",
+        "ip": "198.51.100.169",
+        "device_id": "dev-2bfff6"
+      },
+      "linked_msg_ids": [],
+      "scripted": false,
+      "note": "background attack on a user with no fixture email",
+      "event_ids": [
+        "ev-007991",
+        "ev-008010"
+      ]
+    }
+  ],
+  "fixture_expectations": [
+    {
+      "msg_id": "msg-001",
+      "expected": "join",
+      "attack_id": "atk-demo-042",
+      "why": "QR phish; attacker login 2h13m later"
+    },
+    {
+      "msg_id": "msg-009",
+      "expected": "join",
+      "attack_id": "atk-demo-042",
+      "why": "plain-link phish to the same user 1h45m before the same attacker login"
+    },
+    {
+      "msg_id": "msg-008",
+      "expected": "no_join",
+      "attack_id": null,
+      "why": "arrives at 16:00, after the attack; no later anomaly for user042"
+    },
+    {
+      "msg_id": "msg-010",
+      "expected": "no_join",
+      "attack_id": null,
+      "why": "benign email; must stay out of the incident"
+    },
+    {
+      "msg_id": "msg-003",
+      "expected": "join",
+      "attack_id": "atk-fx-023",
+      "why": "failure burst then success about 20.7 h later"
+    },
+    {
+      "msg_id": "msg-005",
+      "expected": "join",
+      "attack_id": "atk-fx-058",
+      "why": "new device then bulk download 3h45m later"
+    },
+    {
+      "msg_id": "msg-002",
+      "expected": "join",
+      "attack_id": "atk-fx-011",
+      "why": "real compromise, but Phase 2 misses this link (a known miss)"
+    },
+    {
+      "msg_id": "msg-004",
+      "expected": "no_join",
+      "attack_id": null,
+      "why": "flagged phish with no anomaly: stays a separate lower-severity alert"
+    },
+    {
+      "msg_id": "msg-006",
+      "expected": "no_join",
+      "attack_id": null,
+      "why": "phish with no anomaly"
+    },
+    {
+      "msg_id": "msg-007",
+      "expected": "no_join",
+      "attack_id": null,
+      "why": "non-URL QR, no anomaly"
+    },
+    {
+      "msg_id": "msg-011",
+      "expected": "no_join",
+      "attack_id": null,
+      "why": "benign email; user019 has an unrelated anomaly 3.5 h later"
+    },
+    {
+      "msg_id": "msg-012",
+      "expected": "no_join",
+      "attack_id": null,
+      "why": "user017 anomalies are 38 h before and 81 h after: none inside the window"
+    }
+  ],
+  "users": {
+    "user001@corp.test": {
+      "home_city": "Bhubaneswar",
+      "work_window": [
+        8.75,
+        17.39
+      ],
+      "n_devices": 1
+    },
+    "user002@corp.test": {
+      "home_city": "Pune",
+      "work_window": [
+        8.25,
+        18.03
+      ],
+      "n_devices": 2
+    },
+    "user003@corp.test": {
+      "home_city": "Nagpur",
+      "work_window": [
+        8.25,
+        17.5
+      ],
+      "n_devices": 2
+    },
+    "user004@corp.test": {
+      "home_city": "Bhubaneswar",
+      "work_window": [
+        9.25,
+        17.91
+      ],
+      "n_devices": 2
+    },
+    "user005@corp.test": {
+      "home_city": "Hyderabad",
+      "work_window": [
+        8.75,
+        17.65
+      ],
+      "n_devices": 2
+    },
+    "user006@corp.test": {
+      "home_city": "Pune",
+      "work_window": [
+        7.75,
+        16.57
+      ],
+      "n_devices": 2
+    },
+    "user007@corp.test": {
+      "home_city": "Nagpur",
+      "work_window": [
+        8.75,
+        17.85
+      ],
+      "n_devices": 1
+    },
+    "user008@corp.test": {
+      "home_city": "Mumbai",
+      "work_window": [
+        8.25,
+        17.74
+      ],
+      "n_devices": 2
+    },
+    "user009@corp.test": {
+      "home_city": "Bhubaneswar",
+      "work_window": [
+        8.5,
+        17.47
+      ],
+      "n_devices": 2
+    },
+    "user010@corp.test": {
+      "home_city": "Jaipur",
+      "work_window": [
+        10.0,
+        19.72
+      ],
+      "n_devices": 1
+    },
+    "user011@corp.test": {
+      "home_city": "Kochi",
+      "work_window": [
+        10.0,
+        18.86
+      ],
+      "n_devices": 1
+    },
+    "user012@corp.test": {
+      "home_city": "Nagpur",
+      "work_window": [
+        10.5,
+        20.45
+      ],
+      "n_devices": 1
+    },
+    "user013@corp.test": {
+      "home_city": "Delhi",
+      "work_window": [
+        9.25,
+        18.23
+      ],
+      "n_devices": 2
+    },
+    "user014@corp.test": {
+      "home_city": "Hyderabad",
+      "work_window": [
+        8.5,
+        17.71
+      ],
+      "n_devices": 1
+    },
+    "user015@corp.test": {
+      "home_city": "Delhi",
+      "work_window": [
+        7.5,
+        16.23
+      ],
+      "n_devices": 2
+    },
+    "user016@corp.test": {
+      "home_city": "Bhubaneswar",
+      "work_window": [
+        9.0,
+        18.13
+      ],
+      "n_devices": 1
+    },
+    "user017@corp.test": {
+      "home_city": "Delhi",
+      "work_window": [
+        8.5,
+        17.15
+      ],
+      "n_devices": 2
+    },
+    "user018@corp.test": {
+      "home_city": "Pune",
+      "work_window": [
+        9.25,
+        18.29
+      ],
+      "n_devices": 2
+    },
+    "user019@corp.test": {
+      "home_city": "Pune",
+      "work_window": [
+        9.75,
+        19.53
+      ],
+      "n_devices": 1
+    },
+    "user020@corp.test": {
+      "home_city": "Mumbai",
+      "work_window": [
+        8.0,
+        17.21
+      ],
+      "n_devices": 1
+    },
+    "user021@corp.test": {
+      "home_city": "Bengaluru",
+      "work_window": [
+        9.0,
+        17.94
+      ],
+      "n_devices": 2
+    },
+    "user022@corp.test": {
+      "home_city": "Ahmedabad",
+      "work_window": [
+        9.75,
+        19.55
+      ],
+      "n_devices": 2
+    },
+    "user023@corp.test": {
+      "home_city": "Chennai",
+      "work_window": [
+        10.0,
+        19.85
+      ],
+      "n_devices": 1
+    },
+    "user024@corp.test": {
+      "home_city": "Kochi",
+      "work_window": [
+        9.25,
+        18.54
+      ],
+      "n_devices": 2
+    },
+    "user025@corp.test": {
+      "home_city": "Kochi",
+      "work_window": [
+        9.0,
+        17.81
+      ],
+      "n_devices": 1
+    },
+    "user026@corp.test": {
+      "home_city": "Kochi",
+      "work_window": [
+        9.25,
+        18.19
+      ],
+      "n_devices": 1
+    },
+    "user027@corp.test": {
+      "home_city": "Jaipur",
+      "work_window": [
+        9.75,
+        19.68
+      ],
+      "n_devices": 2
+    },
+    "user028@corp.test": {
+      "home_city": "Kochi",
+      "work_window": [
+        10.75,
+        19.75
+      ],
+      "n_devices": 1
+    },
+    "user029@corp.test": {
+      "home_city": "Jaipur",
+      "work_window": [
+        8.75,
+        18.37
+      ],
+      "n_devices": 2
+    },
+    "user030@corp.test": {
+      "home_city": "Bengaluru",
+      "work_window": [
+        9.25,
+        18.97
+      ],
+      "n_devices": 2
+    },
+    "user031@corp.test": {
+      "home_city": "Mumbai",
+      "work_window": [
+        8.75,
+        18.09
+      ],
+      "n_devices": 1
+    },
+    "user032@corp.test": {
+      "home_city": "Bengaluru",
+      "work_window": [
+        7.0,
+        15.73
+      ],
+      "n_devices": 1
+    },
+    "user033@corp.test": {
+      "home_city": "Bengaluru",
+      "work_window": [
+        8.75,
+        17.8
+      ],
+      "n_devices": 1
+    },
+    "user034@corp.test": {
+      "home_city": "Nagpur",
+      "work_window": [
+        9.75,
+        19.12
+      ],
+      "n_devices": 2
+    },
+    "user035@corp.test": {
+      "home_city": "Chennai",
+      "work_window": [
+        8.25,
+        18.12
+      ],
+      "n_devices": 2
+    },
+    "user036@corp.test": {
+      "home_city": "Jaipur",
+      "work_window": [
+        9.0,
+        18.62
+      ],
+      "n_devices": 1
+    },
+    "user037@corp.test": {
+      "home_city": "Mumbai",
+      "work_window": [
+        8.25,
+        17.95
+      ],
+      "n_devices": 2
+    },
+    "user038@corp.test": {
+      "home_city": "Delhi",
+      "work_window": [
+        8.75,
+        18.53
+      ],
+      "n_devices": 2
+    },
+    "user039@corp.test": {
+      "home_city": "Mumbai",
+      "work_window": [
+        8.75,
+        17.69
+      ],
+      "n_devices": 2
+    },
+    "user040@corp.test": {
+      "home_city": "Kochi",
+      "work_window": [
+        11.0,
+        19.95
+      ],
+      "n_devices": 1
+    },
+    "user041@corp.test": {
+      "home_city": "Mumbai",
+      "work_window": [
+        9.25,
+        18.41
+      ],
+      "n_devices": 2
+    },
+    "user042@corp.test": {
+      "home_city": "Bhubaneswar",
+      "work_window": [
+        8.75,
+        17.64
+      ],
+      "n_devices": 2
+    },
+    "user043@corp.test": {
+      "home_city": "Bengaluru",
+      "work_window": [
+        9.25,
+        17.86
+      ],
+      "n_devices": 2
+    },
+    "user044@corp.test": {
+      "home_city": "Hyderabad",
+      "work_window": [
+        8.0,
+        16.7
+      ],
+      "n_devices": 2
+    },
+    "user045@corp.test": {
+      "home_city": "Nagpur",
+      "work_window": [
+        8.75,
+        18.46
+      ],
+      "n_devices": 2
+    },
+    "user046@corp.test": {
+      "home_city": "Kolkata",
+      "work_window": [
+        8.5,
+        18.17
+      ],
+      "n_devices": 1
+    },
+    "user047@corp.test": {
+      "home_city": "Bengaluru",
+      "work_window": [
+        7.25,
+        16.64
+      ],
+      "n_devices": 2
+    },
+    "user048@corp.test": {
+      "home_city": "Kochi",
+      "work_window": [
+        8.5,
+        17.03
+      ],
+      "n_devices": 1
+    },
+    "user049@corp.test": {
+      "home_city": "Ahmedabad",
+      "work_window": [
+        8.25,
+        17.3
+      ],
+      "n_devices": 2
+    },
+    "user050@corp.test": {
+      "home_city": "Kochi",
+      "work_window": [
+        8.0,
+        17.58
+      ],
+      "n_devices": 1
+    },
+    "user051@corp.test": {
+      "home_city": "Mumbai",
+      "work_window": [
+        9.25,
+        19.19
+      ],
+      "n_devices": 2
+    },
+    "user052@corp.test": {
+      "home_city": "Pune",
+      "work_window": [
+        7.75,
+        16.89
+      ],
+      "n_devices": 2
+    },
+    "user053@corp.test": {
+      "home_city": "Nagpur",
+      "work_window": [
+        9.25,
+        18.57
+      ],
+      "n_devices": 2
+    },
+    "user054@corp.test": {
+      "home_city": "Bhubaneswar",
+      "work_window": [
+        8.25,
+        17.83
+      ],
+      "n_devices": 1
+    },
+    "user055@corp.test": {
+      "home_city": "Hyderabad",
+      "work_window": [
+        8.75,
+        18.23
+      ],
+      "n_devices": 1
+    },
+    "user056@corp.test": {
+      "home_city": "Pune",
+      "work_window": [
+        10.25,
+        19.53
+      ],
+      "n_devices": 2
+    },
+    "user057@corp.test": {
+      "home_city": "Jaipur",
+      "work_window": [
+        9.75,
+        18.87
+      ],
+      "n_devices": 1
+    },
+    "user058@corp.test": {
+      "home_city": "Ahmedabad",
+      "work_window": [
+        10.0,
+        18.74
+      ],
+      "n_devices": 1
+    },
+    "user059@corp.test": {
+      "home_city": "Kochi",
+      "work_window": [
+        9.0,
+        18.12
+      ],
+      "n_devices": 1
+    },
+    "user060@corp.test": {
+      "home_city": "Delhi",
+      "work_window": [
+        9.75,
+        18.8
+      ],
+      "n_devices": 1
+    },
+    "user061@corp.test": {
+      "home_city": "Jaipur",
+      "work_window": [
+        7.5,
+        17.28
+      ],
+      "n_devices": 1
+    },
+    "user062@corp.test": {
+      "home_city": "Mumbai",
+      "work_window": [
+        9.75,
+        18.34
+      ],
+      "n_devices": 2
+    },
+    "user063@corp.test": {
+      "home_city": "Kochi",
+      "work_window": [
+        10.25,
+        19.88
+      ],
+      "n_devices": 2
+    },
+    "user064@corp.test": {
+      "home_city": "Ahmedabad",
+      "work_window": [
+        9.5,
+        18.96
+      ],
+      "n_devices": 1
+    },
+    "user065@corp.test": {
+      "home_city": "Bengaluru",
+      "work_window": [
+        10.25,
+        19.8
+      ],
+      "n_devices": 1
+    },
+    "user066@corp.test": {
+      "home_city": "Delhi",
+      "work_window": [
+        8.75,
+        17.67
+      ],
+      "n_devices": 2
+    },
+    "user067@corp.test": {
+      "home_city": "Bhubaneswar",
+      "work_window": [
+        9.0,
+        17.7
+      ],
+      "n_devices": 2
+    },
+    "user068@corp.test": {
+      "home_city": "Jaipur",
+      "work_window": [
+        8.5,
+        17.88
+      ],
+      "n_devices": 1
+    },
+    "user069@corp.test": {
+      "home_city": "Bengaluru",
+      "work_window": [
+        8.0,
+        16.53
+      ],
+      "n_devices": 1
+    },
+    "user070@corp.test": {
+      "home_city": "Jaipur",
+      "work_window": [
+        9.0,
+        18.32
+      ],
+      "n_devices": 1
+    },
+    "user071@corp.test": {
+      "home_city": "Mumbai",
+      "work_window": [
+        9.25,
+        18.67
+      ],
+      "n_devices": 2
+    },
+    "user072@corp.test": {
+      "home_city": "Chennai",
+      "work_window": [
+        8.75,
+        17.72
+      ],
+      "n_devices": 1
+    },
+    "user073@corp.test": {
+      "home_city": "Delhi",
+      "work_window": [
+        9.0,
+        17.94
+      ],
+      "n_devices": 2
+    },
+    "user074@corp.test": {
+      "home_city": "Nagpur",
+      "work_window": [
+        8.75,
+        17.84
+      ],
+      "n_devices": 1
+    },
+    "user075@corp.test": {
+      "home_city": "Bengaluru",
+      "work_window": [
+        8.75,
+        18.25
+      ],
+      "n_devices": 2
+    },
+    "user076@corp.test": {
+      "home_city": "Kolkata",
+      "work_window": [
+        8.0,
+        17.16
+      ],
+      "n_devices": 2
+    },
+    "user077@corp.test": {
+      "home_city": "Bhubaneswar",
+      "work_window": [
+        8.75,
+        17.45
+      ],
+      "n_devices": 2
+    },
+    "user078@corp.test": {
+      "home_city": "Kolkata",
+      "work_window": [
+        8.5,
+        17.68
+      ],
+      "n_devices": 1
+    },
+    "user079@corp.test": {
+      "home_city": "Hyderabad",
+      "work_window": [
+        9.5,
+        18.24
+      ],
+      "n_devices": 1
+    },
+    "user080@corp.test": {
+      "home_city": "Mumbai",
+      "work_window": [
+        8.5,
+        18.48
+      ],
+      "n_devices": 2
+    },
+    "user081@corp.test": {
+      "home_city": "Chennai",
+      "work_window": [
+        8.25,
+        17.86
+      ],
+      "n_devices": 2
+    },
+    "user082@corp.test": {
+      "home_city": "Nagpur",
+      "work_window": [
+        10.0,
+        18.8
+      ],
+      "n_devices": 2
+    },
+    "user083@corp.test": {
+      "home_city": "Hyderabad",
+      "work_window": [
+        8.75,
+        18.21
+      ],
+      "n_devices": 2
+    },
+    "user084@corp.test": {
+      "home_city": "Kolkata",
+      "work_window": [
+        8.5,
+        17.27
+      ],
+      "n_devices": 2
+    },
+    "user085@corp.test": {
+      "home_city": "Bhubaneswar",
+      "work_window": [
+        7.75,
+        17.15
+      ],
+      "n_devices": 1
+    },
+    "user086@corp.test": {
+      "home_city": "Mumbai",
+      "work_window": [
+        8.5,
+        18.08
+      ],
+      "n_devices": 1
+    },
+    "user087@corp.test": {
+      "home_city": "Kolkata",
+      "work_window": [
+        8.5,
+        17.19
+      ],
+      "n_devices": 2
+    },
+    "user088@corp.test": {
+      "home_city": "Kochi",
+      "work_window": [
+        9.25,
+        19.06
+      ],
+      "n_devices": 1
+    },
+    "user089@corp.test": {
+      "home_city": "Ahmedabad",
+      "work_window": [
+        8.75,
+        18.74
+      ],
+      "n_devices": 2
+    },
+    "user090@corp.test": {
+      "home_city": "Bengaluru",
+      "work_window": [
+        8.75,
+        17.79
+      ],
+      "n_devices": 2
+    },
+    "user091@corp.test": {
+      "home_city": "Kochi",
+      "work_window": [
+        7.25,
+        16.58
+      ],
+      "n_devices": 2
+    },
+    "user092@corp.test": {
+      "home_city": "Pune",
+      "work_window": [
+        9.25,
+        17.8
+      ],
+      "n_devices": 1
+    },
+    "user093@corp.test": {
+      "home_city": "Hyderabad",
+      "work_window": [
+        9.5,
+        19.25
+      ],
+      "n_devices": 1
+    },
+    "user094@corp.test": {
+      "home_city": "Nagpur",
+      "work_window": [
+        9.75,
+        18.73
+      ],
+      "n_devices": 2
+    },
+    "user095@corp.test": {
+      "home_city": "Kochi",
+      "work_window": [
+        10.75,
+        19.84
+      ],
+      "n_devices": 1
+    },
+    "user096@corp.test": {
+      "home_city": "Bengaluru",
+      "work_window": [
+        8.75,
+        17.71
+      ],
+      "n_devices": 1
+    },
+    "user097@corp.test": {
+      "home_city": "Delhi",
+      "work_window": [
+        8.75,
+        18.17
+      ],
+      "n_devices": 1
+    },
+    "user098@corp.test": {
+      "home_city": "Ahmedabad",
+      "work_window": [
+        10.25,
+        19.98
+      ],
+      "n_devices": 2
+    },
+    "user099@corp.test": {
+      "home_city": "Bengaluru",
+      "work_window": [
+        9.75,
+        19.65
+      ],
+      "n_devices": 2
+    },
+    "user100@corp.test": {
+      "home_city": "Delhi",
+      "work_window": [
+        9.25,
+        18.75
+      ],
+      "n_devices": 2
+    }
+  }
+}

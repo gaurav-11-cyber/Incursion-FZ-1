@@ -1,0 +1,1080 @@
+{
+  "seed": 2027,
+  "config_fingerprint": "06eba7b59a9c225f",
+  "thresholds": {
+    "warmup_days": 7,
+    "travel_kmh": 900.0,
+    "travel_min_km": 500.0,
+    "country_lookback_days": 30,
+    "odd_hours_margin_h": 2.0,
+    "odd_hours_min_history": 25,
+    "odd_hours_percentiles": [
+      2,
+      98
+    ],
+    "burst_failures": 5,
+    "burst_window_min": 15,
+    "bulk_download_files": 200,
+    "bulk_download_vs_max": 3.0,
+    "usual_city_min_logins": 5,
+    "iforest_contamination": 0.01,
+    "iforest_trees": 200
+  },
+  "dataset": {
+    "events": 8618,
+    "attack_events": 100,
+    "normal_events": 8518,
+    "users": 100,
+    "attacks": 43
+  },
+  "overall": {
+    "attacks": 43,
+    "caught": 42,
+    "recall": 0.9767,
+    "alerts": 112,
+    "true_alerts": 50,
+    "false_alerts": 62,
+    "false_alert_share": 0.5536,
+    "event_fpr": 0.0073,
+    "false_alerts_per_100_user_days": 2.067
+  },
+  "recall_by_attack_type": {
+    "failure_burst": {
+      "attacks": 7,
+      "caught": 7,
+      "recall": 1.0
+    },
+    "impossible_travel": {
+      "attacks": 7,
+      "caught": 7,
+      "recall": 1.0
+    },
+    "new_country": {
+      "attacks": 7,
+      "caught": 7,
+      "recall": 1.0
+    },
+    "new_device": {
+      "attacks": 7,
+      "caught": 7,
+      "recall": 1.0
+    },
+    "odd_hours": {
+      "attacks": 8,
+      "caught": 7,
+      "recall": 0.875
+    },
+    "post_compromise": {
+      "attacks": 7,
+      "caught": 7,
+      "recall": 1.0
+    }
+  },
+  "recall_by_signal": {
+    "impossible_travel": {
+      "attacks_with_signal": 7,
+      "detected_by_this_rule": 7,
+      "recall": 1.0
+    },
+    "new_country": {
+      "attacks_with_signal": 14,
+      "detected_by_this_rule": 14,
+      "recall": 1.0
+    },
+    "odd_hours": {
+      "attacks_with_signal": 8,
+      "detected_by_this_rule": 7,
+      "recall": 0.875
+    },
+    "new_device": {
+      "attacks_with_signal": 29,
+      "detected_by_this_rule": 29,
+      "recall": 1.0
+    },
+    "failure_burst": {
+      "attacks_with_signal": 7,
+      "detected_by_this_rule": 7,
+      "recall": 1.0
+    },
+    "post_compromise": {
+      "attacks_with_signal": 8,
+      "detected_by_this_rule": 8,
+      "recall": 1.0
+    }
+  },
+  "per_detector": {
+    "impossible_travel": {
+      "hits": 9,
+      "on_attack_events": 7,
+      "false_hits": 2,
+      "precision": 0.7778,
+      "attacks_touched": 7
+    },
+    "new_country": {
+      "hits": 15,
+      "on_attack_events": 14,
+      "false_hits": 1,
+      "precision": 0.9333,
+      "attacks_touched": 14
+    },
+    "odd_hours": {
+      "hits": 28,
+      "on_attack_events": 8,
+      "false_hits": 20,
+      "precision": 0.2857,
+      "attacks_touched": 8
+    },
+    "new_device": {
+      "hits": 34,
+      "on_attack_events": 29,
+      "false_hits": 5,
+      "precision": 0.8529,
+      "attacks_touched": 29
+    },
+    "failure_burst": {
+      "hits": 7,
+      "on_attack_events": 7,
+      "false_hits": 0,
+      "precision": 1.0,
+      "attacks_touched": 7
+    },
+    "post_compromise": {
+      "hits": 10,
+      "on_attack_events": 8,
+      "false_hits": 2,
+      "precision": 0.8,
+      "attacks_touched": 8
+    },
+    "isolation_forest": {
+      "hits": 61,
+      "on_attack_events": 26,
+      "false_hits": 35,
+      "precision": 0.4262,
+      "attacks_touched": 26,
+      "recall_any_attack": 0.6047
+    }
+  },
+  "missed_attacks": [
+    {
+      "attack_id": "atk-017",
+      "user": "user081@corp.test",
+      "type": "odd_hours",
+      "start": "2026-11-23T01:15:20+05:30",
+      "signals": [
+        "odd_hours"
+      ],
+      "caught": false,
+      "detectors_fired": [],
+      "signals_missed": [
+        "odd_hours"
+      ]
+    }
+  ],
+  "partly_missed_signals": [],
+  "false_alert_examples": [
+    {
+      "alert_id": "al-log-0001",
+      "kind": "login_anomaly",
+      "user": "user024@corp.test",
+      "ts": "2026-11-23T11:22:20+05:30",
+      "score": 0.437,
+      "reasons": [
+        "Unusual combination of time, place and device (recent failures, rarely used device)"
+      ],
+      "evidence_ref": "ev-002048"
+    },
+    {
+      "alert_id": "al-log-0005",
+      "kind": "login_anomaly",
+      "user": "user066@corp.test",
+      "ts": "2026-11-24T20:57:36+05:30",
+      "score": 0.615,
+      "reasons": [
+        "20:58 login; usual window is 08:41 to 16:40"
+      ],
+      "evidence_ref": "ev-002694"
+    },
+    {
+      "alert_id": "al-log-0006",
+      "kind": "login_anomaly",
+      "user": "user050@corp.test",
+      "ts": "2026-11-25T08:46:50+05:30",
+      "score": 0.55,
+      "reasons": [
+        "Unrecognised device dev-cdaf04 (first time seen for this user)"
+      ],
+      "evidence_ref": "ev-002708"
+    },
+    {
+      "alert_id": "al-log-0007",
+      "kind": "login_anomaly",
+      "user": "user085@corp.test",
+      "ts": "2026-11-25T19:14:09+05:30",
+      "score": 0.519,
+      "reasons": [
+        "19:14 login; usual window is 08:31 to 16:51"
+      ],
+      "evidence_ref": "ev-003066"
+    },
+    {
+      "alert_id": "al-log-0008",
+      "kind": "login_anomaly",
+      "user": "user008@corp.test",
+      "ts": "2026-11-25T21:01:24+05:30",
+      "score": 0.616,
+      "reasons": [
+        "21:01 login; usual window is 08:31 to 16:42"
+      ],
+      "evidence_ref": "ev-003071"
+    },
+    {
+      "alert_id": "al-log-0012",
+      "kind": "login_anomaly",
+      "user": "user003@corp.test",
+      "ts": "2026-11-26T19:24:33+05:30",
+      "score": 0.523,
+      "reasons": [
+        "19:25 login; usual window is 08:08 to 16:57"
+      ],
+      "evidence_ref": "ev-003454"
+    },
+    {
+      "alert_id": "al-log-0013",
+      "kind": "login_anomaly",
+      "user": "user025@corp.test",
+      "ts": "2026-11-27T08:48:02+05:30",
+      "score": 0.897,
+      "reasons": [
+        "First login from GB in 30 days (seen recently: IN)",
+        "Unusual combination of time, place and device (new country, travel speed)"
+      ],
+      "evidence_ref": "ev-003469"
+    },
+    {
+      "alert_id": "al-log-0014",
+      "kind": "login_anomaly",
+      "user": "user083@corp.test",
+      "ts": "2026-11-27T15:02:39+05:30",
+      "score": 0.403,
+      "reasons": [
+        "Unusual combination of time, place and device (recent failures, rarely used device)"
+      ],
+      "evidence_ref": "ev-003704"
+    },
+    {
+      "alert_id": "al-log-0015",
+      "kind": "login_anomaly",
+      "user": "user035@corp.test",
+      "ts": "2026-11-28T10:31:46+05:30",
+      "score": 0.562,
+      "reasons": [
+        "Unusual combination of time, place and device (weekend, rarely used device)"
+      ],
+      "evidence_ref": "ev-003831"
+    },
+    {
+      "alert_id": "al-log-0020",
+      "kind": "login_anomaly",
+      "user": "user022@corp.test",
+      "ts": "2026-11-28T17:03:25+05:30",
+      "score": 0.56,
+      "reasons": [
+        "Unusual combination of time, place and device (weekend, recent failures)"
+      ],
+      "evidence_ref": "ev-003853"
+    }
+  ],
+  "per_attack": [
+    {
+      "attack_id": "atk-017",
+      "user": "user081@corp.test",
+      "type": "odd_hours",
+      "start": "2026-11-23T01:15:20+05:30",
+      "signals": [
+        "odd_hours"
+      ],
+      "caught": false,
+      "detectors_fired": [],
+      "signals_missed": [
+        "odd_hours"
+      ]
+    },
+    {
+      "attack_id": "atk-004",
+      "user": "user069@corp.test",
+      "type": "impossible_travel",
+      "start": "2026-11-23T12:45:22+05:30",
+      "signals": [
+        "impossible_travel",
+        "new_country",
+        "new_device"
+      ],
+      "caught": true,
+      "detectors_fired": [
+        "impossible_travel",
+        "isolation_forest",
+        "new_country",
+        "new_device"
+      ],
+      "signals_missed": []
+    },
+    {
+      "attack_id": "atk-022",
+      "user": "user075@corp.test",
+      "type": "new_device",
+      "start": "2026-11-23T14:46:26+05:30",
+      "signals": [
+        "new_device"
+      ],
+      "caught": true,
+      "detectors_fired": [
+        "new_device"
+      ],
+      "signals_missed": []
+    },
+    {
+      "attack_id": "atk-020",
+      "user": "user088@corp.test",
+      "type": "new_device",
+      "start": "2026-11-24T13:00:37+05:30",
+      "signals": [
+        "new_device"
+      ],
+      "caught": true,
+      "detectors_fired": [
+        "new_device"
+      ],
+      "signals_missed": []
+    },
+    {
+      "attack_id": "atk-028",
+      "user": "user004@corp.test",
+      "type": "failure_burst",
+      "start": "2026-11-26T10:21:00+05:30",
+      "signals": [
+        "failure_burst",
+        "new_device"
+      ],
+      "caught": true,
+      "detectors_fired": [
+        "failure_burst",
+        "isolation_forest",
+        "new_device"
+      ],
+      "signals_missed": []
+    },
+    {
+      "attack_id": "atk-031",
+      "user": "user038@corp.test",
+      "type": "post_compromise",
+      "start": "2026-11-26T14:53:55+05:30",
+      "signals": [
+        "new_device",
+        "post_compromise"
+      ],
+      "caught": true,
+      "detectors_fired": [
+        "new_device",
+        "post_compromise"
+      ],
+      "signals_missed": []
+    },
+    {
+      "attack_id": "atk-001",
+      "user": "user047@corp.test",
+      "type": "impossible_travel",
+      "start": "2026-11-28T10:59:14+05:30",
+      "signals": [
+        "impossible_travel",
+        "new_country",
+        "new_device"
+      ],
+      "caught": true,
+      "detectors_fired": [
+        "impossible_travel",
+        "isolation_forest",
+        "new_country",
+        "new_device"
+      ],
+      "signals_missed": []
+    },
+    {
+      "attack_id": "atk-010",
+      "user": "user048@corp.test",
+      "type": "new_country",
+      "start": "2026-11-28T13:15:06+05:30",
+      "signals": [
+        "new_country"
+      ],
+      "caught": true,
+      "detectors_fired": [
+        "isolation_forest",
+        "new_country"
+      ],
+      "signals_missed": []
+    },
+    {
+      "attack_id": "atk-026",
+      "user": "user035@corp.test",
+      "type": "failure_burst",
+      "start": "2026-11-28T14:17:03+05:30",
+      "signals": [
+        "failure_burst",
+        "new_device"
+      ],
+      "caught": true,
+      "detectors_fired": [
+        "failure_burst",
+        "isolation_forest",
+        "new_device"
+      ],
+      "signals_missed": []
+    },
+    {
+      "attack_id": "atk-008",
+      "user": "user086@corp.test",
+      "type": "new_country",
+      "start": "2026-11-28T14:47:37+05:30",
+      "signals": [
+        "new_country"
+      ],
+      "caught": true,
+      "detectors_fired": [
+        "isolation_forest",
+        "new_country"
+      ],
+      "signals_missed": []
+    },
+    {
+      "attack_id": "atk-013",
+      "user": "user091@corp.test",
+      "type": "odd_hours",
+      "start": "2026-11-30T03:05:38+05:30",
+      "signals": [
+        "odd_hours"
+      ],
+      "caught": true,
+      "detectors_fired": [
+        "odd_hours"
+      ],
+      "signals_missed": []
+    },
+    {
+      "attack_id": "atk-035",
+      "user": "user029@corp.test",
+      "type": "post_compromise",
+      "start": "2026-11-30T14:53:57+05:30",
+      "signals": [
+        "new_device",
+        "post_compromise"
+      ],
+      "caught": true,
+      "detectors_fired": [
+        "isolation_forest",
+        "new_device",
+        "post_compromise"
+      ],
+      "signals_missed": []
+    },
+    {
+      "attack_id": "atk-024",
+      "user": "user028@corp.test",
+      "type": "new_device",
+      "start": "2026-11-30T18:41:45+05:30",
+      "signals": [
+        "new_device"
+      ],
+      "caught": true,
+      "detectors_fired": [
+        "new_device"
+      ],
+      "signals_missed": []
+    },
+    {
+      "attack_id": "atk-027",
+      "user": "user096@corp.test",
+      "type": "failure_burst",
+      "start": "2026-12-01T13:05:02+05:30",
+      "signals": [
+        "failure_burst",
+        "new_device"
+      ],
+      "caught": true,
+      "detectors_fired": [
+        "failure_burst",
+        "isolation_forest",
+        "new_device"
+      ],
+      "signals_missed": []
+    },
+    {
+      "attack_id": "atk-016",
+      "user": "user053@corp.test",
+      "type": "odd_hours",
+      "start": "2026-12-02T04:20:39+05:30",
+      "signals": [
+        "odd_hours"
+      ],
+      "caught": true,
+      "detectors_fired": [
+        "odd_hours"
+      ],
+      "signals_missed": []
+    },
+    {
+      "attack_id": "atk-015",
+      "user": "user007@corp.test",
+      "type": "odd_hours",
+      "start": "2026-12-03T02:30:25+05:30",
+      "signals": [
+        "odd_hours"
+      ],
+      "caught": true,
+      "detectors_fired": [
+        "odd_hours"
+      ],
+      "signals_missed": []
+    },
+    {
+      "attack_id": "atk-025",
+      "user": "user059@corp.test",
+      "type": "failure_burst",
+      "start": "2026-12-03T12:02:43+05:30",
+      "signals": [
+        "failure_burst",
+        "new_device"
+      ],
+      "caught": true,
+      "detectors_fired": [
+        "failure_burst",
+        "isolation_forest",
+        "new_device"
+      ],
+      "signals_missed": []
+    },
+    {
+      "attack_id": "atk-002",
+      "user": "user055@corp.test",
+      "type": "impossible_travel",
+      "start": "2026-12-05T09:46:08+05:30",
+      "signals": [
+        "impossible_travel",
+        "new_country",
+        "new_device"
+      ],
+      "caught": true,
+      "detectors_fired": [
+        "impossible_travel",
+        "isolation_forest",
+        "new_country",
+        "new_device"
+      ],
+      "signals_missed": []
+    },
+    {
+      "attack_id": "atk-005",
+      "user": "user099@corp.test",
+      "type": "impossible_travel",
+      "start": "2026-12-05T11:08:51+05:30",
+      "signals": [
+        "impossible_travel",
+        "new_country",
+        "new_device"
+      ],
+      "caught": true,
+      "detectors_fired": [
+        "impossible_travel",
+        "isolation_forest",
+        "new_country",
+        "new_device"
+      ],
+      "signals_missed": []
+    },
+    {
+      "attack_id": "atk-007",
+      "user": "user084@corp.test",
+      "type": "new_country",
+      "start": "2026-12-05T16:37:37+05:30",
+      "signals": [
+        "new_country"
+      ],
+      "caught": true,
+      "detectors_fired": [
+        "isolation_forest",
+        "new_country"
+      ],
+      "signals_missed": []
+    },
+    {
+      "attack_id": "atk-003",
+      "user": "user079@corp.test",
+      "type": "impossible_travel",
+      "start": "2026-12-06T15:26:05+05:30",
+      "signals": [
+        "impossible_travel",
+        "new_country",
+        "new_device"
+      ],
+      "caught": true,
+      "detectors_fired": [
+        "impossible_travel",
+        "isolation_forest",
+        "new_country",
+        "new_device"
+      ],
+      "signals_missed": []
+    },
+    {
+      "attack_id": "atk-019",
+      "user": "user039@corp.test",
+      "type": "new_device",
+      "start": "2026-12-07T14:13:39+05:30",
+      "signals": [
+        "new_device"
+      ],
+      "caught": true,
+      "detectors_fired": [
+        "new_device"
+      ],
+      "signals_missed": []
+    },
+    {
+      "attack_id": "atk-029",
+      "user": "user044@corp.test",
+      "type": "failure_burst",
+      "start": "2026-12-07T14:32:02+05:30",
+      "signals": [
+        "failure_burst",
+        "new_device"
+      ],
+      "caught": true,
+      "detectors_fired": [
+        "failure_burst",
+        "isolation_forest",
+        "new_device"
+      ],
+      "signals_missed": []
+    },
+    {
+      "attack_id": "atk-021",
+      "user": "user052@corp.test",
+      "type": "new_device",
+      "start": "2026-12-07T15:35:09+05:30",
+      "signals": [
+        "new_device"
+      ],
+      "caught": true,
+      "detectors_fired": [
+        "new_device"
+      ],
+      "signals_missed": []
+    },
+    {
+      "attack_id": "atk-036",
+      "user": "user030@corp.test",
+      "type": "post_compromise",
+      "start": "2026-12-08T15:10:30+05:30",
+      "signals": [
+        "new_device",
+        "post_compromise"
+      ],
+      "caught": true,
+      "detectors_fired": [
+        "isolation_forest",
+        "new_device",
+        "post_compromise"
+      ],
+      "signals_missed": []
+    },
+    {
+      "attack_id": "atk-fx-017a",
+      "user": "user017@corp.test",
+      "type": "odd_hours",
+      "start": "2026-12-09T02:40:00+05:30",
+      "signals": [
+        "odd_hours"
+      ],
+      "caught": true,
+      "detectors_fired": [
+        "odd_hours"
+      ],
+      "signals_missed": []
+    },
+    {
+      "attack_id": "atk-demo-042",
+      "user": "user042@corp.test",
+      "type": "impossible_travel",
+      "start": "2026-12-10T12:15:00+05:30",
+      "signals": [
+        "impossible_travel",
+        "new_country",
+        "new_device",
+        "post_compromise"
+      ],
+      "caught": true,
+      "detectors_fired": [
+        "impossible_travel",
+        "isolation_forest",
+        "new_country",
+        "new_device",
+        "post_compromise"
+      ],
+      "signals_missed": []
+    },
+    {
+      "attack_id": "atk-fx-019",
+      "user": "user019@corp.test",
+      "type": "new_device",
+      "start": "2026-12-10T13:00:00+05:30",
+      "signals": [
+        "new_device"
+      ],
+      "caught": true,
+      "detectors_fired": [
+        "new_device"
+      ],
+      "signals_missed": []
+    },
+    {
+      "attack_id": "atk-032",
+      "user": "user005@corp.test",
+      "type": "post_compromise",
+      "start": "2026-12-10T13:50:21+05:30",
+      "signals": [
+        "new_device",
+        "post_compromise"
+      ],
+      "caught": true,
+      "detectors_fired": [
+        "new_device",
+        "post_compromise"
+      ],
+      "signals_missed": []
+    },
+    {
+      "attack_id": "atk-fx-058",
+      "user": "user058@corp.test",
+      "type": "post_compromise",
+      "start": "2026-12-10T18:05:00+05:30",
+      "signals": [
+        "new_device",
+        "post_compromise"
+      ],
+      "caught": true,
+      "detectors_fired": [
+        "new_device",
+        "post_compromise"
+      ],
+      "signals_missed": []
+    },
+    {
+      "attack_id": "atk-fx-011",
+      "user": "user011@corp.test",
+      "type": "new_country",
+      "start": "2026-12-10T22:40:00+05:30",
+      "signals": [
+        "new_country",
+        "new_device"
+      ],
+      "caught": true,
+      "detectors_fired": [
+        "isolation_forest",
+        "new_country",
+        "new_device",
+        "odd_hours"
+      ],
+      "signals_missed": []
+    },
+    {
+      "attack_id": "atk-014",
+      "user": "user027@corp.test",
+      "type": "odd_hours",
+      "start": "2026-12-11T02:56:06+05:30",
+      "signals": [
+        "odd_hours"
+      ],
+      "caught": true,
+      "detectors_fired": [
+        "odd_hours"
+      ],
+      "signals_missed": []
+    },
+    {
+      "attack_id": "atk-fx-023",
+      "user": "user023@corp.test",
+      "type": "failure_burst",
+      "start": "2026-12-11T09:13:49+05:30",
+      "signals": [
+        "failure_burst",
+        "new_device"
+      ],
+      "caught": true,
+      "detectors_fired": [
+        "failure_burst",
+        "isolation_forest",
+        "new_device"
+      ],
+      "signals_missed": []
+    },
+    {
+      "attack_id": "atk-006",
+      "user": "user033@corp.test",
+      "type": "impossible_travel",
+      "start": "2026-12-11T14:42:14+05:30",
+      "signals": [
+        "impossible_travel",
+        "new_country",
+        "new_device"
+      ],
+      "caught": true,
+      "detectors_fired": [
+        "impossible_travel",
+        "isolation_forest",
+        "new_country",
+        "new_device"
+      ],
+      "signals_missed": []
+    },
+    {
+      "attack_id": "atk-018",
+      "user": "user032@corp.test",
+      "type": "odd_hours",
+      "start": "2026-12-12T02:04:27+05:30",
+      "signals": [
+        "odd_hours"
+      ],
+      "caught": true,
+      "detectors_fired": [
+        "isolation_forest",
+        "odd_hours"
+      ],
+      "signals_missed": []
+    },
+    {
+      "attack_id": "atk-012",
+      "user": "user051@corp.test",
+      "type": "new_country",
+      "start": "2026-12-12T13:40:10+05:30",
+      "signals": [
+        "new_country"
+      ],
+      "caught": true,
+      "detectors_fired": [
+        "isolation_forest",
+        "new_country"
+      ],
+      "signals_missed": []
+    },
+    {
+      "attack_id": "atk-009",
+      "user": "user024@corp.test",
+      "type": "new_country",
+      "start": "2026-12-12T14:34:16+05:30",
+      "signals": [
+        "new_country"
+      ],
+      "caught": true,
+      "detectors_fired": [
+        "isolation_forest",
+        "new_country"
+      ],
+      "signals_missed": []
+    },
+    {
+      "attack_id": "atk-011",
+      "user": "user018@corp.test",
+      "type": "new_country",
+      "start": "2026-12-12T16:20:48+05:30",
+      "signals": [
+        "new_country"
+      ],
+      "caught": true,
+      "detectors_fired": [
+        "isolation_forest",
+        "new_country"
+      ],
+      "signals_missed": []
+    },
+    {
+      "attack_id": "atk-034",
+      "user": "user093@corp.test",
+      "type": "post_compromise",
+      "start": "2026-12-12T17:02:17+05:30",
+      "signals": [
+        "new_device",
+        "post_compromise"
+      ],
+      "caught": true,
+      "detectors_fired": [
+        "isolation_forest",
+        "new_device",
+        "post_compromise"
+      ],
+      "signals_missed": []
+    },
+    {
+      "attack_id": "atk-030",
+      "user": "user077@corp.test",
+      "type": "failure_burst",
+      "start": "2026-12-13T13:55:55+05:30",
+      "signals": [
+        "failure_burst",
+        "new_device"
+      ],
+      "caught": true,
+      "detectors_fired": [
+        "failure_burst",
+        "isolation_forest",
+        "new_device"
+      ],
+      "signals_missed": []
+    },
+    {
+      "attack_id": "atk-023",
+      "user": "user074@corp.test",
+      "type": "new_device",
+      "start": "2026-12-13T14:56:14+05:30",
+      "signals": [
+        "new_device"
+      ],
+      "caught": true,
+      "detectors_fired": [
+        "isolation_forest",
+        "new_device"
+      ],
+      "signals_missed": []
+    },
+    {
+      "attack_id": "atk-fx-017b",
+      "user": "user017@corp.test",
+      "type": "odd_hours",
+      "start": "2026-12-14T02:20:00+05:30",
+      "signals": [
+        "odd_hours"
+      ],
+      "caught": true,
+      "detectors_fired": [
+        "odd_hours"
+      ],
+      "signals_missed": []
+    },
+    {
+      "attack_id": "atk-033",
+      "user": "user100@corp.test",
+      "type": "post_compromise",
+      "start": "2026-12-14T11:56:56+05:30",
+      "signals": [
+        "new_device",
+        "post_compromise"
+      ],
+      "caught": true,
+      "detectors_fired": [
+        "new_device",
+        "post_compromise"
+      ],
+      "signals_missed": []
+    }
+  ],
+  "demo_alert": {
+    "alert_id": "al-log-0072",
+    "kind": "login_anomaly",
+    "user": "user042@corp.test",
+    "ts": "2026-12-10T12:15:00+05:30",
+    "score": 0.99,
+    "reasons": [
+      "Frankfurt login 25 minutes after Bhubaneswar login (7,385 km, about 17,725 km/h)",
+      "Unusual combination of time, place and device (new country, travel speed)",
+      "First login from DE in 30 days (seen recently: IN)",
+      "Unrecognised device dev-777 (first time seen for this user)"
+    ],
+    "evidence_ref": "ev-007173"
+  },
+  "heldout": {
+    "seeds": [
+      101,
+      102,
+      103,
+      104,
+      105
+    ],
+    "pooled": {
+      "attacks": 215,
+      "caught": 211,
+      "recall": 0.9814,
+      "alerts": 557,
+      "false_alerts": 307,
+      "false_alert_share": 0.5512,
+      "event_fpr": 0.0072,
+      "false_alerts_per_100_user_days": 2.047
+    },
+    "recall_by_attack_type": {
+      "failure_burst": {
+        "attacks": 35,
+        "caught": 35,
+        "recall": 1.0
+      },
+      "impossible_travel": {
+        "attacks": 35,
+        "caught": 35,
+        "recall": 1.0
+      },
+      "new_country": {
+        "attacks": 35,
+        "caught": 35,
+        "recall": 1.0
+      },
+      "new_device": {
+        "attacks": 35,
+        "caught": 35,
+        "recall": 1.0
+      },
+      "odd_hours": {
+        "attacks": 40,
+        "caught": 36,
+        "recall": 0.9
+      },
+      "post_compromise": {
+        "attacks": 35,
+        "caught": 35,
+        "recall": 1.0
+      }
+    },
+    "per_seed": [
+      {
+        "seed": 101,
+        "recall": 1.0,
+        "false_alert_share": 0.5487,
+        "event_fpr": 0.0073,
+        "alerts": 113
+      },
+      {
+        "seed": 102,
+        "recall": 0.9302,
+        "false_alert_share": 0.5347,
+        "event_fpr": 0.0063,
+        "alerts": 101
+      },
+      {
+        "seed": 103,
+        "recall": 1.0,
+        "false_alert_share": 0.5565,
+        "event_fpr": 0.0075,
+        "alerts": 115
+      },
+      {
+        "seed": 104,
+        "recall": 1.0,
+        "false_alert_share": 0.5714,
+        "event_fpr": 0.0079,
+        "alerts": 119
+      },
+      {
+        "seed": 105,
+        "recall": 0.9767,
+        "false_alert_share": 0.5413,
+        "event_fpr": 0.0069,
+        "alerts": 109
+      }
+    ]
+  }
+}

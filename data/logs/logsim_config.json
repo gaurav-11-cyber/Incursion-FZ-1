@@ -1,0 +1,43 @@
+{
+  "seed": 2027,
+  "n_users": 100,
+  "start_date": "2026-11-16",
+  "days": 30,
+  "warmup_days": 7,
+  "work_start_mean_h": 9.0,
+  "work_start_sd_h": 0.75,
+  "work_start_clip_h": [
+    7.0,
+    11.5
+  ],
+  "work_length_h": [
+    8.5,
+    10.0
+  ],
+  "weekday_logins": [
+    2,
+    5
+  ],
+  "weekend_login_prob": 0.15,
+  "second_device_prob": 0.6,
+  "phone_use_share": 0.3,
+  "fail_prob": 0.04,
+  "late_login_prob": 0.02,
+  "trip_prob": 0.15,
+  "foreign_trip_share": 0.2,
+  "new_device_noise_prob": 0.05,
+  "internal_forward_prob": 0.05,
+  "download_prob": 0.1,
+  "attacks_per_type": 6,
+  "fixture_users": [
+    "user011",
+    "user017",
+    "user019",
+    "user023",
+    "user031",
+    "user042",
+    "user058",
+    "user064",
+    "user070"
+  ]
+}
