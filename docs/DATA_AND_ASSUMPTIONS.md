@@ -215,3 +215,35 @@ Limitations: logs are simulated, so the accuracy shows the method works on the i
 production performance. Users who travel with a new phone right after a phishing email can still be
 false-merged; the incident is a risk assessment for analyst review, not proof of compromise.
 <!-- phase4:end -->
+
+<!-- phase5:begin -->
+## Evaluation and metrics (Phase 5)
+
+`make eval` writes `reports/eval_summary.json` and `reports/eval_summary.md`. Every number comes from code
+in `src/evaluate/`; only latency varies from run to run.
+
+| Number | Measured on | Notes |
+|---|---|---|
+| Precision, recall, false-positive rate | The organizers' common labeled test set if `data/test_set/` holds one (adapter: `src/evaluate/testset.py`); otherwise our own held-out URL test split from Phase 2 | The threshold is fixed on our validation split. Nothing is tuned on either test set. The summary states which set was used. |
+| Confusion matrix and class balance | Same set | The held-out split is about 50% phishing; real mail is not. The report adds precision at 1% and 10% phishing. |
+| QR vs plain-link results and the three baselines | The 12 hand-built fixtures | Demo-sized: shows the QR gap, not a production rate. |
+| Incident-correlation and grouping accuracy | Simulated logs with injected, known attacks | Shows the method on known patterns only. |
+| Alert reduction | Inside incidents, and whole simulated dataset | The whole-dataset ratio is small because most login alerts are unrelated to any email. |
+| Alert-processing latency | Message file in, scored and correlated out, repeated runs | Median and 95th percentile. Models and the log index are loaded once and excluded; one warm-up pass is discarded. |
+
+Baselines:
+
+1. Silo scanner: the same classifier, but it may read only plain-text and HTML links. It cannot see QR images.
+2. Rule-only scorer: the hand-written URL rules on every decoded link.
+3. Full pipeline: QR decoding, classifier and correlation. A message counts as caught if it is flagged or joined
+   into an incident.
+
+Assumptions and limits added in Phase 5:
+
+- The combined score uses a synthetic wording corpus (optimistic), so the URL-only row is the more honest estimate.
+- On the fixtures, msg-007 (a non-URL QR) counts as a negative because there is no web link to classify.
+- Fixture labels are read for evaluation only and are never a model input. If a fixture file has no label,
+  `LABEL_FALLBACK` in `src/evaluate/context.py` supplies it, and the report counts how many were filled that way.
+- The dashboard replay re-runs msg-001 alone; it is checked against the full 12-message run.
+- Outputs are risk scores for review, never proof that a person is guilty.
+<!-- phase5:end -->

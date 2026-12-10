@@ -1,0 +1,834 @@
+{
+  "meta": {
+    "created_utc": "2026-12-10T05:59:03+00:00",
+    "seed": 42,
+    "latency_runs_per_message": 5,
+    "python": "3.11.2",
+    "organizers_test_set_used": false,
+    "determinism": "All numbers except latency are deterministic (no sampling in this stage)."
+  },
+  "headline": {
+    "evaluation_set": "our own held-out URL test split (n=4138, 49% phishing) - organizers' set not found",
+    "precision": 0.9979101358411703,
+    "recall": 0.9381139489194499,
+    "false_positive_rate": 0.0019029495718363464,
+    "correlation_accuracy": 1.0,
+    "grouping_accuracy": 1.0,
+    "latency_median_ms": 578.928,
+    "latency_p95_ms": 1706.557,
+    "alert_reduction_in_incidents": "11 alerts -> 4 incidents (2.8x)",
+    "alert_reduction_whole_dataset": 1.053
+  },
+  "classification": {
+    "organizers_test_set": null,
+    "heldout_url_split": {
+      "source": "reports/phase2_metrics.json (test split, scored once after the threshold was fixed on validation)",
+      "seed": 42,
+      "split_rows": {
+        "train": 19310,
+        "val": 4138,
+        "test": 4138
+      },
+      "data_source": "REAL (PhishTank snapshot + Tranco domains)",
+      "text_source": "SYNTHETIC wording corpus (optimistic: far easier than real mail)",
+      "final_score": {
+        "threshold": 0.7681660235632508,
+        "n": 4138,
+        "class_balance": {
+          "phish": 2036,
+          "benign": 2102,
+          "phish_share": 0.49202513291445144
+        },
+        "confusion_matrix": {
+          "tp": 1910,
+          "fp": 4,
+          "tn": 2098,
+          "fn": 126
+        },
+        "precision": 0.9979101358411703,
+        "recall": 0.9381139489194499,
+        "false_positive_rate": 0.0019029495718363464,
+        "f1": 0.9670886075949366,
+        "accuracy": 0.9685838569357177,
+        "roc_auc": 0.9977286810764937,
+        "pr_auc": 0.9977873594645857,
+        "precision_if_1pct_phish": 0.8327643040682204,
+        "precision_if_10pct_phish": 0.9820709588475474
+      },
+      "url_model_only": {
+        "threshold": 0.7325581395348837,
+        "n": 4138,
+        "class_balance": {
+          "phish": 2036,
+          "benign": 2102,
+          "phish_share": 0.49202513291445144
+        },
+        "confusion_matrix": {
+          "tp": 1927,
+          "fp": 20,
+          "tn": 2082,
+          "fn": 109
+        },
+        "precision": 0.9897277863379559,
+        "recall": 0.9464636542239686,
+        "false_positive_rate": 0.009514747859181731,
+        "f1": 0.9676123524981171,
+        "accuracy": 0.9688255195746738,
+        "roc_auc": 0.9951120085838353,
+        "pr_auc": 0.9948113071774829,
+        "precision_if_1pct_phish": 0.5011924273624031,
+        "precision_if_10pct_phish": 0.9170302968009755
+      },
+      "url_model_family": "hist_gradient_boosting",
+      "rule_baseline": {
+        "threshold": 0.5,
+        "n": 4138,
+        "class_balance": {
+          "phish": 2036,
+          "benign": 2102,
+          "phish_share": 0.49202513291445144
+        },
+        "confusion_matrix": {
+          "tp": 374,
+          "fp": 18,
+          "tn": 2084,
+          "fn": 1662
+        },
+        "precision": 0.9540816326530612,
+        "recall": 0.18369351669941061,
+        "false_positive_rate": 0.008563273073263558,
+        "f1": 0.30807248764415157,
+        "accuracy": 0.5940067665538907,
+        "roc_auc": 0.86342306139349,
+        "pr_auc": 0.8378589923112966,
+        "precision_if_1pct_phish": 0.17809120358833794,
+        "precision_if_10pct_phish": 0.7044463162422266
+      },
+      "uci_benchmark": {
+        "threshold": 0.5356912861920343,
+        "n": 868,
+        "class_balance": {
+          "phish": 447,
+          "benign": 421,
+          "phish_share": 0.5149769585253456
+        },
+        "confusion_matrix": {
+          "tp": 421,
+          "fp": 10,
+          "tn": 411,
+          "fn": 26
+        },
+        "precision": 0.9767981438515081,
+        "recall": 0.941834451901566,
+        "false_positive_rate": 0.023752969121140142,
+        "f1": 0.958997722095672,
+        "accuracy": 0.9585253456221198,
+        "roc_auc": 0.9925074526933315,
+        "pr_auc": 0.9934188902812274,
+        "precision_if_1pct_phish": 0.2859782080800812,
+        "precision_if_10pct_phish": 0.8150098174009408
+      }
+    },
+    "fixtures": {
+      "n": 12,
+      "class_balance": {
+        "phish": 9,
+        "benign": 3,
+        "phish_share": 0.75
+      },
+      "confusion_matrix": {
+        "tp": 8,
+        "fp": 0,
+        "tn": 3,
+        "fn": 1
+      },
+      "threshold": 0.7681660235632508,
+      "rule_threshold": 0.5,
+      "baselines": {
+        "silo_scanner": {
+          "n": 12,
+          "class_balance": {
+            "phish": 9,
+            "benign": 3,
+            "phish_share": 0.75
+          },
+          "confusion_matrix": {
+            "tp": 2,
+            "fp": 0,
+            "tn": 3,
+            "fn": 7
+          },
+          "precision": 1.0,
+          "recall": 0.2222,
+          "false_positive_rate": 0.0,
+          "accuracy": 0.4167
+        },
+        "rule_only": {
+          "n": 12,
+          "class_balance": {
+            "phish": 9,
+            "benign": 3,
+            "phish_share": 0.75
+          },
+          "confusion_matrix": {
+            "tp": 5,
+            "fp": 0,
+            "tn": 3,
+            "fn": 4
+          },
+          "precision": 1.0,
+          "recall": 0.5556,
+          "false_positive_rate": 0.0,
+          "accuracy": 0.6667
+        },
+        "full_classifier": {
+          "n": 12,
+          "class_balance": {
+            "phish": 9,
+            "benign": 3,
+            "phish_share": 0.75
+          },
+          "confusion_matrix": {
+            "tp": 7,
+            "fp": 0,
+            "tn": 3,
+            "fn": 2
+          },
+          "precision": 1.0,
+          "recall": 0.7778,
+          "false_positive_rate": 0.0,
+          "accuracy": 0.8333
+        },
+        "full_pipeline": {
+          "n": 12,
+          "class_balance": {
+            "phish": 9,
+            "benign": 3,
+            "phish_share": 0.75
+          },
+          "confusion_matrix": {
+            "tp": 8,
+            "fp": 0,
+            "tn": 3,
+            "fn": 1
+          },
+          "precision": 1.0,
+          "recall": 0.8889,
+          "false_positive_rate": 0.0,
+          "accuracy": 0.9167
+        }
+      },
+      "by_channel": {
+        "qr": {
+          "silo_scanner": {
+            "n": 9,
+            "class_balance": {
+              "phish": 8,
+              "benign": 1,
+              "phish_share": 0.8889
+            },
+            "confusion_matrix": {
+              "tp": 1,
+              "fp": 0,
+              "tn": 1,
+              "fn": 7
+            },
+            "precision": 1.0,
+            "recall": 0.125,
+            "false_positive_rate": 0.0,
+            "accuracy": 0.2222
+          },
+          "rule_only": {
+            "n": 9,
+            "class_balance": {
+              "phish": 8,
+              "benign": 1,
+              "phish_share": 0.8889
+            },
+            "confusion_matrix": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 1,
+              "fn": 3
+            },
+            "precision": 1.0,
+            "recall": 0.625,
+            "false_positive_rate": 0.0,
+            "accuracy": 0.6667
+          },
+          "full_classifier": {
+            "n": 9,
+            "class_balance": {
+              "phish": 8,
+              "benign": 1,
+              "phish_share": 0.8889
+            },
+            "confusion_matrix": {
+              "tp": 6,
+              "fp": 0,
+              "tn": 1,
+              "fn": 2
+            },
+            "precision": 1.0,
+            "recall": 0.75,
+            "false_positive_rate": 0.0,
+            "accuracy": 0.7778
+          },
+          "full_pipeline": {
+            "n": 9,
+            "class_balance": {
+              "phish": 8,
+              "benign": 1,
+              "phish_share": 0.8889
+            },
+            "confusion_matrix": {
+              "tp": 7,
+              "fp": 0,
+              "tn": 1,
+              "fn": 1
+            },
+            "precision": 1.0,
+            "recall": 0.875,
+            "false_positive_rate": 0.0,
+            "accuracy": 0.8889
+          }
+        },
+        "plain": {
+          "silo_scanner": {
+            "n": 3,
+            "class_balance": {
+              "phish": 1,
+              "benign": 2,
+              "phish_share": 0.3333
+            },
+            "confusion_matrix": {
+              "tp": 1,
+              "fp": 0,
+              "tn": 2,
+              "fn": 0
+            },
+            "precision": 1.0,
+            "recall": 1.0,
+            "false_positive_rate": 0.0,
+            "accuracy": 1.0
+          },
+          "rule_only": {
+            "n": 3,
+            "class_balance": {
+              "phish": 1,
+              "benign": 2,
+              "phish_share": 0.3333
+            },
+            "confusion_matrix": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 2,
+              "fn": 1
+            },
+            "precision": null,
+            "recall": 0.0,
+            "false_positive_rate": 0.0,
+            "accuracy": 0.6667
+          },
+          "full_classifier": {
+            "n": 3,
+            "class_balance": {
+              "phish": 1,
+              "benign": 2,
+              "phish_share": 0.3333
+            },
+            "confusion_matrix": {
+              "tp": 1,
+              "fp": 0,
+              "tn": 2,
+              "fn": 0
+            },
+            "precision": 1.0,
+            "recall": 1.0,
+            "false_positive_rate": 0.0,
+            "accuracy": 1.0
+          },
+          "full_pipeline": {
+            "n": 3,
+            "class_balance": {
+              "phish": 1,
+              "benign": 2,
+              "phish_share": 0.3333
+            },
+            "confusion_matrix": {
+              "tp": 1,
+              "fp": 0,
+              "tn": 2,
+              "fn": 0
+            },
+            "precision": 1.0,
+            "recall": 1.0,
+            "false_positive_rate": 0.0,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "qr_phish_total": 8,
+      "qr_phish_missed_by_silo": {
+        "count": 7,
+        "msg_ids": [
+          "msg-001",
+          "msg-002",
+          "msg-003",
+          "msg-004",
+          "msg-005",
+          "msg-006",
+          "msg-012"
+        ]
+      },
+      "qr_phish_caught_by_pipeline": {
+        "count": 7,
+        "msg_ids": [
+          "msg-001",
+          "msg-002",
+          "msg-003",
+          "msg-004",
+          "msg-005",
+          "msg-008",
+          "msg-012"
+        ]
+      },
+      "per_message": [
+        {
+          "msg_id": "msg-001",
+          "label": "phish_qr",
+          "label_source": "fixture",
+          "truth": 1,
+          "channel": "qr",
+          "n_links": 1,
+          "n_plain_links": 0,
+          "n_qr_links": 1,
+          "silo_score": 0.0,
+          "silo_flagged": false,
+          "rule_score": 0.8333,
+          "rule_flagged": true,
+          "full_score": 0.9953,
+          "full_flagged": true,
+          "in_incident": true,
+          "pipeline_flagged": true
+        },
+        {
+          "msg_id": "msg-002",
+          "label": "phish_qr",
+          "label_source": "fixture",
+          "truth": 1,
+          "channel": "qr",
+          "n_links": 1,
+          "n_plain_links": 0,
+          "n_qr_links": 1,
+          "silo_score": 0.0,
+          "silo_flagged": false,
+          "rule_score": 0.8333,
+          "rule_flagged": true,
+          "full_score": 0.4246,
+          "full_flagged": false,
+          "in_incident": true,
+          "pipeline_flagged": true
+        },
+        {
+          "msg_id": "msg-003",
+          "label": "phish_qr",
+          "label_source": "fixture",
+          "truth": 1,
+          "channel": "qr",
+          "n_links": 1,
+          "n_plain_links": 0,
+          "n_qr_links": 1,
+          "silo_score": 0.0,
+          "silo_flagged": false,
+          "rule_score": 0.8333,
+          "rule_flagged": true,
+          "full_score": 0.8195,
+          "full_flagged": true,
+          "in_incident": true,
+          "pipeline_flagged": true
+        },
+        {
+          "msg_id": "msg-004",
+          "label": "phish_qr",
+          "label_source": "fixture",
+          "truth": 1,
+          "channel": "qr",
+          "n_links": 1,
+          "n_plain_links": 0,
+          "n_qr_links": 1,
+          "silo_score": 0.0,
+          "silo_flagged": false,
+          "rule_score": 0.3333,
+          "rule_flagged": false,
+          "full_score": 0.9838,
+          "full_flagged": true,
+          "in_incident": false,
+          "pipeline_flagged": true
+        },
+        {
+          "msg_id": "msg-005",
+          "label": "phish_qr",
+          "label_source": "fixture",
+          "truth": 1,
+          "channel": "qr",
+          "n_links": 2,
+          "n_plain_links": 0,
+          "n_qr_links": 2,
+          "silo_score": 0.0,
+          "silo_flagged": false,
+          "rule_score": 0.3333,
+          "rule_flagged": false,
+          "full_score": 0.8782,
+          "full_flagged": true,
+          "in_incident": true,
+          "pipeline_flagged": true
+        },
+        {
+          "msg_id": "msg-006",
+          "label": "phish_qr",
+          "label_source": "fixture",
+          "truth": 1,
+          "channel": "qr",
+          "n_links": 1,
+          "n_plain_links": 0,
+          "n_qr_links": 1,
+          "silo_score": 0.0,
+          "silo_flagged": false,
+          "rule_score": 0.3333,
+          "rule_flagged": false,
+          "full_score": 0.1189,
+          "full_flagged": false,
+          "in_incident": false,
+          "pipeline_flagged": false
+        },
+        {
+          "msg_id": "msg-007",
+          "label": "qr_nonurl",
+          "label_source": "fixture",
+          "truth": 0,
+          "channel": "qr",
+          "n_links": 3,
+          "n_plain_links": 0,
+          "n_qr_links": 3,
+          "silo_score": 0.0,
+          "silo_flagged": false,
+          "rule_score": 0.0,
+          "rule_flagged": false,
+          "full_score": 0.0,
+          "full_flagged": false,
+          "in_incident": false,
+          "pipeline_flagged": false
+        },
+        {
+          "msg_id": "msg-008",
+          "label": "phish_qr",
+          "label_source": "fixture",
+          "truth": 1,
+          "channel": "qr",
+          "n_links": 2,
+          "n_plain_links": 1,
+          "n_qr_links": 1,
+          "silo_score": 0.9109,
+          "silo_flagged": true,
+          "rule_score": 0.6667,
+          "rule_flagged": true,
+          "full_score": 0.9109,
+          "full_flagged": true,
+          "in_incident": false,
+          "pipeline_flagged": true
+        },
+        {
+          "msg_id": "msg-009",
+          "label": "phish_link",
+          "label_source": "fixture",
+          "truth": 1,
+          "channel": "plain",
+          "n_links": 3,
+          "n_plain_links": 3,
+          "n_qr_links": 0,
+          "silo_score": 0.9613,
+          "silo_flagged": true,
+          "rule_score": 0.3333,
+          "rule_flagged": false,
+          "full_score": 0.9613,
+          "full_flagged": true,
+          "in_incident": true,
+          "pipeline_flagged": true
+        },
+        {
+          "msg_id": "msg-010",
+          "label": "benign",
+          "label_source": "fixture",
+          "truth": 0,
+          "channel": "plain",
+          "n_links": 0,
+          "n_plain_links": 0,
+          "n_qr_links": 0,
+          "silo_score": 0.0,
+          "silo_flagged": false,
+          "rule_score": 0.0,
+          "rule_flagged": false,
+          "full_score": 0.0,
+          "full_flagged": false,
+          "in_incident": false,
+          "pipeline_flagged": false
+        },
+        {
+          "msg_id": "msg-011",
+          "label": "benign",
+          "label_source": "fixture",
+          "truth": 0,
+          "channel": "plain",
+          "n_links": 1,
+          "n_plain_links": 1,
+          "n_qr_links": 0,
+          "silo_score": 0.7488,
+          "silo_flagged": false,
+          "rule_score": 0.0,
+          "rule_flagged": false,
+          "full_score": 0.7488,
+          "full_flagged": false,
+          "in_incident": false,
+          "pipeline_flagged": false
+        },
+        {
+          "msg_id": "msg-012",
+          "label": "phish_qr",
+          "label_source": "fixture",
+          "truth": 1,
+          "channel": "qr",
+          "n_links": 1,
+          "n_plain_links": 0,
+          "n_qr_links": 1,
+          "silo_score": 0.0,
+          "silo_flagged": false,
+          "rule_score": 0.8333,
+          "rule_flagged": true,
+          "full_score": 0.9733,
+          "full_flagged": true,
+          "in_incident": false,
+          "pipeline_flagged": true
+        }
+      ],
+      "label_fallbacks_used": 0
+    }
+  },
+  "correlation": {
+    "incident_alert_reduction": "11 alerts -> 4 incidents (2.8x)",
+    "fixtures_evaluated": 12,
+    "correlation_accuracy": 1.0,
+    "join_precision": 1.0,
+    "join_recall": 1.0,
+    "join_false_positive_rate": 0.0,
+    "confusion": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "tn": 7
+    },
+    "grouping_accuracy": 1.0,
+    "alert_purity": 1.0,
+    "alerts_mapped_to_attacks": 50,
+    "raw_alerts": 119,
+    "incidents": 4,
+    "standalone": 109,
+    "alert_reduction": 1.053,
+    "per_message": [
+      {
+        "msg_id": "msg-001",
+        "expected": "join",
+        "predicted": "join",
+        "ok": true,
+        "incident": "inc-1"
+      },
+      {
+        "msg_id": "msg-002",
+        "expected": "join",
+        "predicted": "join",
+        "ok": true,
+        "incident": "inc-3"
+      },
+      {
+        "msg_id": "msg-003",
+        "expected": "join",
+        "predicted": "join",
+        "ok": true,
+        "incident": "inc-4"
+      },
+      {
+        "msg_id": "msg-004",
+        "expected": "no_join",
+        "predicted": "no_join",
+        "ok": true,
+        "incident": null
+      },
+      {
+        "msg_id": "msg-005",
+        "expected": "join",
+        "predicted": "join",
+        "ok": true,
+        "incident": "inc-2"
+      },
+      {
+        "msg_id": "msg-006",
+        "expected": "no_join",
+        "predicted": "no_join",
+        "ok": true,
+        "incident": null
+      },
+      {
+        "msg_id": "msg-007",
+        "expected": "no_join",
+        "predicted": "no_join",
+        "ok": true,
+        "incident": null
+      },
+      {
+        "msg_id": "msg-008",
+        "expected": "no_join",
+        "predicted": "no_join",
+        "ok": true,
+        "incident": null
+      },
+      {
+        "msg_id": "msg-009",
+        "expected": "join",
+        "predicted": "join",
+        "ok": true,
+        "incident": "inc-1"
+      },
+      {
+        "msg_id": "msg-010",
+        "expected": "no_join",
+        "predicted": "no_join",
+        "ok": true,
+        "incident": null
+      },
+      {
+        "msg_id": "msg-011",
+        "expected": "no_join",
+        "predicted": "no_join",
+        "ok": true,
+        "incident": null
+      },
+      {
+        "msg_id": "msg-012",
+        "expected": "no_join",
+        "predicted": "no_join",
+        "ok": true,
+        "incident": null
+      }
+    ],
+    "per_incident": [
+      {
+        "incident_id": "inc-1",
+        "user": "user042@corp.test",
+        "attack": "atk-demo-042",
+        "alert_purity": "2/2",
+        "msgs": {
+          "msg-001": true,
+          "msg-009": true
+        }
+      },
+      {
+        "incident_id": "inc-2",
+        "user": "user058@corp.test",
+        "attack": "atk-fx-058",
+        "alert_purity": "2/2",
+        "msgs": {
+          "msg-005": true
+        }
+      },
+      {
+        "incident_id": "inc-3",
+        "user": "user011@corp.test",
+        "attack": "atk-fx-011",
+        "alert_purity": "1/1",
+        "msgs": {
+          "msg-002": true
+        }
+      },
+      {
+        "incident_id": "inc-4",
+        "user": "user023@corp.test",
+        "attack": "atk-fx-023",
+        "alert_purity": "1/1",
+        "msgs": {
+          "msg-003": true
+        }
+      }
+    ]
+  },
+  "latency": {
+    "end_to_end": {
+      "n": 60,
+      "median": 578.928,
+      "p95": 1706.557,
+      "mean": 640.329,
+      "min": 0.243,
+      "max": 1773.304
+    },
+    "stages_ms": {
+      "ingest_and_qr_decode": {
+        "n": 60,
+        "median": 574.21,
+        "p95": 1706.38,
+        "mean": 635.428,
+        "min": 0.087,
+        "max": 1755.88
+      },
+      "classify": {
+        "n": 60,
+        "median": 4.213,
+        "p95": 8.274,
+        "mean": 4.651,
+        "min": 0.002,
+        "max": 16.878
+      },
+      "correlate": {
+        "n": 60,
+        "median": 0.217,
+        "p95": 0.422,
+        "mean": 0.251,
+        "min": 0.15,
+        "max": 0.953
+      }
+    },
+    "runs_per_message": 5,
+    "runs_requested": 5,
+    "messages": 12,
+    "samples": 60,
+    "note": "message file in -> scored and correlated. Models and the log index are loaded once and excluded; one warm-up pass is discarded. Per-message timing, one message at a time."
+  },
+  "alert_reduction": {
+    "in_incidents": {
+      "alerts": 11,
+      "incidents": 4,
+      "ratio": 2.75,
+      "text": "11 alerts -> 4 incidents (2.8x)"
+    },
+    "whole_dataset": {
+      "raw_alerts": 119,
+      "incidents": 4,
+      "standalone": 109,
+      "ratio": 1.053,
+      "note": "raw alerts / (incidents + standalone alerts); most login alerts are unrelated to any email, so the whole-dataset ratio is small by design"
+    }
+  },
+  "checks": {
+    "max_score_diff_vs_phase4_inputs": 0.0,
+    "threshold_matches": true
+  },
+  "notes": [
+    "data/test_set is empty, so the headline numbers come from OUR OWN held-out test split (PhishTank snapshot + Tranco, never used for training or tuning). They are NOT comparable with other teams' numbers. Drop the organizers' file into data/test_set and re-run make eval.",
+    "The combined (URL + text) score pairs each URL with a wording drawn from a SYNTHETIC corpus (optimistic: far easier than real mail). The URL-only row is the more honest estimate of link-risk quality.",
+    "The held-out split has about 50% phishing. In real mail phishing is rare, so use the precision_if_1pct_phish / precision_if_10pct_phish columns before quoting precision.",
+    "The QR vs plain-link split and the three baselines run on the 12 hand-built fixtures only. That is a demo-sized set: it shows the QR gap, not a production rate.",
+    "Fixture msg-007 (non-URL QR) counts as a negative: there is no web link to classify.",
+    "Silo scanner = same classifier, but it may only read plain-text and HTML links. Rule-only = the hand-written rules on every decoded link. Full pipeline = QR decode + classifier + correlation (a message counts as caught if it is flagged or joined into an incident).",
+    "Correlation and alert-reduction numbers use simulated logs with seeded, injected attacks. They show the method works on known patterns, not production performance.",
+    "Scores are risk indicators for analyst review, never proof that a person or account is guilty."
+  ],
+  "missing_required": []
+}

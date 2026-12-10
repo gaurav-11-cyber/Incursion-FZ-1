@@ -1,0 +1,366 @@
+"""FZ-1 Quishing-to-Incident dashboard.   Run:  make app   (streamlit run app/dashboard.py)
+
+Everything is offline. No URL is ever opened; links and IPs are shown defanged.
+Risk scores are for analyst review, not proof of an attack.
+"""
+from __future__ import annotations
+
+import html
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+import pandas as pd
+import plotly.express as px
+import plotly.graph_objects as go
+import streamlit as st
+
+from src.evaluate import demo
+from src.evaluate.context import build_context
+from src.evaluate.safe import defang_text as safe
+
+PAGES = ["Inbox & ingest", "Email analysis", "Logs view", "Incident view", "Metrics", "Demo replay"]
+DISCLAIMER = ("Risk scores are for analyst review, not proof of an attack or of anyone's guilt. "
+              "Everything here runs offline on fixtures and simulated logs; no link is ever opened.")
+
+
+@st.cache_resource(show_spinner="Loading models, fixtures and logs ...")
+def get_ctx():
+    return build_context()
+
+
+def badge(text: str, color: str) -> str:
+    return (f"<span style='background:{html.escape(color)};color:#fff;padding:3px 10px;border-radius:12px;"
+            f"font-size:0.85rem;font-weight:600'>{html.escape(str(text))}</span>")
+
+
+def fmt(x, nd: int = 4) -> str:
+    return "n/a" if x is None else f"{float(x):.{nd}f}"
+
+
+# ---------------------------------------------------------------- page 1
+def page_inbox(ctx):
+    st.subheader("Inbox & ingest")
+    st.caption("The 12 prepared fixtures. QR codes are decoded from the image bytes; nothing is fetched.")
+    df = pd.DataFrame(demo.inbox_rows(ctx))
+    c1, c2, c3 = st.columns(3)
+    c1.metric("Messages", len(df))
+    c2.metric("With a QR code", int((df["QR found"] == "yes").sum()))
+    c3.metric("Links decoded or found", int(df["links"].sum()))
+    st.dataframe(df)
+
+
+# ---------------------------------------------------------------- page 2
+def page_email(ctx):
+    st.subheader("Email analysis")
+    ids = [f.msg_id for f in ctx.fixtures]
+    mid = st.selectbox("Message", ids, index=0)
+    f = ctx.by_id[mid]
+    m = f.parsed.message
+    st.markdown(f"**{safe(m.subject)}**  \nfrom {safe(m.sender)} to {safe(m.recipient)}  \n{m.received_at}")
+    st.text(m.body_text)
+    st.caption(f"Fixture label (evaluation only, never a model input): {f.label}")
+
+    left, right = st.columns(2)
+    with left:
+        st.markdown("##### QR image (from the fixture file)")
+        imgs = demo.image_blobs(f)
+        if imgs:
+            for name, data in imgs:
+                st.image(data, caption=name, width=240)
+        else:
+            st.write("No image attachment.")
+    with right:
+        st.markdown("##### Decoded links (defanged)")
+        rows = demo.link_rows(f)
+        if rows:
+            st.dataframe(pd.DataFrame(rows))
+        else:
+            st.write("No link found.")
+        if any(l.is_shortener for l in f.links):
+            st.info("Uses a URL shortener. It is resolved only through the local mock lookup table "
+                    "(no network), and 'uses a shortener' is itself a risk feature.")
+
+    st.markdown("##### Score vs threshold")
+    srows = demo.score_rows(ctx, f)
+    if srows:
+        st.dataframe(pd.DataFrame(srows))
+        top = max(f.scores, key=lambda s: s.final_score)
+        st.progress(min(1.0, max(0.0, float(top.final_score))))
+        st.markdown("**Top reasons:** " + "; ".join(safe(r) for r in top.top_reasons))
+    else:
+        st.write("No web link to score (for example a UPI, phone or WiFi QR payload).")
+
+    st.markdown("##### Silo scanner vs our pipeline")
+    a, b = st.columns(2)
+    sv, ov = demo.silo_verdict(ctx, f), demo.our_verdict(ctx, f)
+    with a:
+        st.markdown("**Silo scanner** (plain-text links only)")
+        st.markdown(badge("FLAGGED" if sv["flagged"] else "CLEAN", "#b42318" if sv["flagged"] else "#2f855a"),
+                    unsafe_allow_html=True)
+        st.write(sv["text"])
+    with b:
+        st.markdown("**Our pipeline** (QR decode + classifier + correlation)")
+        st.markdown(badge("FLAGGED" if ov["flagged"] else "not flagged",
+                          "#b42318" if ov["flagged"] else "#2f855a"), unsafe_allow_html=True)
+        st.write(ov["text"])
+    st.caption("Risk score for analyst review, not proof.")
+
+
+# ---------------------------------------------------------------- page 3
+def page_logs(ctx):
+    st.subheader("Logs view (simulated authentication logs)")
+    users = demo.users_with_alerts(ctx)
+    default = users.index("user042@corp.test") if "user042@corp.test" in users else 0
+    user = st.selectbox("User (users with incidents first)", users, index=default)
+    rows = demo.user_event_rows(ctx, user)
+    if not rows:
+        st.write("No events for this user.")
+        return
+    df = pd.DataFrame(rows)
+    df["time"] = pd.to_datetime(df["ts"], utc=True, errors="coerce")
+    c1, c2, c3 = st.columns(3)
+    c1.metric("Events", len(df))
+    c2.metric("Anomaly alerts", int((df["status"] != "normal login").sum()))
+    c3.metric("Countries", int(df["country"].nunique()))
+
+    fig = px.scatter_geo(df, lat="lat", lon="lon", color="status", hover_name="city",
+                         hover_data=["time", "action", "ip (defanged)", "device", "reasons"],
+                         color_discrete_map=demo.STATUS_COLORS)
+    fig.update_traces(marker=dict(size=11, opacity=0.85))
+    fig.update_layout(margin=dict(l=0, r=0, t=10, b=0), legend_title_text="")
+    st.plotly_chart(fig)
+
+    fig2 = px.scatter(df, x="time", y="city", color="status", symbol="action",
+                      hover_data=["event", "ip (defanged)", "device", "reasons"],
+                      color_discrete_map=demo.STATUS_COLORS)
+    fig2.update_traces(marker=dict(size=11))
+    fig2.update_layout(margin=dict(l=0, r=0, t=10, b=0), legend_title_text="")
+    st.plotly_chart(fig2)
+
+    flagged = df[df["status"] != "normal login"]
+    st.markdown("##### Anomalies and why they fired")
+    if len(flagged):
+        st.dataframe(flagged[["ts", "alert", "status", "action", "city", "country", "ip (defanged)",
+                              "device", "detail", "reasons"]])
+    else:
+        st.write("No anomaly alerts for this user.")
+    with st.expander("All events for this user"):
+        st.dataframe(df.drop(columns=["time"]))
+
+
+# ---------------------------------------------------------------- page 4
+def page_incident(ctx):
+    st.subheader("Incident view")
+    incs = ctx.result.get("incidents", [])
+    if not incs:
+        st.write("No incidents were formed.")
+        return
+    opts = demo.incident_options(ctx)
+    choice = st.selectbox("Incident", opts, index=0)
+    inc = incs[opts.index(choice)]
+    sev = str(inc.get("severity", "")).lower()
+    st.markdown(badge(sev.upper(), demo.SEVERITY_COLORS.get(sev, "#4a5568")) + "&nbsp;&nbsp;"
+                + badge(f"confidence {fmt(inc.get('confidence'), 2)}", "#2b6cb0") + "&nbsp;&nbsp;"
+                + badge(f"{len(inc.get('alerts', []))} alerts -> 1 incident", "#4a5568"), unsafe_allow_html=True)
+    st.markdown(f"**User:** {safe(inc.get('user'))}")
+
+    st.markdown("##### One timeline (email + auth log)")
+    st.dataframe(pd.DataFrame(demo.timeline_rows(inc)))
+    st.markdown("##### Explanation")
+    st.write(safe(inc.get("explanation", "")))
+    a, b = st.columns(2)
+    with a:
+        st.markdown("##### Recommended actions")
+        for act in inc.get("recommended_actions", []):
+            st.markdown(f"- {safe(act)}")
+    with b:
+        st.markdown("##### ATT&CK tags")
+        st.write(", ".join(inc.get("attack_tags", [])) or "-")
+        st.markdown("##### Alerts joined")
+        st.write(", ".join(str(x) for x in inc.get("alerts", [])))
+
+    st.markdown("##### Why was this joined? (score breakdown)")
+    ev = demo.evidence_view(inc)
+    if not (ev["scalars"] or ev["pairs"] or ev["other"]):
+        st.write("No evidence block stored for this incident.")
+        return
+    if ev["scalars"]:
+        st.json(ev["scalars"])
+    if ev["components"]:
+        comp = pd.DataFrame(ev["components"])
+        fig = go.Figure()
+        for col, color in (("link", "#d92d20"), ("time", "#f59f00"), ("trail", "#2b6cb0")):
+            fig.add_trace(go.Bar(name=col, x=comp["pair"], y=comp[col], marker_color=color))
+        fig.update_layout(barmode="group", margin=dict(l=0, r=0, t=10, b=0), yaxis_title="score (0-1)",
+                          xaxis_title="email / login pair")
+        st.plotly_chart(fig)
+        st.caption("link = how risky the email's link looked; time = how soon the login followed; "
+                   "trail = shared device / IP / domain evidence.")
+    if ev["pairs"]:
+        st.dataframe(pd.DataFrame(ev["pairs"]))
+    for k, row in ev["other"].items():
+        with st.expander(k):
+            st.json(row)
+
+
+# ---------------------------------------------------------------- page 5
+def _cm_fig(m: dict, title: str):
+    c = m["confusion_matrix"]
+    z = [[c["tn"], c["fp"]], [c["fn"], c["tp"]]]
+    fig = go.Figure(data=go.Heatmap(z=z, x=["predicted benign", "predicted phishing"],
+                                    y=["actual benign", "actual phishing"], text=z,
+                                    texttemplate="%{text}", colorscale="Blues", showscale=False))
+    fig.update_layout(title=title, margin=dict(l=0, r=0, t=40, b=0), height=280)
+    fig.update_yaxes(autorange="reversed")
+    return fig
+
+
+def _metric_df(rows: list) -> pd.DataFrame:
+    out = []
+    for name, m in rows:
+        if not m:
+            continue
+        c = m.get("confusion_matrix", {})
+        out.append({"system": name, "n": m.get("n"), "precision": m.get("precision"), "recall": m.get("recall"),
+                    "false-positive rate": m.get("false_positive_rate"), "TP": c.get("tp"), "FP": c.get("fp"),
+                    "TN": c.get("tn"), "FN": c.get("fn")})
+    return pd.DataFrame(out)
+
+
+def page_metrics(ctx):
+    st.subheader("Metrics")
+    if st.button("Re-run evaluation now"):
+        st.session_state["summary"] = demo.load_or_compute_summary(ctx, refresh=True, runs=5)
+    if "summary" not in st.session_state:
+        with st.spinner("Loading saved eval_summary.json, or computing it now ..."):
+            st.session_state["summary"] = demo.load_or_compute_summary(ctx)
+    s = st.session_state["summary"]
+    h, cl = s["headline"], s["classification"]
+    st.caption(f"Generated {s['meta']['created_utc']} (seed {s['meta']['seed']}). `make eval` regenerates this.")
+    st.info("Headline set: " + h["evaluation_set"])
+    c = st.columns(4)
+    c[0].metric("Precision", fmt(h["precision"]))
+    c[1].metric("Recall", fmt(h["recall"]))
+    c[2].metric("False-positive rate", fmt(h["false_positive_rate"]))
+    c[3].metric("Correlation accuracy", fmt(h["correlation_accuracy"]))
+    d = st.columns(4)
+    d[0].metric("Grouping accuracy", fmt(h["grouping_accuracy"]))
+    d[1].metric("Latency median (ms)", h["latency_median_ms"])
+    d[2].metric("Latency p95 (ms)", h["latency_p95_ms"])
+    d[3].metric("Alert reduction", h["alert_reduction_in_incidents"])
+
+    fx = cl["fixtures"]
+    st.markdown("##### Baselines on the fixtures (silo scanner vs rule-only vs full pipeline)")
+    b = fx["baselines"]
+    st.dataframe(_metric_df([("1) silo scanner (no QR)", b["silo_scanner"]), ("2) rule-only scorer", b["rule_only"]),
+                             ("full classifier", b["full_classifier"]), ("3) full pipeline", b["full_pipeline"])]))
+    mq = fx["qr_phish_missed_by_silo"]
+    st.success(f"Headline gap: the silo scanner missed {mq['count']} of {fx['qr_phish_total']} QR phishing "
+               f"messages; the full pipeline caught {fx['qr_phish_caught_by_pipeline']['count']}.")
+    rows = []
+    for ch, sysm in fx["by_channel"].items():
+        rows += [(f"[{ch}] silo scanner", sysm["silo_scanner"]), (f"[{ch}] full pipeline", sysm["full_pipeline"])]
+    st.markdown("##### QR messages vs plain-link messages")
+    st.dataframe(_metric_df(rows))
+
+    ho, org = cl.get("heldout_url_split"), cl.get("organizers_test_set")
+    pool = []
+    if org and org.get("available"):
+        pool.append(("Organizers' test set", org))
+    if ho:
+        pool += [("Held-out: final score", ho["final_score"]), ("Held-out: URL model only", ho["url_model_only"]),
+                 ("Held-out: rule-only", ho["rule_baseline"])]
+        st.markdown("##### Held-out URL test split")
+        st.dataframe(_metric_df(pool))
+    pool += [("Fixtures: full pipeline", b["full_pipeline"]), ("Fixtures: silo scanner", b["silo_scanner"])]
+    pool = [(n, m) for n, m in pool if m]
+    st.markdown("##### Confusion matrix")
+    pick = st.selectbox("Show", [n for n, _ in pool])
+    m = dict(pool)[pick]
+    cb = m["class_balance"]
+    st.plotly_chart(_cm_fig(m, f"{pick} (n={m['n']}, {fmt(cb['phish_share'], 2)} phishing share)"))
+    st.caption(f"Class balance: {cb['phish']} phishing / {cb['benign']} benign. Accuracy alone misleads when "
+               "most mail is safe, so read precision, recall and FPR together.")
+
+    st.markdown("##### Correlation, alert reduction and latency")
+    cr, ar, lt = s["correlation"], s["alert_reduction"], s["latency"]
+    st.dataframe(pd.DataFrame([
+        {"metric": "join accuracy", "value": cr.get("correlation_accuracy")},
+        {"metric": "grouping accuracy", "value": cr.get("grouping_accuracy")},
+        {"metric": "join precision", "value": cr.get("join_precision")},
+        {"metric": "join recall", "value": cr.get("join_recall")},
+        {"metric": "join false-positive rate", "value": cr.get("join_false_positive_rate")},
+        {"metric": "alert reduction (inside incidents)", "value": ar["in_incidents"]["text"]},
+        {"metric": "alert reduction (whole dataset)", "value": f"{ar['whole_dataset']['ratio']}x"},
+        {"metric": "latency end-to-end median / p95 (ms)", "value": f"{lt['end_to_end']['median']} / {lt['end_to_end']['p95']}"},
+    ]).astype(str))
+    st.caption(lt["note"])
+    with st.expander("Assumptions and limits"):
+        for n in s["notes"]:
+            st.markdown(f"- {safe(n)}")
+
+
+# ---------------------------------------------------------------- page 6
+def _render_stage(stg: dict):
+    st.markdown(f"**{stg['title']}**")
+    if stg.get("badge"):
+        st.markdown(badge(*stg["badge"]), unsafe_allow_html=True)
+    st.write(safe(stg.get("text", "")))
+    if stg.get("rows"):
+        st.dataframe(pd.DataFrame(stg["rows"]))
+    st.divider()
+
+
+def page_replay(ctx):
+    st.subheader("Replay the prepared attack")
+    st.write("Runs message msg-001 live through ingest, scoring and correlation, the same way every time.")
+    c1, c2, c3 = st.columns(3)
+    if c1.button("Replay prepared attack"):
+        with st.spinner("Running msg-001 through the pipeline ..."):
+            st.session_state["replay"] = demo.run_replay(ctx, "msg-001")
+        st.session_state["replay_step"] = 1
+    rp = st.session_state.get("replay")
+    if not rp:
+        st.info("Press 'Replay prepared attack' to start.")
+        return
+    n = len(rp["stages"])
+    if c2.button("Next step"):
+        st.session_state["replay_step"] = min(n, st.session_state.get("replay_step", 1) + 1)
+    if c3.button("Show everything"):
+        st.session_state["replay_step"] = n
+    step = st.session_state.get("replay_step", 1)
+    for stg in rp["stages"][:step]:
+        _render_stage(stg)
+    if step >= n:
+        a, b, c = st.columns(3)
+        a.metric("Separate alerts", rp["alerts_before"])
+        b.metric("Incidents", rp["incidents_after"])
+        c.metric("Pipeline time (ms)", rp["elapsed_ms"])
+        st.caption("Consistent with the full 12-message run: "
+                   + ("yes" if rp["matches_full_run"] else "no - check the full run") +
+                   ". Risk score for analyst review, not proof.")
+    else:
+        st.caption(f"Step {step} of {n}")
+
+
+PAGE_FUNCS = {"Inbox & ingest": page_inbox, "Email analysis": page_email, "Logs view": page_logs,
+              "Incident view": page_incident, "Metrics": page_metrics, "Demo replay": page_replay}
+
+
+def main():
+    st.set_page_config(page_title="FZ-1 Quishing-to-Incident", layout="wide")
+    ctx = get_ctx()
+    page = st.sidebar.radio("Page", PAGES)
+    st.sidebar.caption("GDG DIT x Incursion 2027, Firewall Zero, FZ-1")
+    st.sidebar.caption("Offline demo. No link is ever opened.")
+    st.title("Quishing-to-Incident")
+    st.caption(DISCLAIMER)
+    PAGE_FUNCS[page](ctx)
+
+
+if __name__ == "__main__":
+    main()

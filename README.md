@@ -100,3 +100,20 @@ Held-out seeds 101-105: recall 98.1 %, event-level false-positive rate 0.7 %, bu
 known patterns, not real-world performance. Details: `reports/phase3_report.md` and
 `docs/DATA_AND_ASSUMPTIONS.md`.
 <!-- phase3:readme:end -->
+
+<!-- phase5:begin -->
+## Run it (three commands)
+
+```
+make run    # read the fixtures, decode QR codes offline, score, correlate -> data/incidents/
+make eval   # print and save every required number -> reports/eval_summary.json and .md
+make app    # open the dashboard; the full demo runs without touching code
+```
+
+The dashboard has six pages: Inbox & ingest, Email analysis (QR image, defanged link, score vs threshold,
+silo scanner next to ours), Logs view (map and timeline with anomalies), Incident view (one timeline and the
+"why was this joined" breakdown), Metrics, and Demo replay (msg-001 through ingest, score and correlate).
+
+Safety: nothing opens a URL. QR codes are decoded from image bytes, shortened links go through a local mock
+table, and links and IPs are shown defanged. Scores are risk indicators for analyst review, not proof.
+<!-- phase5:end -->
