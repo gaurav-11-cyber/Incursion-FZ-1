@@ -162,3 +162,13 @@ Precision if phishing were 1% / 10% of mail: 0.242 / 0.778.
 - The final-score weight (0.65 URL / 0.35 text) was chosen on validation using a synthetic wording corpus that the text model separates perfectly, so the combined row is optimistic. The URL-only row is the cautious figure.
 - The final-score test false-positive rate (3.0%) is above the 2% cap used to pick the threshold on validation.
 <!-- phase6b:end -->
+
+<!-- phase6c:begin -->
+## Bonus: why was this flagged?
+
+On **Email analysis**, every scored link has an expander that shows how its score was built (link-model score,
+shortener uplift, wording score, weights, threshold), the plain-English reasons, the words that raised the wording
+score, and a what-if table that resets each family of link features to a typical safe link. For messages that were
+not joined into an incident it says why not. On **Incident view**, "Why were these alerts joined?" writes out the
+identity, time and trail evidence with the exact arithmetic.
+<!-- phase6c:end -->

@@ -18,7 +18,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-from src.evaluate import demo
+from src.evaluate import demo, explain
 from src.evaluate.context import build_context
 from src.evaluate.safe import defang_text as safe
 
@@ -44,6 +44,41 @@ def badge(text: str, color: str) -> str:
 
 def fmt(x, nd: int = 4) -> str:
     return "n/a" if x is None else f"{float(x):.{nd}f}"
+
+
+def render_link_explanation(e: dict):
+    """The 'why was this flagged' card for one link."""
+    st.markdown(badge("FLAGGED" if e["flagged"] else "not flagged", "#b42318" if e["flagged"] else "#2f855a")
+                + f"&nbsp;&nbsp;final score {e['final_score']:.2f} vs threshold {e['threshold']:.2f}", unsafe_allow_html=True)
+    if e.get("scored_destination"):
+        st.write("Scored destination (from the local mock table): " + safe(e["scored_destination"]))
+    st.markdown("**How the score was built**")
+    st.dataframe(pd.DataFrame(e["steps"]).rename(columns={"step": "step", "value": "value", "note": "what it means"}))
+    st.markdown("**Top reasons (plain English)**")
+    for r in e["reasons"]:
+        st.markdown(f"- {safe(r)}")
+    if e["wording_words"]:
+        st.markdown(f"**Words that raised the wording score** ({e['wording_model']}): " + ", ".join(safe(w) for w in e["wording_words"]))
+    fam = e["families"]
+    st.markdown("**What-if: which parts of the link drive the link-model score?**")
+    if fam["reliable"]:
+        st.caption(f"Each family is reset to a typical safe link (which scores {fam['typical_link_score']:.2f}). "
+                   f"'Score if removed' shows how far the score {fam['full_model_score']:.2f} falls; "
+                   "'score on its own' shows what that family alone reaches. Families that overlap can each show a "
+                   "small drop while still being strong on their own.")
+        table = pd.DataFrame(fam["rows"]).rename(columns={
+            "family": "feature family", "score_if_removed": "score if removed", "drop_if_removed": "drop",
+            "score_on_its_own": "score on its own", "stands_out": "what stands out"})
+        st.dataframe(table)
+        fig = go.Figure(go.Bar(x=table["score on its own"], y=table["feature family"], orientation="h",
+                               marker_color="#d92d20"))
+        fig.update_layout(margin=dict(l=0, r=0, t=10, b=0), xaxis_title="link-model score if only this family is present",
+                          yaxis=dict(autorange="reversed"), height=300)
+        st.plotly_chart(fig)
+    else:
+        st.info("The what-if comparison is hidden: a typical safe link scores "
+                f"{fam['typical_link_score']:.2f} with this model, so the comparison would mislead. Use the reasons above.")
+    st.caption(e["caveat"])
 
 
 # ---------------------------------------------------------------- page 1
@@ -103,6 +138,15 @@ def page_email(ctx):
     else:
         st.write("No web link to score (for example a UPI, phone or WiFi QR payload).")
 
+    st.markdown("##### Why was this flagged?")
+    explanations = explain.explain_message(ctx, f)
+    if not explanations:
+        st.write("No web link to score, so there is nothing to explain.")
+    for e in explanations:
+        with st.expander(f"{e['link']}  |  score {e['final_score']:.2f}  |  "
+                         f"{'FLAGGED' if e['flagged'] else 'not flagged'}", expanded=len(explanations) == 1):
+            render_link_explanation(e)
+
     st.markdown("##### Silo scanner vs our pipeline")
     a, b = st.columns(2)
     sv, ov = demo.silo_verdict(ctx, f), demo.our_verdict(ctx, f)
@@ -116,6 +160,12 @@ def page_email(ctx):
         st.markdown(badge("FLAGGED" if ov["flagged"] else "not flagged",
                           "#b42318" if ov["flagged"] else "#2f855a"), unsafe_allow_html=True)
         st.write(ov["text"])
+    if not ov["incidents"] and f.msg_id in ctx.messages:
+        st.markdown("##### Why was it not joined into an incident?")
+        for line in explain.why_not_joined(ctx, f.msg_id):
+            st.write(line)
+    elif ov["incidents"]:
+        st.caption("This message is part of an incident. See 'Incident view' for why the alerts were joined.")
     st.caption("Risk score for analyst review, not proof.")
 
 
@@ -191,6 +241,15 @@ def page_incident(ctx):
         st.write(", ".join(inc.get("attack_tags", [])) or "-")
         st.markdown("##### Alerts joined")
         st.write(", ".join(str(x) for x in inc.get("alerts", [])))
+
+    st.markdown("##### Why were these alerts joined? (in plain English)")
+    story = explain.join_story(inc, ctx.cfg)
+    st.write(story["intro"])
+    for ps in story["pairs"]:
+        with st.expander(f"Email {ps['msg_id']}: pair score {ps['recomputed_score']:.2f}", expanded=True):
+            for line in ps["lines"]:
+                st.markdown(f"- {line}")
+    st.caption(story["closing"])
 
     st.markdown("##### Why was this joined? (score breakdown)")
     ev = demo.evidence_view(inc)

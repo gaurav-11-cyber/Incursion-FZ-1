@@ -132,3 +132,10 @@ Run: `python -m src.correlate` (writes incidents) and `python -m src.correlate.e
 `src/classify/multilingual.py` (trained in memory from its sample file), all other text to the English
 TF-IDF model. Both feed the same `w x URL + (1 - w) x text` score (w is stored in `models/classifier_meta.json`), so no shared data shape changed.
 <!-- phase6:end -->
+
+<!-- phase6c:begin -->
+## Explanation layer (Phase 6)
+
+`src/evaluate/explain.py` sits beside `demo.py`. It reads the scorer, the correlation config and the stored incident
+evidence and returns plain dictionaries for the dashboard. No shared data shape changed.
+<!-- phase6c:end -->

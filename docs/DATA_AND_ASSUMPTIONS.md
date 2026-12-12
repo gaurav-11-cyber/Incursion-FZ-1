@@ -294,3 +294,18 @@ Precision if phishing were 1% / 10% of mail: 0.242 / 0.778.
 - The final-score weight (0.65 URL / 0.35 text) was chosen on validation using a synthetic wording corpus that the text model separates perfectly, so the combined row is optimistic. The URL-only row is the cautious figure.
 - The final-score test false-positive rate (3.0%) is above the 2% cap used to pick the threshold on validation.
 <!-- phase6b:end -->
+
+<!-- phase6c:begin -->
+## Explanation view (Phase 6)
+
+- Code: `src/evaluate/explain.py`. It recomputes each score from the stored models and the tests check it equals the
+  score the pipeline produced. It never opens a link; all links and IPs are defanged.
+- What-if method: the link model is a black box, so each family of features (domain shape, brand words, top-level
+  domain, hidden-host tricks, login words, path and query, overall length) is reset to the median of 400 generated
+  ordinary links the model scores as safe. We report how far the score falls without that family and the score the
+  family reaches on its own. Features that overlap can each show a small drop while being strong together.
+- The what-if table is hidden automatically when a typical safe link would itself score as risky (score of 0.5 or
+  more), because the comparison would be meaningless.
+- This is an explanation of the model's behaviour, not a causal proof. The wording model was trained on a small
+  synthetic corpus, and the link model sees only the link text.
+<!-- phase6c:end -->
