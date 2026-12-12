@@ -124,3 +124,11 @@ auth_events.jsonl ──> per-user baseline before email ─> trail score
 
 Run: `python -m src.correlate` (writes incidents) and `python -m src.correlate.evaluate` (metrics).
 <!-- phase4:end -->
+
+<!-- phase6:begin -->
+## Wording models (Phase 6)
+
+`LinkScorer.score_url_text` picks the wording model by script: Devanagari text goes to
+`src/classify/multilingual.py` (trained in memory from its sample file), all other text to the English
+TF-IDF model. Both feed the same `0.8 x URL + 0.2 x text` score, so no shared data shape changed.
+<!-- phase6:end -->

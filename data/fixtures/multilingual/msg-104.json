@@ -1,0 +1,10 @@
+{
+  "id": "msg-104",
+  "received_at": "2026-12-10T12:00:00+05:30",
+  "recipient": "user084@corp.test",
+  "sender": "hr@corp.test",
+  "subject": "शुक्रवारची बैठक",
+  "body_text": "शुक्रवारी दुपारी तीन वाजता बैठक आहे. कृपया वेळेवर उपस्थित रहा.",
+  "attachments": [],
+  "label": "benign"
+}

@@ -12,3 +12,10 @@ pytest>=7.4
 # zxing-cpp>=2.2
 streamlit>=1.30,<2
 plotly>=5.18
+
+# phase7:begin
+# Needed to load the saved models. The version must match models/classifier_meta.json.
+scikit-learn==1.9.1
+joblib>=1.3
+pandas>=2.0
+# phase7:end

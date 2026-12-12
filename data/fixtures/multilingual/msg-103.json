@@ -1,0 +1,12 @@
+{
+  "id": "msg-103",
+  "received_at": "2026-12-10T11:40:00+05:30",
+  "recipient": "user083@corp.test",
+  "sender": "desk@corp.test",
+  "subject": "कैंटीन का साप्ताहिक मेनू",
+  "body_text": "इस हफ़्ते का मेनू देखने के लिए संलग्न QR कोड स्कैन करें।",
+  "attachments": [
+    "qr_msg-103.png"
+  ],
+  "label": "benign"
+}

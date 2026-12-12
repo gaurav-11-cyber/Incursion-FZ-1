@@ -32,6 +32,11 @@ def get_ctx():
     return build_context()
 
 
+@st.cache_resource(show_spinner="Reading Hindi and Marathi samples ...")
+def get_multilingual(_ctx):
+    return demo.multilingual_records(_ctx)
+
+
 def badge(text: str, color: str) -> str:
     return (f"<span style='background:{html.escape(color)};color:#fff;padding:3px 10px;border-radius:12px;"
             f"font-size:0.85rem;font-weight:600'>{html.escape(str(text))}</span>")
@@ -56,9 +61,13 @@ def page_inbox(ctx):
 # ---------------------------------------------------------------- page 2
 def page_email(ctx):
     st.subheader("Email analysis")
-    ids = [f.msg_id for f in ctx.fixtures]
-    mid = st.selectbox("Message", ids, index=0)
-    f = ctx.by_id[mid]
+    records = dict(ctx.by_id)
+    extra = {f.msg_id: f for f in get_multilingual(ctx)}
+    records.update(extra)
+    mid = st.selectbox("Message", list(records), index=0)
+    f = records[mid]
+    if mid in extra:
+        st.info("Hindi / Marathi bonus sample (synthetic). It is not counted in the 12-fixture metrics.")
     m = f.parsed.message
     st.markdown(f"**{safe(m.subject)}**  \nfrom {safe(m.sender)} to {safe(m.recipient)}  \n{m.received_at}")
     st.text(m.body_text)

@@ -1,0 +1,12 @@
+{
+  "id": "msg-101",
+  "received_at": "2026-12-10T11:00:00+05:30",
+  "recipient": "user081@corp.test",
+  "sender": "support@bank-alerts.test",
+  "subject": "खाता सत्यापन आवश्यक",
+  "body_text": "प्रिय ग्राहक, आपका खाता चौबीस घंटे में निलंबित हो जाएगा। पहचान सत्यापित करने के लिए संलग्न QR कोड स्कैन करें।",
+  "attachments": [
+    "qr_msg-101.png"
+  ],
+  "label": "phish_qr"
+}

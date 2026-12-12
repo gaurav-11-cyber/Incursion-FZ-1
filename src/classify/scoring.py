@@ -18,6 +18,7 @@ from typing import List, Optional
 
 import joblib
 
+from . import multilingual
 from . import settings as S
 from .features import MODEL_FEATURES, extract_features, feature_vector
 from .rules import rank_reasons
@@ -104,11 +105,18 @@ class LinkScorer:
             reasons = ["uses a URL shortener"] + [r for r in reasons if r != "uses a URL shortener"][:S.TOP_K_REASONS - 1]
 
         t_score = None
-        if message_text and message_text.strip() and self.text_model is not None:
-            t_score = float(self.text_model.predict_proba([message_text])[0, 1])
+        devanagari = bool(message_text) and multilingual.is_devanagari(message_text)
+        if message_text and message_text.strip() and (devanagari or self.text_model is not None):
+            if devanagari:  # Hindi / Marathi wording has its own model
+                t_score = multilingual.score_text(message_text)
+            else:
+                t_score = float(self.text_model.predict_proba([message_text])[0, 1])
             final = self.w * u_score + (1 - self.w) * t_score
             if t_score >= 0.5:
-                words = text_reasons(self.text_model, message_text, k=2)
+                if devanagari:
+                    words = [w for w, _ in multilingual.word_contributions(message_text, top=2)]
+                else:
+                    words = text_reasons(self.text_model, message_text, k=2)
                 if words:
                     reasons = (reasons + ["alarming wording: " + ", ".join(words)])[:S.TOP_K_REASONS + 1]
         else:

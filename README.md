@@ -117,3 +117,19 @@ silo scanner next to ours), Logs view (map and timeline with anomalies), Inciden
 Safety: nothing opens a URL. QR codes are decoded from image bytes, shortened links go through a local mock
 table, and links and IPs are shown defanged. Scores are risk indicators for analyst review, not proof.
 <!-- phase5:end -->
+
+<!-- phase6:begin -->
+## Bonus: Hindi and Marathi messages
+
+Devanagari wording is scored by a separate small model (character n-grams plus logistic regression).
+English scoring is unchanged. Samples are in `src/classify/multilingual_samples.py` and four QR fixtures
+are in `data/fixtures/multilingual/`.
+
+```
+python scripts/make_multilingual_fixtures.py
+python -m src.classify.multilingual
+```
+
+On 12 held-out messages per language (6 phishing, 6 safe), Hindi and Marathi each caught 6 of 6 and wrongly
+flagged 1 of 6. The set is tiny, synthetic and written by the same team, so this is optimistic.
+<!-- phase6:end -->

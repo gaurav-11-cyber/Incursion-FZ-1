@@ -1,0 +1,73 @@
+{
+  "note": "Small synthetic set written by the team; treat as optimistic.",
+  "threshold": 0.5,
+  "train_size": 56,
+  "languages": {
+    "hi": {
+      "n": 12,
+      "tp": 6,
+      "fp": 1,
+      "fn": 0,
+      "tn": 5,
+      "precision": 0.8571,
+      "recall": 1.0,
+      "fpr": 0.1667
+    },
+    "mr": {
+      "n": 12,
+      "tp": 6,
+      "fp": 1,
+      "fn": 0,
+      "tn": 5,
+      "precision": 0.8571,
+      "recall": 1.0,
+      "fpr": 0.1667
+    }
+  },
+  "fixtures": [
+    {
+      "msg_id": "msg-101",
+      "label": "phish_qr",
+      "url_score": 1.0,
+      "text_score_english_model": 0.7142,
+      "text_score_devanagari_model": 0.8502,
+      "final_before": 0.9428,
+      "final_after": 0.97,
+      "flagged_before": true,
+      "flagged_after": true
+    },
+    {
+      "msg_id": "msg-102",
+      "label": "phish_qr",
+      "url_score": 0.0503,
+      "text_score_english_model": 0.7142,
+      "text_score_devanagari_model": 0.891,
+      "final_before": 0.1831,
+      "final_after": 0.2184,
+      "flagged_before": false,
+      "flagged_after": false
+    },
+    {
+      "msg_id": "msg-103",
+      "label": "benign",
+      "url_score": 0.975,
+      "text_score_english_model": 0.7142,
+      "text_score_devanagari_model": 0.3933,
+      "final_before": 0.9228,
+      "final_after": 0.8587,
+      "flagged_before": true,
+      "flagged_after": true
+    },
+    {
+      "msg_id": "msg-104",
+      "label": "benign",
+      "url_score": null,
+      "text_score_english_model": 0.3228,
+      "text_score_devanagari_model": 0.0954,
+      "final_before": null,
+      "final_after": null,
+      "flagged_before": false,
+      "flagged_after": false
+    }
+  ]
+}

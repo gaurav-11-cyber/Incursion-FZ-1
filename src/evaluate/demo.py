@@ -8,7 +8,8 @@ from __future__ import annotations
 import json
 import time
 
-from .context import (PLAIN_SOURCES, QR_SOURCES, REPORT_DIR, Context, best_score_dict, incident_msg_ids)
+from .context import (PLAIN_SOURCES, QR_SOURCES, REPORT_DIR, Context, FixtureRecord, best_score_dict,
+                      incident_msg_ids)
 from .safe import defang_text as safe
 
 SEVERITY_COLORS = {"critical": "#b42318", "high": "#d9480f", "medium": "#b7791f", "low": "#2b6cb0",
@@ -90,6 +91,29 @@ def image_blobs(f) -> list:
         if data[:4] == b"%PDF":
             continue
         out.append((name, data))
+    return out
+
+
+def multilingual_records(ctx: Context) -> list:
+    """Hindi/Marathi bonus samples, shown in Email analysis. Not part of the 12-fixture metrics."""
+    from src.classify.multilingual import FIXTURE_DIR
+    from src.ingest import ingest_file
+    from src.ingest.pipeline import message_files
+
+    if not FIXTURE_DIR.is_dir():
+        return []
+    out = []
+    for path in message_files(FIXTURE_DIR):
+        parsed, links = ingest_file(path)
+        plain = [l for l in links if l.source in PLAIN_SOURCES]
+        label = parsed.message.label or "unknown"
+        out.append(FixtureRecord(
+            msg_id=parsed.message.id, path=str(path), parsed=parsed, links=list(links),
+            scores=ctx.scorer.score_message(parsed, links),
+            silo_scores=ctx.scorer.score_message(parsed, plain) if plain else [],
+            rule_scores=[], label=label, label_source="fixture",
+            truth=1 if label.startswith("phish") else 0,
+            channel="qr" if any(l.source in QR_SOURCES for l in links) else "plain"))
     return out
 
 

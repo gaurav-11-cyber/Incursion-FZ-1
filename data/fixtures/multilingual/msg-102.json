@@ -1,0 +1,12 @@
+{
+  "id": "msg-102",
+  "received_at": "2026-12-10T11:20:00+05:30",
+  "recipient": "user082@corp.test",
+  "sender": "kyc@bank-alerts.test",
+  "subject": "केवायसी अद्ययावत करा",
+  "body_text": "प्रिय ग्राहक, तुमचे खाते चोवीस तासांत निलंबित होईल. ओळख पडताळण्यासाठी सोबतचा QR कोड स्कॅन करा.",
+  "attachments": [
+    "qr_msg-102.png"
+  ],
+  "label": "phish_qr"
+}

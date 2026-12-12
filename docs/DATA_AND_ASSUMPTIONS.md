@@ -247,3 +247,21 @@ Assumptions and limits added in Phase 5:
 - The dashboard replay re-runs msg-001 alone; it is checked against the full 12-message run.
 - Outputs are risk scores for review, never proof that a person is guilty.
 <!-- phase5:end -->
+
+<!-- phase6:begin -->
+## Hindi and Marathi samples (Phase 6)
+
+- Source: written by the team. No real messages, brands, people or numbers.
+- Training: 56 messages (14 phishing and 14 safe per language). Held out: 24 messages (12 per language),
+  never used for fitting.
+- Fixtures: msg-101 to msg-104, reserved domains only. They are not part of the 12-fixture metrics.
+- Routing: a message is treated as Devanagari when at least 30% of its letters and vowel signs (links
+  ignored) are Devanagari. Romanised Hindi or Marathi goes to the English model and is not covered.
+
+Limits:
+- The wording score is only 20% of the final score, so it cannot rescue a link the URL model scores low
+  (fixture msg-102 is missed).
+- The decision threshold was chosen with English wording scores, not Devanagari ones.
+- The URL model flags some harmless links with paths (fixture msg-103 is a false positive). Its benign
+  training links were built from domain names plus generic paths.
+<!-- phase6:end -->
