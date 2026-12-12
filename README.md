@@ -62,15 +62,15 @@ regression. (3) UCI benchmark: page features, second model, never used on live l
 ablation. Results: `reports/phase2_report.md` and `reports/phase2_metrics.json` (our held-out split, not the
 organisers' set).
 
-**Results (our held-out test split, 4,138 links, about 49% phishing; not the organisers' set).** Numbers can shift
+**Results (our held-out test split, 4,138 links, about 50% phishing; not the organisers' set).** Numbers can shift
 slightly with library versions; `reports/phase2_report.md` is the source of truth.
 
 | Model | Precision | Recall | False-positive rate |
 |---|---|---|---|
-| URL model (gradient boosting, selected on validation) | 0.990 | 0.946 | 0.0095 |
-| Rule-only baseline | 0.954 | 0.184 | 0.0086 |
-| Host-only ablation | 0.991 | 0.766 | 0.0067 |
-| Final score (URL + text) | 0.998 | 0.938 | 0.0019 |
+| URL model (gradient boosting, selected on validation) | 0.979 | 0.897 | 0.0187 |
+| Rule-only baseline | 0.954 | 0.201 | 0.0096 |
+| Host-only ablation | 0.983 | 0.793 | 0.0135 |
+| Final score (URL + text) | 0.969 | 0.955 | 0.0303 |
 
 Known weakness: the full model leans on path and query shape, and our benign URLs are built from domains plus generic
 paths, so part of that gain may not carry over to real traffic. The host-only row is the cautious figure.
@@ -133,3 +133,32 @@ python -m src.classify.multilingual
 On 12 held-out messages per language (6 phishing, 6 safe), Hindi and Marathi each caught 6 of 6 and wrongly
 flagged 1 of 6. The set is tiny, synthetic and written by the same team, so this is optimistic.
 <!-- phase6:end -->
+
+<!-- phase6b:begin -->
+## Link-model retrain: more varied safe links (Phase 6)
+
+**What went wrong.** Tranco gives domains only, so safe training links were domain + a path from about 28 fixed
+templates. The model learned that an unfamiliar path means phishing. Ordinary safe links such as a news article or a
+school notice were flagged.
+
+**What changed.** Safe links now get paths from `src/classify/benign_paths.py` (open vocabulary, random depth, ids,
+file endings, query strings) for 70% of
+them. The rest keep the old hand-written shapes, including login-like paths. Models, thresholds and reports were retrained.
+
+**Result on our held-out split (n=4138, 50% phishing).**
+
+| Model | Precision | Recall | False-positive rate |
+|---|---|---|---|
+| URL model | 0.979 | 0.897 | 0.0187 |
+| Final score (URL + text) | 0.969 | 0.955 | 0.0303 |
+
+Precision if phishing were 1% / 10% of mail: 0.242 / 0.778.
+- Safe-link stress set (75 hand-written safe links with ordinary paths, never used for training or tuning): 15 false alarms (20%), down from 60 (80%) before the retrain.
+
+**Read this honestly.**
+- Held-out numbers can look worse than the first version on purpose: the old safe links were too easy, so the earlier figures were too good.
+- At realistic prevalence (1% phishing) most flags would still be false alarms. This is a triage score for an analyst, not a verdict.
+- The stress set is small, written by us, and still shows false alarms. The safe links in the held-out split come from the same generator as the training links, so they stay more regular than real traffic.
+- The final-score weight (0.65 URL / 0.35 text) was chosen on validation using a synthetic wording corpus that the text model separates perfectly, so the combined row is optimistic. The URL-only row is the cautious figure.
+- The final-score test false-positive rate (3.0%) is above the 2% cap used to pick the threshold on validation.
+<!-- phase6b:end -->

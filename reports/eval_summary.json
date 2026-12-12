@@ -1,6 +1,6 @@
 {
   "meta": {
-    "created_utc": "2026-12-10T05:59:03+00:00",
+    "created_utc": "2026-12-12T18:26:08+00:00",
     "seed": 42,
     "latency_runs_per_message": 5,
     "python": "3.11.2",
@@ -8,14 +8,14 @@
     "determinism": "All numbers except latency are deterministic (no sampling in this stage)."
   },
   "headline": {
-    "evaluation_set": "our own held-out URL test split (n=4138, 49% phishing) - organizers' set not found",
-    "precision": 0.9979101358411703,
-    "recall": 0.9381139489194499,
-    "false_positive_rate": 0.0019029495718363464,
+    "evaluation_set": "our own held-out URL test split (n=4138, 50% phishing) - organizers' set not found",
+    "precision": 0.9689502217841302,
+    "recall": 0.9552964042759962,
+    "false_positive_rate": 0.03028846153846154,
     "correlation_accuracy": 1.0,
     "grouping_accuracy": 1.0,
-    "latency_median_ms": 578.928,
-    "latency_p95_ms": 1706.557,
+    "latency_median_ms": 581.309,
+    "latency_p95_ms": 1685.823,
     "alert_reduction_in_incidents": "11 alerts -> 4 incidents (2.8x)",
     "alert_reduction_whole_dataset": 1.053
   },
@@ -32,80 +32,80 @@
       "data_source": "REAL (PhishTank snapshot + Tranco domains)",
       "text_source": "SYNTHETIC wording corpus (optimistic: far easier than real mail)",
       "final_score": {
-        "threshold": 0.7681660235632508,
+        "threshold": 0.5019821295251292,
         "n": 4138,
         "class_balance": {
-          "phish": 2036,
-          "benign": 2102,
-          "phish_share": 0.49202513291445144
+          "phish": 2058,
+          "benign": 2080,
+          "phish_share": 0.49734171097148383
         },
         "confusion_matrix": {
-          "tp": 1910,
-          "fp": 4,
-          "tn": 2098,
-          "fn": 126
+          "tp": 1966,
+          "fp": 63,
+          "tn": 2017,
+          "fn": 92
         },
-        "precision": 0.9979101358411703,
-        "recall": 0.9381139489194499,
-        "false_positive_rate": 0.0019029495718363464,
-        "f1": 0.9670886075949366,
-        "accuracy": 0.9685838569357177,
-        "roc_auc": 0.9977286810764937,
-        "pr_auc": 0.9977873594645857,
-        "precision_if_1pct_phish": 0.8327643040682204,
-        "precision_if_10pct_phish": 0.9820709588475474
+        "precision": 0.9689502217841302,
+        "recall": 0.9552964042759962,
+        "false_positive_rate": 0.03028846153846154,
+        "f1": 0.9620748715439197,
+        "accuracy": 0.9625422909618173,
+        "roc_auc": 0.9925458576287658,
+        "pr_auc": 0.992563559569689,
+        "precision_if_1pct_phish": 0.24161144567813367,
+        "precision_if_10pct_phish": 0.7779967375459603
       },
       "url_model_only": {
-        "threshold": 0.7325581395348837,
+        "threshold": 0.6739130434782609,
         "n": 4138,
         "class_balance": {
-          "phish": 2036,
-          "benign": 2102,
-          "phish_share": 0.49202513291445144
+          "phish": 2058,
+          "benign": 2080,
+          "phish_share": 0.49734171097148383
         },
         "confusion_matrix": {
-          "tp": 1927,
-          "fp": 20,
-          "tn": 2082,
-          "fn": 109
+          "tp": 1846,
+          "fp": 39,
+          "tn": 2041,
+          "fn": 212
         },
-        "precision": 0.9897277863379559,
-        "recall": 0.9464636542239686,
-        "false_positive_rate": 0.009514747859181731,
-        "f1": 0.9676123524981171,
-        "accuracy": 0.9688255195746738,
-        "roc_auc": 0.9951120085838353,
-        "pr_auc": 0.9948113071774829,
-        "precision_if_1pct_phish": 0.5011924273624031,
-        "precision_if_10pct_phish": 0.9170302968009755
+        "precision": 0.9793103448275862,
+        "recall": 0.8969873663751214,
+        "false_positive_rate": 0.01875,
+        "f1": 0.9363428861273142,
+        "accuracy": 0.9393426776220396,
+        "roc_auc": 0.987185911452493,
+        "pr_auc": 0.9875473668174384,
+        "precision_if_1pct_phish": 0.3257936919387681,
+        "precision_if_10pct_phish": 0.8416589252434986
       },
       "url_model_family": "hist_gradient_boosting",
       "rule_baseline": {
         "threshold": 0.5,
         "n": 4138,
         "class_balance": {
-          "phish": 2036,
-          "benign": 2102,
-          "phish_share": 0.49202513291445144
+          "phish": 2058,
+          "benign": 2080,
+          "phish_share": 0.49734171097148383
         },
         "confusion_matrix": {
-          "tp": 374,
-          "fp": 18,
-          "tn": 2084,
-          "fn": 1662
+          "tp": 414,
+          "fp": 20,
+          "tn": 2060,
+          "fn": 1644
         },
-        "precision": 0.9540816326530612,
-        "recall": 0.18369351669941061,
-        "false_positive_rate": 0.008563273073263558,
-        "f1": 0.30807248764415157,
-        "accuracy": 0.5940067665538907,
-        "roc_auc": 0.86342306139349,
-        "pr_auc": 0.8378589923112966,
-        "precision_if_1pct_phish": 0.17809120358833794,
-        "precision_if_10pct_phish": 0.7044463162422266
+        "precision": 0.9539170506912442,
+        "recall": 0.20116618075801748,
+        "false_positive_rate": 0.009615384615384616,
+        "f1": 0.33226324237560195,
+        "accuracy": 0.597873368777187,
+        "roc_auc": 0.8343470836136652,
+        "pr_auc": 0.8062394084879696,
+        "precision_if_1pct_phish": 0.17445846400700166,
+        "precision_if_10pct_phish": 0.6992107570885706
       },
       "uci_benchmark": {
-        "threshold": 0.5356912861920343,
+        "threshold": 0.5356912861920342,
         "n": 868,
         "class_balance": {
           "phish": 447,
@@ -142,7 +142,7 @@
         "tn": 3,
         "fn": 1
       },
-      "threshold": 0.7681660235632508,
+      "threshold": 0.5019821295251292,
       "rule_threshold": 0.5,
       "baselines": {
         "silo_scanner": {
@@ -407,7 +407,7 @@
           "silo_flagged": false,
           "rule_score": 0.8333,
           "rule_flagged": true,
-          "full_score": 0.9953,
+          "full_score": 0.9918,
           "full_flagged": true,
           "in_incident": true,
           "pipeline_flagged": true
@@ -425,7 +425,7 @@
           "silo_flagged": false,
           "rule_score": 0.8333,
           "rule_flagged": true,
-          "full_score": 0.4246,
+          "full_score": 0.431,
           "full_flagged": false,
           "in_incident": true,
           "pipeline_flagged": true
@@ -443,7 +443,7 @@
           "silo_flagged": false,
           "rule_score": 0.8333,
           "rule_flagged": true,
-          "full_score": 0.8195,
+          "full_score": 0.9538,
           "full_flagged": true,
           "in_incident": true,
           "pipeline_flagged": true
@@ -461,7 +461,7 @@
           "silo_flagged": false,
           "rule_score": 0.3333,
           "rule_flagged": false,
-          "full_score": 0.9838,
+          "full_score": 0.9683,
           "full_flagged": true,
           "in_incident": false,
           "pipeline_flagged": true
@@ -479,7 +479,7 @@
           "silo_flagged": false,
           "rule_score": 0.3333,
           "rule_flagged": false,
-          "full_score": 0.8782,
+          "full_score": 0.7834,
           "full_flagged": true,
           "in_incident": true,
           "pipeline_flagged": true
@@ -497,7 +497,7 @@
           "silo_flagged": false,
           "rule_score": 0.3333,
           "rule_flagged": false,
-          "full_score": 0.1189,
+          "full_score": 0.3951,
           "full_flagged": false,
           "in_incident": false,
           "pipeline_flagged": false
@@ -529,11 +529,11 @@
           "n_links": 2,
           "n_plain_links": 1,
           "n_qr_links": 1,
-          "silo_score": 0.9109,
+          "silo_score": 0.8312,
           "silo_flagged": true,
           "rule_score": 0.6667,
           "rule_flagged": true,
-          "full_score": 0.9109,
+          "full_score": 0.8312,
           "full_flagged": true,
           "in_incident": false,
           "pipeline_flagged": true
@@ -547,11 +547,11 @@
           "n_links": 3,
           "n_plain_links": 3,
           "n_qr_links": 0,
-          "silo_score": 0.9613,
+          "silo_score": 0.8941,
           "silo_flagged": true,
           "rule_score": 0.3333,
           "rule_flagged": false,
-          "full_score": 0.9613,
+          "full_score": 0.8941,
           "full_flagged": true,
           "in_incident": true,
           "pipeline_flagged": true
@@ -583,11 +583,11 @@
           "n_links": 1,
           "n_plain_links": 1,
           "n_qr_links": 0,
-          "silo_score": 0.7488,
+          "silo_score": 0.1335,
           "silo_flagged": false,
           "rule_score": 0.0,
           "rule_flagged": false,
-          "full_score": 0.7488,
+          "full_score": 0.1335,
           "full_flagged": false,
           "in_incident": false,
           "pipeline_flagged": false
@@ -605,7 +605,7 @@
           "silo_flagged": false,
           "rule_score": 0.8333,
           "rule_flagged": true,
-          "full_score": 0.9733,
+          "full_score": 0.915,
           "full_flagged": true,
           "in_incident": false,
           "pipeline_flagged": true
@@ -763,36 +763,36 @@
   "latency": {
     "end_to_end": {
       "n": 60,
-      "median": 578.928,
-      "p95": 1706.557,
-      "mean": 640.329,
-      "min": 0.243,
-      "max": 1773.304
+      "median": 581.309,
+      "p95": 1685.823,
+      "mean": 642.593,
+      "min": 0.258,
+      "max": 1697.933
     },
     "stages_ms": {
       "ingest_and_qr_decode": {
         "n": 60,
-        "median": 574.21,
-        "p95": 1706.38,
-        "mean": 635.428,
-        "min": 0.087,
-        "max": 1755.88
+        "median": 573.722,
+        "p95": 1685.629,
+        "mean": 634.486,
+        "min": 0.1,
+        "max": 1697.774
       },
       "classify": {
         "n": 60,
-        "median": 4.213,
-        "p95": 8.274,
-        "mean": 4.651,
+        "median": 7.086,
+        "p95": 15.161,
+        "mean": 7.863,
         "min": 0.002,
-        "max": 16.878
+        "max": 16.641
       },
       "correlate": {
         "n": 60,
-        "median": 0.217,
-        "p95": 0.422,
-        "mean": 0.251,
+        "median": 0.215,
+        "p95": 0.401,
+        "mean": 0.245,
         "min": 0.15,
-        "max": 0.953
+        "max": 0.6
       }
     },
     "runs_per_message": 5,

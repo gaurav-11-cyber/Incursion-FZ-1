@@ -1,0 +1,310 @@
+{
+  "note": "All links here are safe, so every flag is a false alarm. Hand-written, never used for training or tuning. Small set: indicative only.",
+  "url_threshold": 0.7326,
+  "n": 75,
+  "false_alarms": 60,
+  "false_alarm_rate": 0.8,
+  "mean_score": 0.8459,
+  "flagged": [
+    {
+      "url": "hxxps://intranet[.]corp[.]test/canteen-menu",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://en[.]wikipedia[.]org/wiki/QR_code",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://stackoverflow[.]com/questions/1234567/how-to-parse-a-date-in-python",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://www[.]bbc[.]co[.]uk/news/world-asia-india-61234567",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://www[.]thehindu[.]com/news/national/monsoon-session-begins/article38123456.ece",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://timesofindia[.]indiatimes[.]com/city/pune/water-supply-cut-on-friday/articleshow/91234567.cms",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://www[.]irctc[.]example/train-schedule/12345?date=2026-12-20",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://library[.]university[.]example/catalogue/search?q=data+structures&page=2",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://www[.]university[.]example/admissions/2026/application-guidelines.pdf",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://www[.]university[.]example/department/computer-science/faculty",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://exam[.]university[.]example/results/semester-5/notice-board",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://hr[.]corp[.]test/holiday-calendar",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://wiki[.]corp[.]test/projects/alpha/release-notes",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://mail[.]corp[.]test/calendar/event/20261215-annual-day",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://shop[.]example/products/blue-cotton-kurta-xl?color=blue&size=xl",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://shop[.]example/category/mens-wear/page/3",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://www[.]bookstore[.]example/title/the-art-of-computer-programming-vol-1",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://news[.]example/2026/12/10/local-team-wins-cricket-final",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://blog[.]example/how-we-built-our-search-engine-in-two-weeks",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://blog[.]example/2026/12/year-in-review.html",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://recipes[.]example/dal-tadka-recipe/",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://recipes[.]example/search?q=paneer+butter+masala&sort=rating",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://travel[.]example/destinations/goa/best-beaches-in-december",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://travel[.]example/hotels/pune/reviews?stars=4",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://www[.]weather[.]example/forecast/pune-maharashtra/7-day",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://sports[.]example/live/india-vs-australia/scorecard",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://music[.]example/album/monsoon-sessions/track-04",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://cdn[.]example/assets/img/banner-2026-12.jpg",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://www[.]hospital[.]example/departments/cardiology/doctors",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://www[.]bank[.]example/personal/savings-accounts/interest-rates",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://www[.]bank[.]example/security-tips/how-to-spot-fake-messages",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://www[.]gov-portal[.]example/services/apply-passport/documents-required",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://school[.]example/parents/fee-structure-2026-27",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://school[.]example/events/annual-sports-day-gallery",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://club[.]example/join",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://docs[.]example/guides/getting-started/installation",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://docs[.]example/en/latest/tutorial/part-2-models.html",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://pay[.]shop[.]example/invoice/INV-2026-0042",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://events[.]example/tickets/pune-tech-meetup-december",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://events[.]example/e/3f9a1c7b2d8e4a5f",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://jobs[.]example/openings/data-analyst-pune?experience=2-4",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://maps[.]example/place/Shivaji+Nagar,+Pune",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://learn[.]example/course/intro-to-machine-learning/week-3/lecture-2",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://en[.]wikipedia[.]org/wiki/Phishing",
+      "url_score": 0.9778,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://docs[.]example/canteen-menu",
+      "url_score": 0.975,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://docs[.]example/menu.pdf",
+      "url_score": 0.975,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://hi[.]wikipedia[.]org/wiki/Mumbai",
+      "url_score": 0.975,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://hr[.]corp[.]test/policies/leave-policy-2026.pdf",
+      "url_score": 0.975,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://www[.]python[.]org/downloads/release/python-3110/",
+      "url_score": 0.9435,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://netbanking[.]bank[.]example/login",
+      "url_score": 0.8833,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://developer[.]example/documentation/swift/array",
+      "url_score": 0.8833,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://www[.]bank[.]example/customer-care/branch-locator",
+      "url_score": 0.8824,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://club[.]example/members/a1b2c3d4e5f6/profile",
+      "url_score": 0.8571,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://forum[.]example/t/best-laptop-for-students/9421",
+      "url_score": 0.8571,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://status[.]example/incidents/2026-12-10",
+      "url_score": 0.8346,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://api[.]example/v2/status",
+      "url_score": 0.8049,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://www[.]campus-canteen[.]example/weekly-menu",
+      "url_score": 0.8,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://cdn[.]example/static/js/main.4f2a9c1b.js",
+      "url_score": 0.8,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://www[.]hospital[.]example/appointments/book",
+      "url_score": 0.7969,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://www[.]insurance[.]example/claims/how-to-file-a-claim",
+      "url_score": 0.7969,
+      "flagged": true
+    }
+  ]
+}

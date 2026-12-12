@@ -28,7 +28,7 @@ DATA = """## Hindi and Marathi samples (Phase 6)
   ignored) are Devanagari. Romanised Hindi or Marathi goes to the English model and is not covered.
 
 Limits:
-- The wording score is only 20% of the final score, so it cannot rescue a link the URL model scores low
+- The wording score is a fixed share of the final score, so it cannot rescue a link the URL model scores low
   (fixture msg-102 is missed).
 - The decision threshold was chosen with English wording scores, not Devanagari ones.
 - The URL model flags some harmless links with paths (fixture msg-103 is a false positive). Its benign
@@ -38,7 +38,7 @@ ARCH = """## Wording models (Phase 6)
 
 `LinkScorer.score_url_text` picks the wording model by script: Devanagari text goes to
 `src/classify/multilingual.py` (trained in memory from its sample file), all other text to the English
-TF-IDF model. Both feed the same `0.8 x URL + 0.2 x text` score, so no shared data shape changed."""
+TF-IDF model. Both feed the same `w x URL + (1 - w) x text` score (w is stored in `models/classifier_meta.json`), so no shared data shape changed."""
 
 
 def put(path: Path, body: str) -> None:

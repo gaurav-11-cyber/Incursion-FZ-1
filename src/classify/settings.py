@@ -46,3 +46,6 @@ TEXT_MISMATCH_RATE = 0.15  # validation pairs: how often the wording disagrees w
 # A shortener hides the destination, so using one is itself a risk signal.
 # score' = score + (1 - score) * SHORTENER_UPLIFT  (documented, not learned)
 SHORTENER_UPLIFT = 0.25
+
+# --- benign path variety (Phase 6 fix) ---
+VARIED_PATH_SHARE = 0.70   # share of benign links that get a path from benign_paths.py

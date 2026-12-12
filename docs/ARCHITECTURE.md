@@ -130,5 +130,5 @@ Run: `python -m src.correlate` (writes incidents) and `python -m src.correlate.e
 
 `LinkScorer.score_url_text` picks the wording model by script: Devanagari text goes to
 `src/classify/multilingual.py` (trained in memory from its sample file), all other text to the English
-TF-IDF model. Both feed the same `0.8 x URL + 0.2 x text` score, so no shared data shape changed.
+TF-IDF model. Both feed the same `w x URL + (1 - w) x text` score (w is stored in `models/classifier_meta.json`), so no shared data shape changed.
 <!-- phase6:end -->

@@ -259,9 +259,38 @@ Assumptions and limits added in Phase 5:
   ignored) are Devanagari. Romanised Hindi or Marathi goes to the English model and is not covered.
 
 Limits:
-- The wording score is only 20% of the final score, so it cannot rescue a link the URL model scores low
+- The wording score is a fixed share of the final score, so it cannot rescue a link the URL model scores low
   (fixture msg-102 is missed).
 - The decision threshold was chosen with English wording scores, not Devanagari ones.
 - The URL model flags some harmless links with paths (fixture msg-103 is a false positive). Its benign
   training links were built from domain names plus generic paths.
 <!-- phase6:end -->
+
+<!-- phase6b:begin -->
+## Link-model retrain: more varied safe links (Phase 6)
+
+**What went wrong.** Tranco gives domains only, so safe training links were domain + a path from about 28 fixed
+templates. The model learned that an unfamiliar path means phishing. Ordinary safe links such as a news article or a
+school notice were flagged.
+
+**What changed.** Safe links now get paths from `src/classify/benign_paths.py` (open vocabulary, random depth, ids,
+file endings, query strings) for 70% of
+them. The rest keep the old hand-written shapes, including login-like paths. Models, thresholds and reports were retrained.
+
+**Result on our held-out split (n=4138, 50% phishing).**
+
+| Model | Precision | Recall | False-positive rate |
+|---|---|---|---|
+| URL model | 0.979 | 0.897 | 0.0187 |
+| Final score (URL + text) | 0.969 | 0.955 | 0.0303 |
+
+Precision if phishing were 1% / 10% of mail: 0.242 / 0.778.
+- Safe-link stress set (75 hand-written safe links with ordinary paths, never used for training or tuning): 15 false alarms (20%), down from 60 (80%) before the retrain.
+
+**Read this honestly.**
+- Held-out numbers can look worse than the first version on purpose: the old safe links were too easy, so the earlier figures were too good.
+- At realistic prevalence (1% phishing) most flags would still be false alarms. This is a triage score for an analyst, not a verdict.
+- The stress set is small, written by us, and still shows false alarms. The safe links in the held-out split come from the same generator as the training links, so they stay more regular than real traffic.
+- The final-score weight (0.65 URL / 0.35 text) was chosen on validation using a synthetic wording corpus that the text model separates perfectly, so the combined row is optimistic. The URL-only row is the cautious figure.
+- The final-score test false-positive rate (3.0%) is above the 2% cap used to pick the threshold on validation.
+<!-- phase6b:end -->

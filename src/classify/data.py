@@ -19,6 +19,7 @@ import pandas as pd
 
 from . import brands as B
 from . import settings as S
+from .benign_paths import benign_path
 from .features import group_key
 
 _VALID_DOMAIN = re.compile(r"^[a-z0-9]([a-z0-9\-\.]*[a-z0-9])?$")
@@ -79,15 +80,24 @@ def load_tranco(path: Path = S.TRANCO_CSV, top: int = S.TRANCO_TOP) -> List[str]
     return dom.drop_duplicates().tolist()
 
 
-def build_benign_urls(domains: List[str], n: int, seed: int = S.SEED) -> List[str]:
-    """Turn domains into URLs by adding generic benign path shapes (documented approximation)."""
+def build_benign_urls(domains: List[str], n: int, seed: int = S.SEED, varied: bool = True) -> List[str]:
+    """Turn domains into URLs by adding made-up benign paths (documented approximation).
+
+    varied=True (default): 70% of paths come from src/classify/benign_paths.py (open vocabulary, random
+    depth, ids, file endings, query strings) and 30% from the hand-written shapes above, which keep the
+    login-like paths. varied=False reproduces the first version (only the hand-written shapes).
+    """
     rng = random.Random(seed)
     pool = list(domains)
     rng.shuffle(pool)
     out = []
     for d in pool[:n]:
         host = ("www." + d) if rng.random() < 0.35 and d.count(".") == 1 else d
-        out.append(f"https://{host}{_fill(rng.choice(_BENIGN_PATHS), rng)}")
+        if varied and rng.random() < S.VARIED_PATH_SHARE:
+            path = benign_path(rng)
+        else:
+            path = _fill(rng.choice(_BENIGN_PATHS), rng)
+        out.append(f"https://{host}{path}")
     return out
 
 

@@ -1,0 +1,85 @@
+{
+  "note": "All links here are safe, so every flag is a false alarm. Hand-written, never used for training or tuning. Small set: indicative only.",
+  "url_threshold": 0.6739,
+  "n": 75,
+  "false_alarms": 15,
+  "false_alarm_rate": 0.2,
+  "mean_score": 0.2921,
+  "flagged": [
+    {
+      "url": "hxxps://intranet[.]corp[.]test/canteen-menu",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://en[.]wikipedia[.]org/wiki/QR_code",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://exam[.]university[.]example/results/semester-5/notice-board",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://netbanking[.]bank[.]example/login",
+      "url_score": 1.0,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://en[.]wikipedia[.]org/wiki/Phishing",
+      "url_score": 0.9948,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://hi[.]wikipedia[.]org/wiki/Mumbai",
+      "url_score": 0.9948,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://timesofindia[.]indiatimes[.]com/city/pune/water-supply-cut-on-friday/articleshow/91234567.cms",
+      "url_score": 0.9948,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://library[.]university[.]example/catalogue/search?q=data+structures&page=2",
+      "url_score": 0.9737,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://wiki[.]corp[.]test/projects/alpha/release-notes",
+      "url_score": 0.9737,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://support[.]corp[.]test/tickets/48213/attachments",
+      "url_score": 0.9737,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://mail[.]corp[.]test/calendar/event/20261215-annual-day",
+      "url_score": 0.9737,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://pay[.]shop[.]example/invoice/INV-2026-0042",
+      "url_score": 0.9737,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://blog[.]example/how-we-built-our-search-engine-in-two-weeks",
+      "url_score": 0.9412,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://club[.]example/join",
+      "url_score": 0.8095,
+      "flagged": true
+    },
+    {
+      "url": "hxxps://hr[.]corp[.]test/holiday-calendar",
+      "url_score": 0.7391,
+      "flagged": true
+    }
+  ]
+}
