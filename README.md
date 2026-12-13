@@ -110,7 +110,7 @@ make eval   # print and save every required number -> reports/eval_summary.json 
 make app    # open the dashboard; the full demo runs without touching code
 ```
 
-The dashboard has six pages: Inbox & ingest, Email analysis (QR image, defanged link, score vs threshold,
+The dashboard has seven pages: Inbox & ingest, Email analysis (QR image, defanged link, score vs threshold,
 silo scanner next to ours), Logs view (map and timeline with anomalies), Incident view (one timeline and the
 "why was this joined" breakdown), Metrics, and Demo replay (msg-001 through ingest, score and correlate).
 
@@ -172,3 +172,24 @@ score, and a what-if table that resets each family of link features to a typical
 not joined into an incident it says why not. On **Incident view**, "Why were these alerts joined?" writes out the
 identity, time and trail evidence with the exact arithmetic.
 <!-- phase6c:end -->
+
+<!-- phase6d:begin -->
+## Bonus: analyst feedback
+
+On **Email analysis** an analyst can press *Confirm phishing* or *Mark safe* on any scored link. The **Analyst
+feedback** page lists the labels and refits the link model on the training split plus those labels (each label counts
+20 times). The decision threshold is re-picked on the validation split only; the held-out test split is never fitted
+and is only measured, before and after. The base models are never overwritten (the refit lives in `models/feedback/`),
+and *Reset* puts everything back. Links on domains that belong to the held-out split cannot be labelled.
+
+```
+python -m src.feedback cache     # once, needs data/raw; must say the cache reproduces the saved report: YES
+python -m src.feedback demo      # 3 prepared labels
+python -m src.feedback retrain   # before/after table
+python -m src.feedback reset
+```
+
+Honest limits: a handful of labels among about 19,000 training rows, so the weight is what makes them matter; the
+labelled messages are then scored on data they were trained on, so the fixture table also shows a fair subset that
+excludes them. The dashboard now has seven pages.
+<!-- phase6d:end -->

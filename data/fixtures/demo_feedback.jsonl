@@ -1,0 +1,3 @@
+{"id": "d1f293bfc6", "msg_id": "msg-002", "target": "http://sbi-kyc-update.example/verify?u=042", "link_defanged": "hxxp://sbi-kyc-update[.]example/verify?u=042", "verdict": "phish", "source": "demo", "ts": "2026-12-13T00:00:00+00:00"}
+{"id": "7ce1a2f1d4", "msg_id": "msg-006", "target": "http://invoice-pay-now.example/inv/7731", "link_defanged": "hxxp://invoice-pay-now[.]example/inv/7731", "verdict": "phish", "source": "demo", "ts": "2026-12-13T00:00:00+00:00"}
+{"id": "7a5f185450", "msg_id": "msg-011", "target": "https://docs.example/handbook.pdf", "link_defanged": "hxxps://docs[.]example/handbook.pdf", "verdict": "safe", "source": "demo", "ts": "2026-12-13T00:00:00+00:00"}

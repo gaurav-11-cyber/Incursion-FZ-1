@@ -99,7 +99,8 @@ def test_every_message_outside_an_incident_gets_a_reason(ctx):
 def _load_dashboard_with_fake_streamlit(monkeypatch):
     st = MagicMock()
     st.cache_resource = lambda *a, **k: (lambda fn: fn)
-    st.columns = lambda n: [MagicMock() for _ in range(n if isinstance(n, int) else len(n))]
+    st.button.return_value = False
+    st.columns = lambda n: [st] * (n if isinstance(n, int) else len(n))
     for name in ("streamlit", "plotly", "plotly.express", "plotly.graph_objects"):
         monkeypatch.setitem(sys.modules, name, st if name == "streamlit" else MagicMock())
     spec = importlib.util.spec_from_file_location("dashboard_headless", ROOT / "app" / "dashboard.py")

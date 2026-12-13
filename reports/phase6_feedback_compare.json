@@ -1,0 +1,260 @@
+{
+  "feedback": {
+    "n": 3,
+    "phish": 2,
+    "safe": 1,
+    "weight_per_row": 20.0,
+    "items": [
+      {
+        "link": "hxxps://docs[.]example/handbook.pdf",
+        "verdict": "safe",
+        "msg_id": "msg-011"
+      },
+      {
+        "link": "hxxp://invoice-pay-now[.]example/inv/7731",
+        "verdict": "phish",
+        "msg_id": "msg-006"
+      },
+      {
+        "link": "hxxp://sbi-kyc-update[.]example/verify?u=042",
+        "verdict": "phish",
+        "msg_id": "msg-002"
+      }
+    ]
+  },
+  "heldout": {
+    "n": 4138,
+    "before": {
+      "url_only": {
+        "n": 4138,
+        "precision": 0.9793103448275862,
+        "recall": 0.8969873663751214,
+        "false_positive_rate": 0.01875,
+        "confusion_matrix": {
+          "tp": 1846,
+          "fp": 39,
+          "tn": 2041,
+          "fn": 212
+        },
+        "precision_if_1pct_phish": 0.3257936919387681,
+        "threshold": 0.6739130434782609
+      },
+      "final": {
+        "n": 4138,
+        "precision": 0.9689502217841302,
+        "recall": 0.9552964042759962,
+        "false_positive_rate": 0.03028846153846154,
+        "confusion_matrix": {
+          "tp": 1966,
+          "fp": 63,
+          "tn": 2017,
+          "fn": 92
+        },
+        "precision_if_1pct_phish": 0.24161144567813367,
+        "threshold": 0.5019821295251292
+      }
+    },
+    "after": {
+      "url_only": {
+        "n": 4138,
+        "precision": 0.9814520402755696,
+        "recall": 0.8999028182701652,
+        "false_positive_rate": 0.016826923076923076,
+        "confusion_matrix": {
+          "tp": 1852,
+          "fp": 35,
+          "tn": 2045,
+          "fn": 206
+        },
+        "precision_if_1pct_phish": 0.3507342624552382,
+        "threshold": 0.7133757961783439
+      },
+      "final": {
+        "n": 4138,
+        "precision": 0.9768728004022121,
+        "recall": 0.9441205053449951,
+        "false_positive_rate": 0.022115384615384617,
+        "confusion_matrix": {
+          "tp": 1943,
+          "fp": 46,
+          "tn": 2034,
+          "fn": 115
+        },
+        "precision_if_1pct_phish": 0.30129483779562966,
+        "threshold": 0.5768486832059512
+      }
+    },
+    "note": "Held-out test rows are never fitted on and never used to pick thresholds."
+  },
+  "stress": {
+    "n": 75,
+    "excluded_because_they_received_feedback": 0,
+    "before": {
+      "false_alarms": 15,
+      "false_alarm_rate": 0.2
+    },
+    "after": {
+      "false_alarms": 15,
+      "false_alarm_rate": 0.2
+    }
+  },
+  "fixtures": {
+    "rows": [
+      {
+        "msg_id": "msg-001",
+        "truth": 1,
+        "label": "phish_qr",
+        "score_before": 0.9918,
+        "score_after": 0.9918,
+        "flagged_before": true,
+        "flagged_after": true,
+        "received_feedback": false
+      },
+      {
+        "msg_id": "msg-002",
+        "truth": 1,
+        "label": "phish_qr",
+        "score_before": 0.431,
+        "score_after": 0.9349,
+        "flagged_before": false,
+        "flagged_after": true,
+        "received_feedback": true
+      },
+      {
+        "msg_id": "msg-003",
+        "truth": 1,
+        "label": "phish_qr",
+        "score_before": 0.9538,
+        "score_after": 0.9541,
+        "flagged_before": true,
+        "flagged_after": true,
+        "received_feedback": false
+      },
+      {
+        "msg_id": "msg-004",
+        "truth": 1,
+        "label": "phish_qr",
+        "score_before": 0.9683,
+        "score_after": 0.9698,
+        "flagged_before": true,
+        "flagged_after": true,
+        "received_feedback": false
+      },
+      {
+        "msg_id": "msg-005",
+        "truth": 1,
+        "label": "phish_qr",
+        "score_before": 0.7834,
+        "score_after": 0.7837,
+        "flagged_before": true,
+        "flagged_after": true,
+        "received_feedback": false
+      },
+      {
+        "msg_id": "msg-006",
+        "truth": 1,
+        "label": "phish_qr",
+        "score_before": 0.3951,
+        "score_after": 0.7671,
+        "flagged_before": false,
+        "flagged_after": true,
+        "received_feedback": true
+      },
+      {
+        "msg_id": "msg-007",
+        "truth": 0,
+        "label": "qr_nonurl",
+        "score_before": null,
+        "score_after": null,
+        "flagged_before": false,
+        "flagged_after": false,
+        "received_feedback": false
+      },
+      {
+        "msg_id": "msg-008",
+        "truth": 1,
+        "label": "phish_qr",
+        "score_before": 0.8312,
+        "score_after": 0.8313,
+        "flagged_before": true,
+        "flagged_after": true,
+        "received_feedback": false
+      },
+      {
+        "msg_id": "msg-009",
+        "truth": 1,
+        "label": "phish_link",
+        "score_before": 0.8941,
+        "score_after": 0.9153,
+        "flagged_before": true,
+        "flagged_after": true,
+        "received_feedback": false
+      },
+      {
+        "msg_id": "msg-010",
+        "truth": 0,
+        "label": "benign",
+        "score_before": null,
+        "score_after": null,
+        "flagged_before": false,
+        "flagged_after": false,
+        "received_feedback": false
+      },
+      {
+        "msg_id": "msg-011",
+        "truth": 0,
+        "label": "benign",
+        "score_before": 0.1335,
+        "score_after": 0.1209,
+        "flagged_before": false,
+        "flagged_after": false,
+        "received_feedback": true
+      },
+      {
+        "msg_id": "msg-012",
+        "truth": 1,
+        "label": "phish_qr",
+        "score_before": 0.915,
+        "score_after": 0.9362,
+        "flagged_before": true,
+        "flagged_after": true,
+        "received_feedback": false
+      }
+    ],
+    "fair_subset": {
+      "n": 7,
+      "correct_before": 1.0,
+      "correct_after": 1.0
+    },
+    "all_with_a_link": {
+      "n": 10,
+      "correct_before": 0.8,
+      "correct_after": 1.0
+    },
+    "note": "'correct' = flagged for phishing messages, not flagged for safe ones. Messages whose link received feedback were fitted on, so only the fair subset (no feedback) measures generalisation."
+  },
+  "thresholds": {
+    "before": {
+      "url": 0.6739130434782609,
+      "final": 0.5019821295251292
+    },
+    "after": {
+      "url": 0.7133757961783439,
+      "final": 0.5768486832059512
+    }
+  },
+  "caveats": [
+    "A handful of labels cannot be expected to move a model trained on ~19,000 rows, so each label is weighted 20x. That makes the labelled links flip easily; the held-out and stress numbers show what happens to everything else.",
+    "Everything runs offline on prepared fixtures. Feedback is a local file and can be reset."
+  ],
+  "cache_check": {
+    "matches": true,
+    "diffs": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_positive_rate": 0.0
+    },
+    "rows_cached": 4138,
+    "rows_in_report": 4138
+  }
+}

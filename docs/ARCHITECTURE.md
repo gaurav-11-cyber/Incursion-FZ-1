@@ -139,3 +139,10 @@ TF-IDF model. Both feed the same `w x URL + (1 - w) x text` score (w is stored i
 `src/evaluate/explain.py` sits beside `demo.py`. It reads the scorer, the correlation config and the stored incident
 evidence and returns plain dictionaries for the dashboard. No shared data shape changed.
 <!-- phase6c:end -->
+
+<!-- phase6d:begin -->
+## Feedback loop (Phase 6)
+
+`src/feedback/` (store, cache, retrain, compare) is used by the dashboard and a small command line. It reads the base
+models and writes only to `models/feedback/`. No shared data shape changed.
+<!-- phase6d:end -->

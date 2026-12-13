@@ -19,10 +19,14 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from src.evaluate import demo, explain
+from src.feedback import cache as fb_cache
+from src.feedback import settings as fb_settings
+from src.feedback import store as fb_store
 from src.evaluate.context import build_context
 from src.evaluate.safe import defang_text as safe
 
-PAGES = ["Inbox & ingest", "Email analysis", "Logs view", "Incident view", "Metrics", "Demo replay"]
+PAGES = ["Inbox & ingest", "Email analysis", "Logs view", "Incident view", "Analyst feedback", "Metrics",
+         "Demo replay"]
 DISCLAIMER = ("Risk scores are for analyst review, not proof of an attack or of anyone's guilt. "
               "Everything here runs offline on fixtures and simulated logs; no link is ever opened.")
 
@@ -35,6 +39,36 @@ def get_ctx():
 @st.cache_resource(show_spinner="Reading Hindi and Marathi samples ...")
 def get_multilingual(_ctx):
     return demo.multilingual_records(_ctx)
+
+
+@st.cache_resource(show_spinner=False)
+def get_feedback_cache():
+    """The numeric feature cache (None if it has not been built yet)."""
+    try:
+        return fb_cache.load()
+    except FileNotFoundError:
+        return None
+
+
+def feedback_buttons(f, e: dict, idx: int):
+    """Confirm / Reject for one scored link. Stored in a local file; nothing is retrained until the feedback page."""
+    link = next((l for l in f.links if l.defanged == e["link"] and (l.payload_type or "url") == "url"), None)
+    if link is None:
+        return
+    rows = fb_store.load()
+    current = fb_store.verdict_for(rows, fb_store.target_of(link))
+    st.markdown("**Analyst feedback** (saved locally; retrain on the 'Analyst feedback' page)")
+    c1, c2, c3 = st.columns(3)
+    cache = get_feedback_cache()
+    groups = fb_cache.test_group_set(cache) if cache is not None else None
+    for col, verdict, label in ((c1, "phish", "Confirm: this is phishing"), (c2, "safe", "Reject: this is safe")):
+        if col.button(label, key=f"fb_{f.msg_id}_{idx}_{verdict}"):
+            try:
+                fb_store.add(link, verdict, test_groups=groups)
+                current = verdict
+            except ValueError as exc:
+                st.warning(str(exc))
+    c3.caption("Your label so far: " + {"phish": "phishing", "safe": "safe", None: "none"}[current])
 
 
 def badge(text: str, color: str) -> str:
@@ -142,10 +176,11 @@ def page_email(ctx):
     explanations = explain.explain_message(ctx, f)
     if not explanations:
         st.write("No web link to score, so there is nothing to explain.")
-    for e in explanations:
+    for i, e in enumerate(explanations):
         with st.expander(f"{e['link']}  |  score {e['final_score']:.2f}  |  "
                          f"{'FLAGGED' if e['flagged'] else 'not flagged'}", expanded=len(explanations) == 1):
             render_link_explanation(e)
+            feedback_buttons(f, e, i)
 
     st.markdown("##### Silo scanner vs our pipeline")
     a, b = st.columns(2)
@@ -273,6 +308,74 @@ def page_incident(ctx):
     for k, row in ev["other"].items():
         with st.expander(k):
             st.json(row)
+
+
+# ---------------------------------------------------------------- feedback page
+def _pct(x):
+    return "n/a" if x is None else f"{x:.4f}"
+
+
+def page_feedback(ctx):
+    st.subheader("Analyst feedback: confirm or reject, retrain, compare")
+    st.write("An analyst marks links as phishing or safe (buttons on 'Email analysis'). Retraining refits the link model on "
+             "the original training split plus these labels, then compares before and after. The held-out test split is "
+             "never trained on. The base models are never overwritten, and 'Reset' returns everything to the start.")
+    if get_feedback_cache() is None:
+        st.warning("The feature cache is missing, so retraining is switched off. Build it once with "
+                   "`python -m src.feedback cache` (needs data/raw).")
+    rows = fb_store.load()
+    c1, c2, c3 = st.columns(3)
+    if c1.button("Load prepared demo feedback"):
+        rows = fb_store.load_demo()
+        st.session_state.pop("fb_report", None)
+    if c3.button("Reset feedback and refit model"):
+        fb_store.reset()
+        st.session_state.pop("fb_report", None)
+        rows = []
+        st.success("Feedback, refit model and saved comparison deleted. Base models are untouched.")
+    st.markdown(f"**{len(rows)} feedback item(s)**")
+    if rows:
+        st.dataframe(pd.DataFrame([{"message": r["msg_id"], "link (defanged)": r["link_defanged"],
+                                    "your label": "phishing" if r["verdict"] == "phish" else "safe"} for r in rows]))
+    if c2.button("Retrain with feedback", disabled=not rows or get_feedback_cache() is None):
+        from src.feedback.__main__ import run_retrain_and_compare
+        with st.spinner("Refitting the link model and comparing ..."):
+            st.session_state["fb_report"] = run_retrain_and_compare(ctx=ctx, rows=rows, cache=get_feedback_cache())
+    rep = st.session_state.get("fb_report")
+    if rep is None and fb_settings.REPORT_FILE.exists():
+        import json as _json
+        rep = _json.loads(fb_settings.REPORT_FILE.read_text())
+    if not rep:
+        st.info("No comparison yet. Load the demo feedback (or label links yourself), then press 'Retrain with feedback'.")
+        return
+
+    h, s_, fx = rep["heldout"], rep["stress"], rep["fixtures"]
+    st.markdown(f"##### Held-out test split (n={h['n']}): never trained on")
+    table = []
+    for key, label in (("url_only", "link model"), ("final", "final score (link + wording)")):
+        for when in ("before", "after"):
+            m = h[when][key]
+            table.append({"model": f"{label}, {when}", "precision": m["precision"], "recall": m["recall"],
+                          "false-positive rate": m["false_positive_rate"],
+                          "precision if 1% phishing": m["precision_if_1pct_phish"]})
+    st.dataframe(pd.DataFrame(table))
+    a, b = st.columns(2)
+    a.metric("Safe-link stress set: false alarms", f"{s_['after']['false_alarms']} of {s_['n']}",
+             delta=s_["after"]["false_alarms"] - s_["before"]["false_alarms"], delta_color="inverse")
+    fair = fx["fair_subset"]
+    b.metric("Fixtures without feedback: correct", _pct(fair["correct_after"]),
+             delta=None if fair["correct_before"] is None else round(fair["correct_after"] - fair["correct_before"], 4))
+    st.markdown("##### Fixture messages")
+    st.dataframe(pd.DataFrame([{"message": r["msg_id"], "truth": "phishing" if r["truth"] else "safe",
+                                "score before": r["score_before"], "score after": r["score_after"],
+                                "flagged before": r["flagged_before"], "flagged after": r["flagged_after"],
+                                "you labelled it": "yes (fitted on)" if r["received_feedback"] else "no"}
+                               for r in fx["rows"]]))
+    st.caption(fx["note"])
+    for c in rep["caveats"]:
+        st.caption(c)
+    if rep.get("cache_check") and not rep["cache_check"]["matches"]:
+        st.error("The feature cache does not match the saved training report; the 'before' numbers are not trustworthy.")
 
 
 # ---------------------------------------------------------------- page 5
@@ -416,7 +519,8 @@ def page_replay(ctx):
 
 
 PAGE_FUNCS = {"Inbox & ingest": page_inbox, "Email analysis": page_email, "Logs view": page_logs,
-              "Incident view": page_incident, "Metrics": page_metrics, "Demo replay": page_replay}
+              "Incident view": page_incident, "Analyst feedback": page_feedback, "Metrics": page_metrics,
+              "Demo replay": page_replay}
 
 
 def main():

@@ -309,3 +309,15 @@ Precision if phishing were 1% / 10% of mail: 0.242 / 0.778.
 - This is an explanation of the model's behaviour, not a causal proof. The wording model was trained on a small
   synthetic corpus, and the link model sees only the link text.
 <!-- phase6c:end -->
+
+<!-- phase6d:begin -->
+## Analyst feedback (Phase 6)
+
+- Code: `src/feedback/`. Labels are stored per link target (defanged on screen) in `data/feedback/feedback.jsonl`
+  (git-ignored). A shortener is labelled against its local mock destination; nothing is ever fetched.
+- `data/eval_cache/url_features.npz` holds numbers only (no URLs), derived from the same PhishTank/Tranco split used in
+  Phase 2, saved as float64. `python -m src.feedback cache` checks that it reproduces the saved held-out report.
+- Refit: training rows plus labels (weight 20), isotonic calibration, thresholds from validation only. The text-model
+  weight is kept. The label field is never a model input.
+- Results are a demonstration of the mechanism on a few labels, not evidence of general improvement.
+<!-- phase6d:end -->

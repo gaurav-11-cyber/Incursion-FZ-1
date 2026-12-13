@@ -31,3 +31,19 @@ eval:       ## print and save every required number (reports/eval_summary.*)
 app:        ## open the Streamlit dashboard
 	streamlit run app/dashboard.py
 # phase5:end
+
+# phase6:begin
+.PHONY: feedback-cache feedback-demo feedback-retrain feedback-reset
+
+feedback-cache:    ## build the numeric feature cache once (needs data/raw)
+	python -m src.feedback cache
+
+feedback-demo:     ## load the 3 prepared analyst labels
+	python -m src.feedback demo
+
+feedback-retrain:  ## refit the link model with the labels and print before/after
+	python -m src.feedback retrain
+
+feedback-reset:    ## delete labels, refit model and saved comparison
+	python -m src.feedback reset
+# phase6:end
