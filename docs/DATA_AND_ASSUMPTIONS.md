@@ -1,5 +1,17 @@
 # Data, assumptions and limitations (living document)
 
+<!-- phase7:begin -->
+## Where to look first (final)
+
+- Current data sources, licences and terms: `docs/LICENSES_AND_DISCLOSURES.md`.
+- The table below and the Phase 1 notes were written early and are kept for history; the Phase 2 to 6 sections
+  further down are current. PDF handling: PyMuPDF is now an optional extra (AGPL); the default install renders no
+  pages and instead extracts embedded images with pypdf, so a QR drawn as vector graphics inside a PDF needs the
+  optional extra (`pip install -r requirements-optional.txt`).
+- Organizers' test set: not available to us at the time of writing. `data/test_set` is empty, and every headline number
+  is from our own held-out split and fixtures.
+<!-- phase7:end -->
+
 ## Data sources
 | Data | Source | Used for | Known limits |
 |---|---|---|---|

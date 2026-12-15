@@ -1,0 +1,5 @@
+# Optional extras. The project runs and passes its tests without any of these.
+# PyMuPDF renders every PDF page to an image, so a QR code drawn as vector graphics inside a PDF can be decoded.
+# Licence: AGPL-3.0 (or a paid commercial licence from Artifex). Installing it is your choice; see docs/LICENSES_AND_DISCLOSURES.md.
+PyMuPDF>=1.23
+# zxing-cpp>=2.2    # extra QR decoder, Apache-2.0

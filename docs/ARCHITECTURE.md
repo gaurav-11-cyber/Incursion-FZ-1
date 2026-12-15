@@ -1,4 +1,31 @@
-# Architecture (Phase 1 view)
+# Architecture
+
+<!-- phase7:begin -->
+## Overview (final)
+
+```mermaid
+flowchart LR
+  A["Email, PDF or image<br/>(.json / .eml fixtures)"] --> B["Ingest<br/>src/ingest"]
+  B --> C["Classify<br/>src/classify"]
+  L["Simulated auth logs<br/>src/logsim"] --> D["Detectors<br/>src/anomaly"]
+  C --> E["Correlate<br/>src/correlate"]
+  D --> E
+  E --> F["Incidents + evidence"]
+  F --> G["Dashboard app/ and make eval src/evaluate"]
+  G -. labels .-> H["Feedback refit<br/>src/feedback"]
+  H -.-> C
+```
+
+| Stage | Input | Output | Offline guarantee |
+|---|---|---|---|
+| Ingest | message file (.json, .eml), attached images and PDFs | `ExtractedLink` list, links defanged | QR decoded from bytes; short links from `data/fixtures/short_links.json` only |
+| Classify | `ExtractedLink` + message text | `LinkScore` (link score, wording score, final score, reasons) | models loaded from `models/`; links read as text only |
+| Logs and detectors | seeded simulator (seed 2027) | `LogEvent` stream and `Alert` list | no real data |
+| Correlate | flagged `LinkScore` + `Alert`s | `Incident` with evidence block (identity, time, trail) | pure computation |
+| Evaluate / dashboard | all of the above | `reports/eval_summary.*`, seven dashboard pages | reads saved reports and models |
+
+The sections below describe each stage in the order it was built.
+<!-- phase7:end -->
 
 ```
 message fixture (.json / .eml)

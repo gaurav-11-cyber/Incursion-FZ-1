@@ -47,3 +47,10 @@ feedback-retrain:  ## refit the link model with the labels and print before/afte
 feedback-reset:    ## delete labels, refit model and saved comparison
 	python -m src.feedback reset
 # phase6:end
+
+# phase7:begin
+.PHONY: fresh-test
+
+fresh-test: ## clone the committed repo into a temp folder, install, test, eval, start the app
+	bash scripts/fresh_clone_test.sh
+# phase7:end

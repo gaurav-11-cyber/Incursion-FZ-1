@@ -1,6 +1,6 @@
 """Turn a PDF into images so the QR decoder can read codes inside it. Offline only.
 
-Preferred: PyMuPDF renders every page. Fallback: pypdf pulls out the images that
+Preferred when installed (optional extra): PyMuPDF renders every page. Default: pypdf pulls out the images that
 are embedded in the PDF (works for the usual "QR pasted into a PDF" case).
 """
 from __future__ import annotations
@@ -20,7 +20,10 @@ def is_pdf(data: bytes) -> bool:
 def pdf_to_images(data: bytes) -> List[bytes]:
     """Return PNG/JPEG bytes for each page (PyMuPDF) or each embedded image (pypdf)."""
     try:
-        import fitz  # PyMuPDF
+        try:
+            import pymupdf as fitz  # PyMuPDF (optional, AGPL-3.0), new import name
+        except ImportError:
+            import fitz  # older PyMuPDF releases
 
         images: List[bytes] = []
         with fitz.open(stream=data, filetype="pdf") as doc:
