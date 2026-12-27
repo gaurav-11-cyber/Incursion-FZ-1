@@ -20,6 +20,17 @@ Everything here is a **risk score for review, never proof of guilt**.
 | **Project details** | `docs/PROJECT_DETAILS.md` (description, stack, features, scalability, feasibility, impact) |
 | **Stack** | Python 3.11, scikit-learn, OpenCV, Streamlit, Plotly |
 
+## Screenshots
+
+![1 Inbox and ingest](docs/img/1_Inbox_and_ingest.png)
+
+![2 Email analysis QR decoded](docs/img/2_Email_analysis_QR_decoded.png)
+
+![3 Incident timeline](docs/img/3_Incident_timeline.png)
+
+![4 Metrics](docs/img/4_Metrics.png)
+
+
 ## Results
 
 **Link classifier, our own held-out test split** (4,138 links, 50% phishing; real PhishTank and Tranco data, never trained on or tuned on):
