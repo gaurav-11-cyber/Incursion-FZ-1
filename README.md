@@ -1,5 +1,7 @@
 # Quishing-to-Incident (FZ-1)
 
+<p align="center"><img src="docs/assets/incursion-2027-banner.png" alt="GDG on Campus DYPIT Pune presents Incursion 2027" width="100%"></p>
+
 <!-- phase7:readme -->
 A prototype for GDG DIT x Incursion 2027, Firewall Zero, problem statement FZ-1. It reads a suspicious email,
 **decodes the QR code inside it without ever visiting the link**, scores the link and the wording, finds a strange login

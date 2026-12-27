@@ -78,6 +78,7 @@ def results_block():
 
 README = """# Quishing-to-Incident (FZ-1)
 
+__BANNER__
 __MARK__
 A prototype for GDG DIT x Incursion 2027, Firewall Zero, problem statement FZ-1. It reads a suspicious email,
 **decodes the QR code inside it without ever visiting the link**, scores the link and the wording, finds a strange login
@@ -327,6 +328,12 @@ def put(path: Path, body: str, begin: str, end: str, after_first_line: bool = Fa
     print("updated", path.relative_to(ROOT))
 
 
+def banner_line() -> str:
+    if (ROOT / "docs" / "assets" / "incursion-2027-banner.png").exists():
+        return '<p align="center"><img src="docs/assets/incursion-2027-banner.png" alt="GDG on Campus DYPIT Pune presents Incursion 2027" width="100%"></p>\n'
+    return ""
+
+
 def link_line(name: str, fallback: str) -> str:
     p = ROOT / name
     url = p.read_text(encoding="utf-8").strip() if p.exists() else ""
@@ -355,7 +362,8 @@ def main() -> None:
     text = (README.replace("__MARK__", MARK).replace("__RESULTS__", results_block())
             .replace("__VIDEO__", link_line("docs/VIDEO_LINK.txt", "add the link to docs/VIDEO_LINK.txt, then re-run this script"))
             .replace("__LIVE__", link_line("docs/LIVE_DEMO_LINK.txt", "none (runs locally with `make app`)"))
-            .replace("__SHOTS__", shots_block()))
+            .replace("__SHOTS__", shots_block())
+            .replace("__BANNER__", banner_line()))
     readme.write_text(text, encoding="utf-8")
     (ROOT / "docs" / "PROJECT_DETAILS.md").write_text(PROJECT_DETAILS, encoding="utf-8")
     print("wrote docs/PROJECT_DETAILS.md")
