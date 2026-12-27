@@ -30,6 +30,8 @@ Everything here is a **risk score for review, never proof of guilt**.
 
 ![4 Metrics](docs/img/4_Metrics.png)
 
+![5 Silo scanner vs pipeline](docs/img/5_Silo_scanner_vs_pipeline.png)
+
 
 ## Results
 
