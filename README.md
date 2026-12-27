@@ -11,6 +11,13 @@ decode the image, score what is inside, and tie the email to what happened next 
 
 Everything here is a **risk score for review, never proof of guilt**.
 
+| | |
+|---|---|
+| **Demo video** | add the link to docs/VIDEO_LINK.txt, then re-run this script |
+| **Live demo** | none (runs locally with `make app`) |
+| **Project details** | `docs/PROJECT_DETAILS.md` (description, stack, features, scalability, feasibility, impact) |
+| **Stack** | Python 3.11, scikit-learn, OpenCV, Streamlit, Plotly |
+
 ## Results
 
 **Link classifier, our own held-out test split** (4,138 links, 50% phishing; real PhishTank and Tranco data, never trained on or tuned on):

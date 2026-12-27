@@ -48,9 +48,10 @@ development machine); pyzbar and zxing-cpp (optional decoders, not installed).
 ## What is committed from the datasets
 
 Raw PhishTank, Tranco and UCI files are **not** committed (`data/raw` is git-ignored). Trained models are committed.
-`data/eval_cache/url_features.npz` holds numeric features only (no URLs or domains) derived from the same split, so
-that the feedback retraining runs on a clean clone. If the PhishTank or Tranco terms do not allow derived numbers to be
-shared, delete that file; everything except analyst-feedback retraining keeps working.
+The numeric feature cache used by analyst-feedback retraining (`data/eval_cache/url_features.npz`) is **not**
+committed either, because the PhishTank and Tranco terms for sharing derived data are unconfirmed. To use feedback
+retraining you rebuild it once from your own copy of the data with `python -m src.feedback cache`. Everything else, and
+the Analyst feedback page's buttons and label storage, works without it; only the retrain step needs it.
 
 ## Safety statement
 

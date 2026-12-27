@@ -13,3 +13,6 @@ data/feedback/
 models/feedback/
 
 # phase6:end
+
+# round2: derived from PhishTank/Tranco, terms unconfirmed
+data/eval_cache/
