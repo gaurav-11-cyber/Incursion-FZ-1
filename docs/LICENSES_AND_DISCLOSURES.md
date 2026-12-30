@@ -43,7 +43,7 @@ development machine); pyzbar and zxing-cpp (optional decoders, not installed).
 | Wording corpora (English, Hindi, Marathi) | written by us, synthetic, no real messages | wording models | ours |
 | Benign path vocabulary and 75-link stress set | written by us | training generator, honest false-alarm check | ours |
 | Simulated authentication logs | our seeded generator (`src/logsim`, seed 2027) | detectors and correlation | ours; no real people or accounts |
-| Organizers' common labelled test set | organizers | official numbers | not available to us yet; never tuned on |
+| Organizers' common labelled test set | organizers | none | the organizers confirmed they provide no dataset |
 
 ## What is committed from the datasets
 

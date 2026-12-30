@@ -3,14 +3,12 @@
 ## Confirm with the organizers (ask today, in writing)
 - [ ] What to submit: repository link, zip, video, slides, report? Formats and size limits.
 - [ ] Repository visibility: ours is private. Add the organizers' GitHub accounts, or make it public, or send a zip.
-- [ ] Is the common labelled test set available? Format and where to get it.
 - [ ] Is a hosted demo allowed, or must it run locally?
 
 ## Code and data
 - [ ] `make fresh-test` passes (clones the committed repo, makes a venv, installs, tests, `make eval`, starts the app).
 - [ ] `git status` is clean; nothing needed is git-ignored (models/, data/logs, data/fixtures, data/eval_cache are committed).
 - [ ] No real personal data, no live URLs, no secrets in the repo (`git grep -n "http" -- . ":!docs" | head`).
-- [ ] If the organizers' test set arrives: copy it to `data/test_set/`, run `make eval`, do not tune on it.
 
 ## Disclosure
 - [ ] Fill in the Tranco list ID in `docs/LICENSES_AND_DISCLOSURES.md`.

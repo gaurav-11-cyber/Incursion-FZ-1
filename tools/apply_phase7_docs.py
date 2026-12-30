@@ -69,10 +69,14 @@ def results_block():
     if st:
         out.append(f"- Safe-link stress set (75 hand-written ordinary links): {st['false_alarms']} false alarms "
                    f"({round(100 * st['false_alarm_rate'])}%). We did not tune on this set.")
-    out.append("\nThe organizers' common test set was "
-               + ("used for the headline numbers." if ev["meta"].get("organizers_test_set_used")
-                  else "not available to us, so every number above is from our own splits and fixtures and is not "
-                       "comparable with other teams' numbers. Full tables: `reports/eval_summary.md`."))
+    out.append("\n"
+               + ("The organizers' common test set was used for the headline numbers."
+                  if ev["meta"].get("organizers_test_set_used")
+                  else "The organizers confirmed they provide no dataset, so every number above comes from public data "
+                       "(PhishTank phishing links, Tranco benign domains, UCI Phishing Websites for a benchmark) and our "
+                       "own clearly labelled synthetic logs and fixtures. They are our own splits, not an external "
+                       "benchmark, so they are not comparable with other teams' numbers. Full tables: "
+                       "`reports/eval_summary.md`."))
     return "\n".join(out)
 
 
@@ -145,7 +149,8 @@ Confirm/Reject buttons that refit the link model with before/after metrics on a 
 - Short links are looked up in a local mock table, never over the network ("uses a shortener" is a risk signal).
 - Links and IPs are shown defanged (`hxxp://example[.]test`). Fixtures use reserved domains (`.example`, `.test`).
 - Data is public, synthetic or written by us. No real personal data. The `label` field is never a model input.
-- The organizers' test set, if provided, is only ever measured on, never tuned on.
+- Public data (PhishTank, Tranco, UCI) and our own clearly labelled synthetic data only; the organizers provide no
+  dataset. Test splits are measured once and never tuned on.
 
 ## Honest limitations
 
@@ -179,7 +184,7 @@ src/correlate  identity + time + trail correlation into incidents
 src/evaluate   make eval, baselines, explain, demo replay
 src/feedback   analyst labels, refit, before/after
 app/           Streamlit dashboard
-data/          fixtures, simulated logs, test_set (drop organizers' file here)
+data/          fixtures and simulated logs (data/raw, the public datasets, is git-ignored)
 ```
 """
 
@@ -215,8 +220,8 @@ DATA_BLOCK = """## Where to look first (final)
   further down are current. PDF handling: PyMuPDF is now an optional extra (AGPL); the default install renders no
   pages and instead extracts embedded images with pypdf, so a QR drawn as vector graphics inside a PDF needs the
   optional extra (`pip install -r requirements-optional.txt`).
-- Organizers' test set: not available to us at the time of writing. `data/test_set` is empty, and every headline number
-  is from our own held-out split and fixtures."""
+- Data: the organizers confirmed they provide no dataset (public data or clearly labelled synthetic data only). Every
+  headline number is from our own held-out split of public data and our own fixtures and simulated logs."""
 
 PROJECT_DETAILS = """# Project details: Quishing-to-Incident (FZ-1)
 
@@ -299,7 +304,7 @@ simulated logs and 12 hand-built messages, so they show the method, not a produc
 ## Limitations (stated plainly)
 
 Simulated logs follow rules we wrote; wording models are trained on small synthetic corpora; the link model sees only
-link text; the organizers' common test set was not available to us, so numbers are from our own held-out split.
+link text; the organizers provide no dataset, so numbers are from our own held-out split of public data, not an external benchmark.
 
 ## Safety and data
 
@@ -377,6 +382,24 @@ def main() -> None:
     put(ROOT / "docs" / "DATA_AND_ASSUMPTIONS.md", DATA_BLOCK, "<!-- phase7:begin -->", "<!-- phase7:end -->",
         after_first_line=True)
     put(ROOT / "Makefile", MAKE_BLOCK, "# phase7:begin", "# phase7:end")
+
+    static = {
+        "docs/DEMO_SCRIPT.md": [("Numbers on our own held-out split because the organizers' set was not available:",
+                                 "Numbers on our own held-out split of public PhishTank and Tranco data, since no dataset is provided:")],
+        "docs/LICENSES_AND_DISCLOSURES.md": [("| Organizers' common labelled test set | organizers | official numbers | not available to us yet; never tuned on |",
+                                              "| Organizers' common labelled test set | organizers | none | the organizers confirmed they provide no dataset |")],
+        "docs/SUBMISSION_CHECKLIST.md": [
+            ("- [ ] Is the common labelled test set available? Format and where to get it.\n", ""),
+            ("- [ ] If the organizers' test set arrives: copy it to `data/test_set/`, run `make eval`, do not tune on it.\n", "")],
+    }
+    for rel, pairs in static.items():
+        fp = ROOT / rel
+        if fp.exists():
+            t = fp.read_text(encoding="utf-8")
+            for a, b in pairs:
+                t = t.replace(a, b)
+            fp.write_text(t, encoding="utf-8")
+            print("checked", rel)
 
     req = ROOT / "requirements.txt"
     lines = req.read_text(encoding="utf-8").splitlines()

@@ -63,7 +63,7 @@ The silo scanner missed 7 of 8 QR phishing messages; our pipeline caught 7.
 - Alert-processing latency, message file to incident: median 581 ms, p95 1686 ms (almost all of it is QR decoding).
 - Safe-link stress set (75 hand-written ordinary links): 15 false alarms (20%). We did not tune on this set.
 
-The organizers' common test set was not available to us, so every number above is from our own splits and fixtures and is not comparable with other teams' numbers. Full tables: `reports/eval_summary.md`.
+The organizers confirmed they provide no dataset, so every number above comes from public data (PhishTank phishing links, Tranco benign domains, UCI Phishing Websites for a benchmark) and our own clearly labelled synthetic logs and fixtures. They are our own splits, not an external benchmark, so they are not comparable with other teams' numbers. Full tables: `reports/eval_summary.md`.
 
 ## Run it (three commands)
 
@@ -109,7 +109,8 @@ Confirm/Reject buttons that refit the link model with before/after metrics on a 
 - Short links are looked up in a local mock table, never over the network ("uses a shortener" is a risk signal).
 - Links and IPs are shown defanged (`hxxp://example[.]test`). Fixtures use reserved domains (`.example`, `.test`).
 - Data is public, synthetic or written by us. No real personal data. The `label` field is never a model input.
-- The organizers' test set, if provided, is only ever measured on, never tuned on.
+- Public data (PhishTank, Tranco, UCI) and our own clearly labelled synthetic data only; the organizers provide no
+  dataset. Test splits are measured once and never tuned on.
 
 ## Honest limitations
 
@@ -143,5 +144,5 @@ src/correlate  identity + time + trail correlation into incidents
 src/evaluate   make eval, baselines, explain, demo replay
 src/feedback   analyst labels, refit, before/after
 app/           Streamlit dashboard
-data/          fixtures, simulated logs, test_set (drop organizers' file here)
+data/          fixtures and simulated logs (data/raw, the public datasets, is git-ignored)
 ```

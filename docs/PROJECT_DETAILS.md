@@ -79,7 +79,7 @@ simulated logs and 12 hand-built messages, so they show the method, not a produc
 ## Limitations (stated plainly)
 
 Simulated logs follow rules we wrote; wording models are trained on small synthetic corpora; the link model sees only
-link text; the organizers' common test set was not available to us, so numbers are from our own held-out split.
+link text; the organizers provide no dataset, so numbers are from our own held-out split of public data, not an external benchmark.
 
 ## Safety and data
 

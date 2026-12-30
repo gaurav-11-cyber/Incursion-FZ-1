@@ -8,8 +8,8 @@
   further down are current. PDF handling: PyMuPDF is now an optional extra (AGPL); the default install renders no
   pages and instead extracts embedded images with pypdf, so a QR drawn as vector graphics inside a PDF needs the
   optional extra (`pip install -r requirements-optional.txt`).
-- Organizers' test set: not available to us at the time of writing. `data/test_set` is empty, and every headline number
-  is from our own held-out split and fixtures.
+- Data: the organizers confirmed they provide no dataset (public data or clearly labelled synthetic data only). Every
+  headline number is from our own held-out split of public data and our own fixtures and simulated logs.
 <!-- phase7:end -->
 
 ## Data sources

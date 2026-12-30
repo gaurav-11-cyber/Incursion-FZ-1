@@ -217,9 +217,10 @@ def build_notes(have_organizers: bool, heldout, fx: dict) -> list:
         notes.append("Headline precision/recall/FPR come from the organizers' common labeled test set "
                      "(data/test_set). The threshold was fixed on our validation split; nothing was tuned on it.")
     else:
-        notes.append("data/test_set is empty, so the headline numbers come from OUR OWN held-out test split "
-                     "(PhishTank snapshot + Tranco, never used for training or tuning). They are NOT comparable "
-                     "with other teams' numbers. Drop the organizers' file into data/test_set and re-run make eval.")
+        notes.append("The organizers are not providing a dataset (public data or clearly labelled synthetic data only), "
+                     "so the headline numbers come from OUR OWN held-out test split (PhishTank snapshot + Tranco, never "
+                     "used for training or tuning). They are NOT comparable with other teams' numbers. If an external "
+                     "labelled file is ever placed in data/test_set, make eval will use it instead.")
     if heldout:
         notes.append("The combined (URL + text) score pairs each URL with a wording drawn from a SYNTHETIC "
                      "corpus (optimistic: far easier than real mail). The URL-only row is the more honest "
@@ -269,7 +270,7 @@ def run_eval(runs: int = 5, seed: int = SEED, ctx: Context | None = None, includ
     elif heldout:
         cb = heldout["final_score"]["class_balance"]
         head_src = (f"our own held-out URL test split (n={heldout['final_score']['n']}, "
-                    f"{cb['phish_share']:.0%} phishing) - organizers' set not found")
+                    f"{cb['phish_share']:.0%} phishing; public PhishTank + Tranco data, no organizer set provided)")
         head = heldout["final_score"]
     else:
         head_src = f"fixtures only (n={fx['n']}) - run python -m src.classify.train for the held-out split"

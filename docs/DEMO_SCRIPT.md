@@ -13,7 +13,7 @@ Say "defanged" aloud once so the jury hears that nothing is opened.
 | 2:15 | **Logs view** | "The logs are simulated by a seeded generator we document exactly: 100 users, 30 days, 43 injected attacks. Most login alerts are false alarms, so we never join on identity alone." |
 | 2:40 | **Email analysis**, msg-101 (Hindi) | "Bonus: Hindi and Marathi wording, because local phishing is not only in English." |
 | 2:55 | **Analyst feedback** | "An analyst can confirm or reject a verdict. The model refits and we show before and after on a held-out split it never trained on. Base models are never overwritten; reset restores them." |
-| 3:15 | **Metrics** | "Numbers on our own held-out split because the organizers' set was not available: link model precision about 0.98, the text-only scanner missed 7 of 8 QR messages, 11 alerts became 4 incidents. These are simulated logs and small fixtures, so we call them evidence the method works, not production rates." |
+| 3:15 | **Metrics** | "Numbers on our own held-out split of public PhishTank and Tranco data, since no dataset is provided: link model precision about 0.98, the text-only scanner missed 7 of 8 QR messages, 11 alerts became 4 incidents. These are simulated logs and small fixtures, so we call them evidence the method works, not production rates." |
 | 3:40 | End on README | "Everything runs offline with three commands. Thank you." |
 
 Numbers to read from the Metrics page at record time, not from this table, because `make eval` may have refreshed them.
