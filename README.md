@@ -15,7 +15,7 @@ Everything here is a **risk score for review, never proof of guilt**.
 
 | | |
 |---|---|
-| **Demo video** | add the link to docs/VIDEO_LINK.txt, then re-run this script |
+| **Demo video** | https://drive.google.com/file/d/1N_yHyO2kG6hltHJSKRHxHwl1ZnQKf3pX/view?usp=sharing |
 | **Live demo** | none (runs locally with `make app`) |
 | **Project details** | `docs/PROJECT_DETAILS.md` (description, stack, features, scalability, feasibility, impact) |
 | **Stack** | Python 3.11, scikit-learn, OpenCV, Streamlit, Plotly |
